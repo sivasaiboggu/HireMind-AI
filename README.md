@@ -59,8 +59,8 @@ AI calls time out at 60 seconds and retry up to 3 times for temporary failures s
 - **No key, no AI.** Interview feedback, rewrites, roadmaps, and role matching need a Gemini key. The resume audit is the only part with a local fallback.
 - **Scores are a guide, not a verdict.** The ATS audit checks a resume against a job description with fixed rules. It does not predict whether a real recruiter or hiring system will shortlist you.
 - **Guest data lives in one browser.** Clear browser data and guest history is gone. Sign in with Supabase configured if you want history kept.
-- **No server-side AI or quota control.** Credits are tracked in the browser only. The optional Supabase edge function (`supabase/functions/gemini-proxy`) routes AI calls server-side only when `VITE_GEMINI_PROXY_URL` is set and a user is signed in.
-- **Heavy pages are code-split, but the first load is still large.** Vite warns that the main chunk is over 500 kB after minification. Further splitting is open work.
+- **AI routing depends on configuration.** The optional Supabase edge function (`supabase/functions/gemini-proxy`) routes AI calls server-side only when `VITE_GEMINI_PROXY_URL` is set and a user is signed in.
+- **Some tools load extra code on demand.** PDF review loads PDF.js, and Python practice loads Pyodide.
 - **Live Supabase behaviour is not fully covered by tests.** The suite uses mocked Supabase and storage. Row-level rules, token refresh, and multi-tab conflicts need a live test setup.
 
 ## Tests
