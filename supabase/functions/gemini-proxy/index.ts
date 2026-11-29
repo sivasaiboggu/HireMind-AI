@@ -22,12 +22,11 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
 const GOOGLE_BASE = 'https://generativelanguage.googleapis.com';
 // Google deprecated gemini-2.5-flash, gemini-2.5-pro and gemini-2.0-flash in
-// Nov 2026 (2.5-flash requests auto-route to gemini-3.5-flash-lite from
-// 1 Dec 2026). Only the current Flash model and its Lite migration target
-// are allowlisted.
+// Nov 2026, and gemini-3.5-flash-lite is deprecated and overloaded too.
+// Only the current Flash model is allowlisted; anything else gets a 400
+// and never reaches upstream.
 const ALLOWED_MODELS = new Set([
-  'gemini-3.8-flash',
-  'gemini-3.5-flash-lite'
+  'gemini-3.8-flash'
 ]);
 const MAX_BODY_BYTES = 1_000_000;
 const MAX_OUTPUT_TOKENS = 8192;

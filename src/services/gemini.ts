@@ -31,7 +31,8 @@ import type { RequestOptions } from '@google/generative-ai';
 // and the user is signed in, AI calls go through it and the provider key stays
 // on the server. Guests and signed-out users fall back to their own key.
 // Google deprecated gemini-2.5-flash on 2 Nov 2026; from 1 Dec 2026 requests
-// to it are auto-routed to gemini-3.5-flash-lite, a weaker model. gemini-3.8-flash
+// to it were auto-routed to gemini-3.5-flash-lite, which is itself deprecated
+// and overloaded, so nothing in this app calls either one. gemini-3.8-flash
 // is the current Flash model and Google's documented migration target. One
 // constant here so the next migration is a one-line change, not ten.
 export const GEMINI_TEXT_MODEL = 'gemini-3.8-flash';

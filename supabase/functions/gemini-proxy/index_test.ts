@@ -77,6 +77,12 @@ Deno.test('deprecated gemini-2.5-flash is 400 and never reaches upstream', async
   assertEquals(captured.length, 0);
 });
 
+Deno.test('deprecated gemini-3.5-flash-lite is 400 and never reaches upstream', async () => {
+  const { deps, captured } = makeDeps();
+  assertEquals((await handler(post('{}', 'tok', '/v1beta/models/gemini-3.5-flash-lite:generateContent'), deps)).status, 400);
+  assertEquals(captured.length, 0);
+});
+
 Deno.test('streaming action is 400', async () => {
   const { deps } = makeDeps();
   assertEquals((await handler(post('{}', 'tok', '/v1beta/models/gemini-3.8-flash:streamGenerateContent'), deps)).status, 400);

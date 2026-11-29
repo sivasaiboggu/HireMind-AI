@@ -132,3 +132,15 @@ test('deprecated gemini-2.5-flash is rejected and never reaches upstream', async
   assert.equal(res.status, 400);
   assert.equal(captured.length, 0);
 });
+
+test('deprecated gemini-3.5-flash-lite is rejected and never reaches upstream', async () => {
+  const { deps, captured } = makeDeps();
+  const req = new Request('https://fn.example/v1beta/models/gemini-3.5-flash-lite:generateContent', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer tok', 'Content-Type': 'application/json' },
+    body: '{}',
+  });
+  const res = await handler(req, deps);
+  assert.equal(res.status, 400);
+  assert.equal(captured.length, 0);
+});
