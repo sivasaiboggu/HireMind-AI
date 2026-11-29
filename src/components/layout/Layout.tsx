@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowRight, Check, Info, Search, X } from 'lucide-react';
+import { Check, Info, Search, X, Ellipsis } from 'lucide-react';
 import { TopBar } from './TopBar';
 import { navigation } from './navigation';
 import { Modal } from '../ui/Modal';
@@ -68,7 +68,6 @@ function CommandPalette() {
                 <button type="button" className="command-item" data-selected={index === position} onClick={() => select(path)}>
                   <Icon size={18} aria-hidden="true" />
                   <span><strong>{label}</strong><small>{detail}</small></span>
-                  <ArrowRight size={16} aria-hidden="true" />
                 </button>
               </li>
             ))}
@@ -84,6 +83,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const { toasts, removeToast } = useAppStore();
   const main = useRef<HTMLElement>(null);
   const previousPath = useRef(pathname);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const primaryNav = navigation.filter(({ path }) => path !== '/roadmap' && path !== '/quiz');
+  const moreNav = navigation.filter(({ path }) => path === '/roadmap' || path === '/quiz');
 
   useEffect(() => {
     if (previousPath.current !== pathname) {
@@ -103,12 +105,27 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <main ref={main} id="workspace-main" className="workspace-main" tabIndex={-1}>{children}</main>
       </div>
       <nav className="mobile-nav" aria-label="Workspace">
-        {navigation.map(({ path, label, short, icon: Icon }) => (
+        {primaryNav.map(({ path, label, short, icon: Icon }) => (
           <NavLink key={path} to={path === '/hiring' && pathname === '/' ? '/' : path} aria-label={label}>
             <Icon size={19} aria-hidden="true" /><span>{short}</span>
           </NavLink>
         ))}
+        <button type="button" onClick={() => setMoreOpen(true)} aria-haspopup="dialog"
+          data-current={moreNav.some(({ path }) => pathname === path)}>
+          <Ellipsis size={19} aria-hidden="true" />More
+        </button>
       </nav>
+      <Modal isOpen={moreOpen} onClose={() => setMoreOpen(false)} title="More workspace pages">
+        <ul className="more-navigation">
+          {moreNav.map(({ path, label, icon: Icon }) => (
+            <li key={path}>
+              <NavLink to={path} onClick={() => setMoreOpen(false)}>
+                <Icon size={19} aria-hidden="true" />{label}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </Modal>
       <div className="toast-stack">
         {toasts.map(({ id, type, message }) => {
           const Icon = type === 'success' ? Check : Info;

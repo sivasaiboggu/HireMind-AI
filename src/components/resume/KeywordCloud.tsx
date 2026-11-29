@@ -20,23 +20,23 @@ export const KeywordCloud: React.FC<KeywordCloudProps> = ({
     <Card hoverable={false} style={{ display: 'flex', flexDirection: 'column', gap: '24px', width: '100%' }}>
       <div>
         <h3 style={{ fontSize: 'var(--text-md)', fontWeight: 600, color: 'var(--text-primary)' }}>
-          ATS Keyword Analysis
+          Keywords and gaps
         </h3>
         <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', marginTop: '4px' }}>
-          Identified from target job requirements and industry benchmarks.
+          See which keywords the review found and which are missing.
         </p>
       </div>
 
       {/* Percentage Match Bar */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--text-xs)', fontWeight: 600 }}>
-          <span style={{ color: 'var(--text-secondary)' }}>Keyword Match Rate</span>
+          <span style={{ color: 'var(--text-secondary)' }}>Keyword match rate</span>
           <span style={{ color: 'var(--accent-primary)', fontFamily: 'var(--font-numeric)', fontWeight: 700 }}>
             {percentage}%
           </span>
         </div>
         <div
-          style={{ height: '6px', backgroundColor: 'var(--bg-elevated)', borderRadius: '3px', overflow: 'hidden' }}
+          style={{ height: '6px', backgroundColor: 'var(--bg-elevated)', borderRadius: 'var(--radius-sm)', overflow: 'hidden' }}
           role="progressbar"
           aria-valuenow={percentage}
           aria-valuemin={0}
@@ -45,17 +45,17 @@ export const KeywordCloud: React.FC<KeywordCloudProps> = ({
         >
           <div
             className="progress-bar-fill"
-            style={{ height: '100%', backgroundColor: 'var(--accent-primary)', borderRadius: '3px',
+            style={{ height: '100%', backgroundColor: 'var(--accent-primary)', borderRadius: 'var(--radius-sm)',
               '--progress': percentage / 100 } as CSSProperties}
           />
         </div>
       </div>
 
-      {/* Matched Keywords with Lucide Check Icon */}
+      {/* Matched keywords with Lucide Check Icon */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-        <span style={{ fontSize: '10px', fontWeight: 700, color: 'var(--text-secondary)', letterSpacing: '0.05em', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '6px' }}>
+        <span style={{ fontSize: '10px', fontWeight: 700, color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '6px' }}>
           <CheckCircle2 style={{ width: '14px', height: '14px', color: 'var(--accent-primary)' }} />
-          Matched Keywords ({matchedKeywords.length})
+          Matched keywords ({matchedKeywords.length})
         </span>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
           {matchedKeywords.length > 0 ? (
@@ -65,16 +65,16 @@ export const KeywordCloud: React.FC<KeywordCloudProps> = ({
               </Badge>
             ))
           ) : (
-            <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>None identified</span>
+            <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>No matched keywords</span>
           )}
         </div>
       </div>
 
-      {/* Missing Keywords with Lucide Cross Icon */}
+      {/* Missing keywords with Lucide Cross Icon */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-        <span style={{ fontSize: '10px', fontWeight: 700, color: 'var(--text-secondary)', letterSpacing: '0.05em', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '6px' }}>
+        <span style={{ fontSize: '10px', fontWeight: 700, color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '6px' }}>
           <XCircle style={{ width: '14px', height: '14px', color: 'var(--accent-danger)' }} />
-          Missing Keywords ({missingKeywords.length})
+          Missing keywords ({missingKeywords.length})
         </span>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
           {missingKeywords.length > 0 ? (
@@ -84,7 +84,7 @@ export const KeywordCloud: React.FC<KeywordCloudProps> = ({
               </Badge>
             ))
           ) : (
-            <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>None missing</span>
+            <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>No missing keywords</span>
           )}
         </div>
       </div>

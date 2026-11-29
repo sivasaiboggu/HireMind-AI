@@ -109,7 +109,6 @@ export const ProgressRing: React.FC<ProgressRingProps> = ({
               fontSize: '8px',
               fontWeight: 600,
               color: 'var(--text-secondary)',
-              textTransform: 'uppercase',
               letterSpacing: '0.05em',
               marginTop: '4px'
             }}

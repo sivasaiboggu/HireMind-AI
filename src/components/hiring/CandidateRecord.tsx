@@ -198,8 +198,8 @@ export function CandidateRecord({ candidate, close, save, busy, error, clearErro
             <h3>Interview</h3>
             {interview ? (
               <>
-                <p><strong>{interview.topic}</strong> · {interview.status}</p>
-                <p className="muted">{interviewTime(interview.start)} · {interview.duration} minutes</p>
+                <p><strong>{interview.topic}</strong>, {interview.status}</p>
+                <p className="muted">{interviewTime(interview.start)}, {interview.duration} minutes</p>
                 {interview.status === 'Scheduled' && <div className="hiring-actions">
                   <Button variant="ghost" icon={<Download size={16} aria-hidden="true" />} onClick={() => downloadInterview(candidate, interview)}>Calendar file</Button>
                   <Button variant="ghost" onClick={() => edit('cancel')}>Cancel interview</Button>
@@ -223,7 +223,7 @@ export function CandidateRecord({ candidate, close, save, busy, error, clearErro
                 <strong>{entry.description}</strong>
                 <time dateTime={new Date(entry.at).toISOString()}>{interviewTime(entry.at)}</time>
                 {entry.notes && <p className="record-notes">{entry.notes}</p>}
-                {entry.interview && <p className="muted">{entry.interview.topic} · {interviewTime(entry.interview.start)} · {entry.interview.duration} min</p>}
+                {entry.interview && <p className="muted">{entry.interview.topic}, {interviewTime(entry.interview.start)}, {entry.interview.duration} min</p>}
               </li>)}
             </ol>
           </details>

@@ -108,7 +108,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
             rows={12}
             required
             disabled={loading}
-            placeholder="Type your response here..."
+            placeholder="Type your answer"
             value={answer}
             onChange={(e) => setAnswer(e.target.value)}
             style={{

@@ -24,7 +24,7 @@ export const SectionFeedback: React.FC<SectionFeedbackProps> = ({ sections }) =>
       case 'warn':
         return <Badge variant="warning">Improve</Badge>;
       case 'fail':
-        return <Badge variant="danger">Fix Required</Badge>;
+        return <Badge variant="danger">Needs work</Badge>;
     }
   };
 
@@ -51,9 +51,10 @@ export const SectionFeedback: React.FC<SectionFeedbackProps> = ({ sections }) =>
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', width: '100%' }}>
       <h3 style={{ fontSize: 'var(--text-md)', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '8px' }}>
-        Section-by-Section Analysis
+        Section feedback
       </h3>
 
+      {!sections.length && <p className="muted">This review has no section feedback.</p>}
       {sections.map((sect, idx) => {
         const isExpanded = expandedIndex === idx;
         return (
@@ -67,7 +68,7 @@ export const SectionFeedback: React.FC<SectionFeedbackProps> = ({ sections }) =>
               transition: 'transform 180ms var(--spring)'
             }}
           >
-            {/* Header Accordion Bar — a real button so keyboard users can
+            {/* Header Accordion Bar - a real button so keyboard users can
                 expand sections too; previously a clickable div. */}
             <button
               type="button"

@@ -83,7 +83,7 @@ function Privacy() {
 
 function AppRoutes() {
   const initializeAuth = useAppStore((state) => state.initializeAuth);
-  const { pathname, key } = useLocation();
+  const { pathname } = useLocation();
 
   useEffect(() => initializeAuth(), [initializeAuth]);
   useEffect(() => {
@@ -92,7 +92,7 @@ function AppRoutes() {
       '/interview': 'Mock interview', '/roadmap': 'Study plan', '/quiz': 'Practice lab',
       '/auth': 'Sign in', '/privacy': 'Privacy and data',
     };
-    document.title = `${titles[pathname] || 'Page not found'} · HireMind`;
+    document.title = `${titles[pathname] || 'Page not found'} | HireMind`;
   }, [pathname]);
 
   return (
@@ -104,7 +104,7 @@ function AppRoutes() {
           <Layout>
             <PageErrorBoundary key={pathname}>
               <Suspense fallback={<PageFallback />}>
-                <div className={key === 'default' ? undefined : 'page-enter'}>
+                <>
                   <Routes>
                     <Route index element={<Hiring />} />
                     <Route path="hiring" element={<Hiring />} />
@@ -115,7 +115,7 @@ function AppRoutes() {
                     <Route path="quiz" element={<QuizPractice />} />
                     <Route path="*" element={<MissingPage />} />
                   </Routes>
-                </div>
+                </>
               </Suspense>
             </PageErrorBoundary>
           </Layout>

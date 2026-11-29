@@ -6,10 +6,10 @@ It is a React 19 + TypeScript app built with Vite. AI features run on Google Gem
 
 ## What it does
 
-- **Hiring register:** add candidates, move them through stages, keep notes and decisions, and schedule interviews. Everything is stored in the browser unless you sign in.
-- **Resume analyzer:** upload a PDF resume and a job description. You get an ATS score with a breakdown of how it was built, matched and missing keywords, a guided fix list, and before/after rewrites for weak bullets.
+- **Hiring register:** add candidates, move them through stages, keep notes and decisions, and schedule interviews. The register stays in this browser, with separate records for guests and each account.
+- **Resume analyzer:** upload a PDF or paste your resume text. Add a job description to check its keywords. Review the ATS score, the score breakdown, matched and missing keywords, and a checklist of changes. AI review can suggest bullet rewrites.
 - **Candidate ranking:** paste a job description and the register is ordered by the same ATS audit, with matched and missing keywords per candidate. The panel says plainly that short application notes score lower than a full resume, so use the order to pick who to review first.
-- **Matching roles:** after an analysis, the app can rank a small set of sample job postings against your resume by meaning, using Gemini embeddings. The postings are labelled sample data, not live roles.
+- **Matching roles:** after an analysis, the app can rank a small set of sample job postings against your resume by meaning, using Gemini embeddings. The app labels these postings as samples.
 - **Mock interviews:** pick a role and question set, answer in writing, and get scored feedback with strengths and a model answer.
 - **Practice quizzes and coding:** written quizzes and coding practice with timed sessions. JavaScript and Python run in the browser; C++ and Java get AI code review only, not a compiler.
 - **Learning roadmaps:** a phased study plan for a target role, with topics, checklists, and resource links.
@@ -36,7 +36,7 @@ Get one from [Google AI Studio](https://aistudio.google.com/apikey). The key is 
 
 Signing in is optional. With Supabase configured (`VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`), history and profiles sync to your account. As a guest, everything stays in the browser's local storage.
 
-Other commands:
+Use these commands to build and check the app.
 
 ```bash
 npm run build    # production bundle
@@ -54,20 +54,20 @@ When the AI call fails (no key, quota, network), the analyzer falls back to the 
 
 AI calls time out at 60 seconds and retry up to 3 times for temporary failures such as rate limits. A bad key or unknown model fails straight away instead of retrying.
 
-## Limits, stated plainly
+## Limits
 
 - **No key, no AI.** Interview feedback, rewrites, roadmaps, and role matching need a Gemini key. The resume audit is the only part with a local fallback.
 - **Scores are a guide, not a verdict.** The ATS audit checks a resume against a job description with fixed rules. It does not predict whether a real recruiter or hiring system will shortlist you.
 - **Guest data lives in one browser.** Clear browser data and guest history is gone. Sign in with Supabase configured if you want history kept.
-- **No server-side AI or quota control.** Credits are tracked in the browser only. The optional Supabase edge function (`supabase/functions/gemini-proxy`) routes AI calls server-side only when `VITE_GEMINI_PROXY_URL` is set and a user is signed in.
-- **Heavy pages are code-split, but the first load is still large.** Vite warns that the main chunk is over 500 kB after minification. Further splitting is open work.
+- **AI routing depends on configuration.** The optional Supabase edge function (`supabase/functions/gemini-proxy`) routes AI calls server-side only when `VITE_GEMINI_PROXY_URL` is set and a user is signed in.
+- **Some tools load extra code on demand.** PDF review loads PDF.js, and Python practice loads Pyodide.
 - **Live Supabase behaviour is not fully covered by tests.** The suite uses mocked Supabase and storage. Row-level rules, token refresh, and multi-tab conflicts need a live test setup.
 
 ## Tests
 
-230 tests, 230 pass, 0 fail (run 29 Nov 2026 with `npm test`). They cover the ATS audit, candidate ranking, jobs-index search, output quality loop, retry and error handling, storage and auth boundaries, practice selection, and copy rules.
+Run `npm test` to check the ATS audit, candidate ranking, jobs-index search, output quality loop, retry and error handling, storage and auth boundaries, practice selection, and copy rules.
 
-Design and verification notes live in `docs/hiring-workspace.md`.
+The [design system](design-system/hiremind-ai/MASTER.md) documents shared tokens and page rules. See [hiring workspace notes](docs/hiring-workspace.md) for the hiring flow.
 
 ## Author
 

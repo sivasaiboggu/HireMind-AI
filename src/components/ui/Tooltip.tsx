@@ -60,15 +60,14 @@ export const Tooltip: React.FC<TooltipProps> = ({
             border: '1px solid var(--border-active)',
             borderRadius: 'var(--radius-sm)',
             color: 'var(--text-primary)',
-            fontSize: '10px',
+            fontSize: 'var(--text-xs)',
             fontWeight: 500,
             lineHeight: 1.2,
             whiteSpace: 'nowrap',
             pointerEvents: 'none',
-            boxShadow: '0 4px 12px rgba(0,0,0,0.5)',
+            boxShadow: 'var(--shadow-depth-2)',
             ...getTooltipPosition()
           }}
-          className="fade-in"
         >
           {content}
         </div>

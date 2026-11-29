@@ -29,7 +29,7 @@ export function SessionSummary({ session, onRetry, onDashboard }: SessionSummary
           <dd>
             <strong className="numeric" aria-hidden="true">{displayScore}<small>/10</small></strong>
             <span className="sr-only">{overallScore} out of 10</span>
-            <p className="muted">{config.jobRole} · {config.difficulty} · {config.interviewType.replace('-', ' ')}</p>
+            <p className="muted">{config.jobRole}, {config.difficulty}, {config.interviewType.replace('-', ' ')}</p>
           </dd>
         </dl>
         <dl className="interview-categories">

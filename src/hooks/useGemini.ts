@@ -10,7 +10,8 @@ export interface UseGeminiState<T> {
 
 export function useGemini<Args extends any[], T>(
   apiFn: (...args: Args) => Promise<T>,
-  creditCost: number = 5
+  creditCost: number = 5,
+  { announceError = true }: { announceError?: boolean } = {},
 ) {
   const [state, setState] = useState<UseGeminiState<T>>({
     data: null,
@@ -38,13 +39,13 @@ export function useGemini<Args extends any[], T>(
       } catch (err: any) {
         const error = err instanceof Error ? err : new Error(err?.message || 'AI generation failed');
         setState({ data: null, loading: false, error });
-        addToast('error', error.message);
+        if (announceError) addToast('error', error.message);
         return null;
       } finally {
         inFlight.current = false;
       }
     },
-    [apiFn, creditCost, useCredit, addToast]
+    [apiFn, creditCost, useCredit, addToast, announceError]
   );
 
   const reset = useCallback(() => {

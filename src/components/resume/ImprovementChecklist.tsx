@@ -23,7 +23,7 @@ interface Step {
 /**
  * Guided improvement checklist: every recommendation and every failed ATS
  * checklist item becomes one concrete step the user can tick off. Progress
- * is the user's own work — it never changes a score — and it is saved in
+ * is the user's own work - it never changes a score - and it is saved in
  * localStorage per analysis so a reload does not lose it.
  */
 export const ImprovementChecklist: React.FC<ImprovementChecklistProps> = ({
@@ -71,7 +71,7 @@ export const ImprovementChecklist: React.FC<ImprovementChecklistProps> = ({
     try {
       localStorage.setItem(storageKey, JSON.stringify([...done]));
     } catch {
-      // Storage full or unavailable — progress just stays in memory.
+      // Storage full or unavailable - progress stays in memory.
     }
   }, [storageKey, done]);
 
@@ -95,7 +95,7 @@ export const ImprovementChecklist: React.FC<ImprovementChecklistProps> = ({
           <h3 style={{ fontSize: 'var(--text-md)', fontWeight: 600 }}>Your improvement checklist</h3>
         </div>
         <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-          Nothing to fix — every recommendation is clear and every ATS check passed.
+          There are no fixes on this checklist.
         </p>
       </Card>
     );
@@ -112,8 +112,7 @@ export const ImprovementChecklist: React.FC<ImprovementChecklistProps> = ({
           <h3 style={{ fontSize: 'var(--text-md)', fontWeight: 600 }}>Your improvement checklist</h3>
         </div>
         <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', marginTop: '6px', lineHeight: 1.5 }}>
-          Work through these in order — highest impact first. Tick each one off as you fix it in
-          your resume, then re-run the audit to see the new score.
+          Start with the highest-impact fixes. Check off each change, then review the updated resume to see its score.
         </p>
       </div>
 
@@ -121,7 +120,7 @@ export const ImprovementChecklist: React.FC<ImprovementChecklistProps> = ({
 
       {allDone && (
         <p style={{ fontSize: 'var(--text-xs)', color: 'var(--accent-primary)', fontWeight: 600, lineHeight: 1.5 }}>
-          All fixes ticked off — re-run the audit on the updated resume to confirm the new score.
+          You checked off every fix. Review the updated resume to see its score.
         </p>
       )}
 
@@ -136,11 +135,8 @@ export const ImprovementChecklist: React.FC<ImprovementChecklistProps> = ({
                 gap: '12px',
                 alignItems: 'flex-start',
                 padding: '14px 16px',
-                backgroundColor: 'var(--bg-elevated)',
-                border: '1px solid var(--border-subtle)',
-                borderRadius: 'var(--radius-md)',
+                borderBlockStart: '1px solid var(--border-subtle)',
                 cursor: 'pointer',
-                opacity: isDone ? 0.65 : 1,
               }}
             >
               <input
@@ -157,7 +153,7 @@ export const ImprovementChecklist: React.FC<ImprovementChecklistProps> = ({
                 <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
                   {step.description}
                 </span>
-                <span style={{ fontSize: '10px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', color: priorityColor(step.priority) }}>
+                <span style={{ fontSize: '10px', fontWeight: 700, color: priorityColor(step.priority) }}>
                   {step.priority === 'HIGH' ? 'High impact' : step.priority === 'MED' ? 'Medium impact' : 'Low impact'}
                 </span>
               </span>

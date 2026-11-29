@@ -1,4 +1,4 @@
-import { useCountUp } from '../../hooks/useCountUp';
+const scoreFormat = new Intl.NumberFormat();
 
 interface ATSScoreCardProps {
   atsScore: number;
@@ -7,12 +7,11 @@ interface ATSScoreCardProps {
 }
 
 function Score({ label, score }: { label: string; score: number }) {
-  const displayScore = useCountUp(score, 360);
   return (
     <div className="review-score">
       <dt>{label}</dt>
       <dd>
-        <strong aria-hidden="true" className="numeric">{displayScore}<small>/100</small></strong>
+        <strong aria-hidden="true" className="numeric">{scoreFormat.format(score)}<small>/100</small></strong>
         <span className="sr-only">{score} out of 100</span>
         <meter min={0} max={100} value={score} aria-label={label} />
         <span className="muted">{score >= 80 ? 'Strong' : score >= 60 ? 'On track' : 'Needs work'}</span>
