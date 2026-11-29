@@ -144,7 +144,7 @@ function HiringRegister({ workspace }: { workspace: string }) {
       <section className="rank-panel" aria-labelledby="rank-title">
         <div className="rank-intro">
           <h2 id="rank-title">Rank candidates</h2>
-          <p>Paste the job description. Candidates are ranked on the application notes held for each of them — the same audit as a resume check, applied to every candidate the same way. Notes are short, so scores run lower than a full resume audit; use the order to pick who to review first, not as a final mark.</p>
+          <p>Paste the job description to rank candidates by their application notes using the same ATS audit for each candidate. Short notes tend to score lower than full resumes. Use the order to decide whom to review first.</p>
         </div>
         <label className="rank-label" htmlFor="rank-job-description">Job description</label>
         <textarea id="rank-job-description" rows={4} maxLength={10000} value={jobDescription}
@@ -155,10 +155,10 @@ function HiringRegister({ workspace }: { workspace: string }) {
           {ranked !== null && <Button variant="ghost" onClick={clearRanking}>Clear ranking</Button>}
         </div>
         {candidates !== null && candidates.length === 0 && (
-          <p className="rank-note" role="status">Add a candidate before ranking — the register is empty.</p>
+          <p className="rank-note" role="status">Add a candidate before ranking.</p>
         )}
         {rankingStale && (
-          <p className="rank-note" role="status">The register changed since this ranking — rank again for current numbers.</p>
+          <p className="rank-note" role="status">The register changed. Rank candidates again to update the scores.</p>
         )}
         {ranked !== null && ranked.length > 0 && (
           <ol className="rank-list">
@@ -179,10 +179,10 @@ function HiringRegister({ workspace }: { workspace: string }) {
                       {entry.matchedKeywords.length > 0 ? (
                         <>Matched: {matched.join(', ')}{entry.matchedKeywords.length > 6 ? `, and ${entry.matchedKeywords.length - 6} more` : ''}</>
                       ) : (
-                        <>No application notes — scored 0.</>
+                        <>No application notes. Score 0.</>
                       )}
                       {entry.missingKeywords.length > 0 && (
-                        <> · Missing: {missing.join(', ')}{entry.missingKeywords.length > 6 ? `, and ${entry.missingKeywords.length - 6} more` : ''}</>
+                        <> Missing: {missing.join(', ')}{entry.missingKeywords.length > 6 ? `, and ${entry.missingKeywords.length - 6} more` : ''}</>
                       )}
                     </span>
                   </span>
@@ -214,7 +214,7 @@ function HiringRegister({ workspace }: { workspace: string }) {
             </div>
           </div>
           {stage !== 'All' && <div className="register-filter">
-            <span>Stage · {stage}</span><button type="button" className="text-control" onClick={() => setStage('All')}>Show all stages</button>
+            <span>Stage: {stage}</span><button type="button" className="text-control" onClick={() => setStage('All')}>Show all stages</button>
           </div>}
           {loadError ? <div className="register-empty">
             <p className="error-text" role="alert">{loadError}</p>
@@ -258,7 +258,7 @@ function HiringRegister({ workspace }: { workspace: string }) {
               {scheduled.map(({ id, name, interview }) => <li key={id}>
                 <time dateTime={new Date(interview.start).toISOString()}>{interviewTime(interview.start)}</time>
                 <button type="button" className="record-link" onClick={() => open({ id })}>
-                  <span><strong>{name}</strong><small>{interview.topic} · {interview.duration} min</small></span>
+                  <span><strong>{name}</strong><small>{interview.topic}, {interview.duration} min</small></span>
                   <ArrowUpRight size={16} aria-hidden="true" />
                 </button>
                 {interview.start <= now && <p className="agenda-note">Awaiting outcome</p>}

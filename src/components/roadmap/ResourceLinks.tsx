@@ -23,7 +23,7 @@ export const ResourceLinks: React.FC<ResourceLinksProps> = ({ resources }) => {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', width: '100%' }}>
-      <span style={{ fontSize: '9px', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
+      <span style={{ fontSize: '9px', fontWeight: 700, color: 'var(--text-muted)' }}>
         Curated Study Materials
       </span>
       <div 

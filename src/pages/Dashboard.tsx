@@ -1,6 +1,6 @@
 import { useState, type CSSProperties, type FormEvent } from 'react';
-import { ArrowRight, ArrowUpRight, FileText, Mic, Map, Search, Trash2 } from 'lucide-react';
-import { Link, useNavigate } from 'react-router-dom';
+import { ArrowUpRight, FileText, Mic, Map, Search, Trash2 } from 'lucide-react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { z } from 'zod/mini';
 import { Button } from '../components/ui/Button';
 import { safeLocalGet, safeLocalSet, useAppStore } from '../store/appStore';
@@ -21,15 +21,15 @@ const historyTypes = [
 type HistoryType = typeof historyTypes[number]['id'];
 
 const actions = [
-  { title: 'Review a resume', detail: 'See which keywords are missing and what to rewrite.', to: '/resume', icon: FileText },
-  { title: 'Rehearse an interview', detail: 'Answer questions for your role and get feedback.', to: '/interview', icon: Mic },
+  { title: 'Practice an interview', detail: 'Answer questions for your role and get feedback.', to: '/interview', icon: Mic },
   { title: 'Build a study plan', detail: 'Break a target role into skills to work on each week.', to: '/roadmap', icon: Map },
 ];
 
 export function Dashboard() {
   const store = useAppStore();
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState<HistoryType>('resume');
+  const [params, setParams] = useSearchParams();
+  const activeTab = historyTypes.find(({ id }) => id === params.get('saved'))?.id ?? 'resume';
   const [search, setSearch] = useState('');
   const [guestName, setGuestName] = useState(() => safeLocalGet('hiremind_guest_name') || '');
   const [guestRole, setGuestRole] = useState(() => safeLocalGet('hiremind_guest_role') || '');
@@ -50,10 +50,10 @@ export function Dashboard() {
       ...item, name: item.jobRole, detail: `ATS score ${item.atsScore}%`,
     })),
     interview: store.interviewHistory.map((item) => ({
-      ...item, name: item.config.jobRole, detail: `${item.overallScore}/10 · ${item.answers.length} answers`,
+      ...item, name: item.config.jobRole, detail: `${item.overallScore}/10, ${item.answers.length} answers`,
     })),
     roadmap: store.roadmapHistory.map((item) => ({
-      ...item, name: item.role, detail: `${item.phases.length} phases · ${item.totalWeeks} weeks`,
+      ...item, name: item.role, detail: `${item.phases.length} phases, ${item.totalWeeks} weeks`,
     })),
   };
   const filtered = history[activeTab].filter((item) => item.name.toLowerCase().includes(search.trim().toLowerCase()));
@@ -106,19 +106,18 @@ export function Dashboard() {
     <div className="container dashboard">
       <section className="overview-lead" aria-labelledby="overview-title">
         <div className="overview-intro">
-          {targetRole && <p className="meta-label">{targetRole}</p>}
           <h1 id="overview-title">Career overview</h1>
           <p>{name?.trim() ? `${name.trim().split(/\s+/)[0]}, use this space to review your resume, rehearse answers, and plan what to study.` : 'Review your resume, rehearse interview answers, and plan what to study.'}</p>
-          <Link to="/resume" className="button primary-button">{lastResume ? 'Open resume review' : 'Review your resume'}<ArrowRight size={18} aria-hidden="true" /></Link>
+          <Link to="/resume" className="button primary-button">{lastResume ? 'Open resume review' : 'Review your resume'}</Link>
         </div>
         <aside className="readiness-sheet" aria-labelledby="readiness-label">
-          <div className="sheet-top"><h2 id="readiness-label" className="meta-label">Career readiness</h2><ArrowUpRight size={19} aria-hidden="true" /></div>
-          <p className="readiness-number numeric">{lastResume || interviewCount ? <>{readiness}<small>%</small></> : '—'}</p>
-          <div className="readiness-track" aria-hidden="true"><span style={{ '--progress': readiness / 100 } as CSSProperties} /></div>
+          <div className="sheet-top"><h2 id="readiness-label">Career readiness</h2></div>
+          <p className="readiness-number numeric">{lastResume || interviewCount ? <>{readiness}<small>%</small></> : 'Pending'}</p>
+          {(lastResume || interviewCount > 0) && <div className="readiness-track" aria-hidden="true"><span style={{ '--progress': readiness / 100 } as CSSProperties} /></div>}
           <p>{lastResume || interviewCount ? 'Based on your latest resume score and average interview score, where available.' : 'Your score will appear after your first resume review or scored interview.'}</p>
         </aside>
         <dl className="score-ledger" aria-label="Preparation scores">
-          <div><dt>Latest ATS score</dt><dd>{lastResume ? `${lastResume.atsScore}%` : '—'}</dd></div>
+          <div><dt>Latest ATS score</dt><dd>{lastResume ? `${lastResume.atsScore}%` : 'Pending'}</dd></div>
           <div><dt>Interviews completed</dt><dd>{interviewCount}</dd></div>
           <div><dt>Skills in active plan</dt><dd>{store.activeRoadmap?.skillGaps.length || 0}</dd></div>
         </dl>
@@ -166,19 +165,19 @@ export function Dashboard() {
         <div className="history-controls">
           <div className="tabs" role="group" aria-label="Saved work type">
             {historyTypes.map(({ id, label }) => (
-              <button type="button" key={id} aria-pressed={id === activeTab} onClick={() => setActiveTab(id)}>{label}</button>
+              <button type="button" key={id} aria-pressed={id === activeTab} onClick={() => setParams({ saved: id })}>{label}</button>
             ))}
           </div>
           <div className="history-search"><Search size={16} aria-hidden="true" /><input type="search" aria-label="Filter by role" placeholder="Filter by role" value={search} onChange={(event) => setSearch(event.target.value)} /></div>
         </div>
         {filtered.length === 0 ? (
-          <p className="blank-note">{search.trim() ? 'No saved work matches that role.' : `No saved ${historyTypes.find(({ id }) => id === activeTab)?.label.toLowerCase()} yet.`}</p>
+          <p className="blank-note">{search.trim() ? 'No saved work matches that role.' : `No saved ${activeTab === 'resume' ? 'resume reviews' : activeTab === 'interview' ? 'interviews' : 'study plans'} yet.`}</p>
         ) : (
           <ul className="history-list">
             {filtered.map((item) => (
               <li key={item.id}>
                 <button type="button" className="record-link" onClick={() => openRecord(activeTab, item.id)}>
-                  <strong>{item.name}</strong><small>{new Date(item.timestamp).toLocaleDateString()} · {item.detail}</small>
+                  <strong>{item.name}</strong><small><time dateTime={new Date(item.timestamp).toISOString()}>{new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(item.timestamp)}</time> <span>{item.detail}</span></small>
                 </button>
                 <button type="button" className="icon-control history-delete" aria-label={`Delete ${item.name}`} onClick={() => deleteRecord[activeTab](item.id)}><Trash2 size={16} aria-hidden="true" /></button>
               </li>

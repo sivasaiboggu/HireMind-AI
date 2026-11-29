@@ -4,7 +4,6 @@ import { ResumeUploader } from '../components/resume/ResumeUploader';
 import { ATSScoreCard } from '../components/resume/ATSScoreCard';
 import { ResumeAnalysis } from '../components/resume/ResumeAnalysis';
 import { Skeleton } from '../components/ui/Skeleton';
-import { ProgressiveLoader } from '../components/ui/ProgressiveLoader';
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import { useGemini } from '../hooks/useGemini';
@@ -15,7 +14,7 @@ import { buildScoreBreakdown } from '../services/score-breakdown';
 import { localAuditReason, type LocalAuditReason } from '../services/local-audit';
 import { useAppStore, generateId } from '../store/appStore';
 import { SavedResumeAnalysis } from '../types';
-import { Activity, Terminal, ShieldCheck, Download, Info, Search } from 'lucide-react';
+import { Terminal, Download, Info, Search } from 'lucide-react';
 import '../styles/globals.css';
 import '../styles/animations.css';
 
@@ -23,9 +22,9 @@ import '../styles/animations.css';
 function toMarkdownReport(analysis: SavedResumeAnalysis): string {
   const breakdown = buildScoreBreakdown(analysis);
   const lines = [
-    `# HireMind AI — Resume ATS Report`,
+    `# HireMind AI resume ATS report`,
     ``,
-    `Role: ${analysis.jobRole} · Experience: ${analysis.experienceLevel} · ${new Date(analysis.timestamp).toLocaleDateString()}`,
+    `Role: ${analysis.jobRole}\nExperience: ${analysis.experienceLevel}\nDate: ${new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(analysis.timestamp)}`,
     analysis.isLocalAudit ? `Method: local deterministic audit (AI was unavailable)` : `Method: AI analysis`,
     ``,
     `| Metric | Score |`,
@@ -36,8 +35,8 @@ function toMarkdownReport(analysis: SavedResumeAnalysis): string {
     `| Overall | ${analysis.overallScore}/100 |`,
     ``,
     `## How the ATS score is built`,
-    ...breakdown.parts.map((p) => `- ${p.label}: ${p.points}/${p.weight} pts — ${p.detail}`),
-    ...(breakdown.nextFix ? [``, `What to fix next: ${breakdown.nextFix.title} — ${breakdown.nextFix.description}`] : []),
+    ...breakdown.parts.map((p) => `- ${p.label}: ${p.points}/${p.weight} pts; ${p.detail}`),
+    ...(breakdown.nextFix ? [``, `What to fix next: ${breakdown.nextFix.title}; ${breakdown.nextFix.description}`] : []),
     ``,
     `## Matched keywords`,
     analysis.matchedKeywords.length ? analysis.matchedKeywords.join(', ') : 'None',
@@ -46,7 +45,7 @@ function toMarkdownReport(analysis: SavedResumeAnalysis): string {
     analysis.missingKeywords.length ? analysis.missingKeywords.join(', ') : 'None',
     ``,
     `## Recommendations`,
-    ...analysis.recommendations.map((r) => `- [${r.priority}] ${r.title} — ${r.description}`),
+    ...analysis.recommendations.map((r) => `- [${r.priority}] ${r.title}; ${r.description}`),
     ``,
     `## ATS checklist`,
     ...analysis.atsChecklist.map((c) => `- [${c.checked ? 'x' : ' '}] ${c.label}`),
@@ -57,11 +56,8 @@ function toMarkdownReport(analysis: SavedResumeAnalysis): string {
 
 export const ResumeAnalyzer: React.FC = () => {
   const { addResumeAnalysis, activeResume, setActiveResume } = useAppStore();
-  const { execute, loading, error, reset } = useGemini(gemini.analyzeResume, 10); // cost 10 credits
+  const { execute, loading, error, reset } = useGemini(gemini.analyzeResume, 10, { announceError: false }); // cost 10 credits
 
-  // State to track current input fields for display in result
-  const [currentRole, setCurrentRole] = useState(activeResume?.jobRole || '');
-  const [currentExp, setCurrentExp] = useState(activeResume?.experienceLevel || '');
   // Why the current result is a local audit (null when it is an AI review).
   const [auditReason, setAuditReason] = useState<LocalAuditReason | null>(
     activeResume?.isLocalAudit ? 'unavailable' : null,
@@ -70,7 +66,7 @@ export const ResumeAnalyzer: React.FC = () => {
   // Jobs-index search: the raw resume text of the last analysis, and the
   // matching roles found in the index. The index is built once (the sample
   // postings are embedded a single time) and reused for later searches.
-  // Embeddings are not charged credits — they run on the free Gemini tier.
+  // Embeddings are not charged credits - they run on the free Gemini tier.
   const [lastResumeText, setLastResumeText] = useState('');
   const [roleMatches, setRoleMatches] = useState<JobSearchHit[] | null>(null);
   const [rolesLoading, setRolesLoading] = useState(false);
@@ -89,7 +85,7 @@ export const ResumeAnalyzer: React.FC = () => {
       if (!jobsIndexRef.current) {
         jobsIndexRef.current = await buildJobsIndex(SAMPLE_JOBS, (text) => gemini.embedText(text));
         if (jobsIndexRef.current.jobs.length === 0) {
-          setRolesError('The jobs index could not be built — embeddings are unavailable. Connect a Google AI key and try again.');
+          setRolesError('Couldn’t load the jobs index. Check your Google AI connection and try again.');
           return;
         }
         if (jobsIndexRef.current.skipped.length > 0) {
@@ -126,8 +122,6 @@ export const ResumeAnalyzer: React.FC = () => {
   };
 
   const runAnalysis = async (resumeText: string, jobRole: string, experienceLevel: string, jobDescription?: string) => {
-    setCurrentRole(jobRole);
-    setCurrentExp(experienceLevel);
     // Keep the resume text for the jobs-index search; a new analysis clears
     // the previous matches so stale roles never show under a new resume.
     setLastResumeText(resumeText);
@@ -170,9 +164,6 @@ export const ResumeAnalyzer: React.FC = () => {
     reset();
     setAuditReason(reason);
     addResumeAnalysis(savedLocal);
-    useAppStore.getState().addToast('info', reason === 'credits'
-      ? 'Out of AI credits — showing a local ATS audit instead. Refill from the sidebar to use the AI review.'
-      : 'AI analysis was unavailable — showing a local ATS audit instead.');
   };
 
   const handleDownloadReport = () => {
@@ -198,96 +189,74 @@ export const ResumeAnalyzer: React.FC = () => {
   const displayAnalysis = activeResume;
 
   return (
-    <div className="container tool-page page-enter">
+    <div className="container tool-page resume-page">
       <PageHeading
         title={displayAnalysis ? 'Resume results' : 'Resume review'}
         action={displayAnalysis && !loading && (
-          <Button variant="ghost" onClick={handleDownloadReport}>
-            <Download size={16} aria-hidden="true" /> Download report
-          </Button>
+          <>
+            <Button variant="ghost" onClick={handleDownloadReport}>
+              <Download size={16} aria-hidden="true" /> Download report
+            </Button>
+            <Button onClick={handleReset}>Review another resume</Button>
+          </>
         )}
       >
         {displayAnalysis ? displayAnalysis.jobRole : 'Check how your resume lines up with the job you want.'}
       </PageHeading>
 
-      {/* Loading State Skeleton */}
       {loading && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '40px', width: '100%' }}>
-          {/* Thinking overlay */}
-          <ProgressiveLoader 
-            messages={[
-              "Reading the resume text...",
-              "Checking sections and contact details...",
-              "Matching keywords against the job description...",
-              "Checking word choice and bullet verbs...",
-              "Writing the recommendations..."
-            ]}
-            subtitle="This usually takes a few seconds."
-          />
-
-          {/* Core Skeletons */}
-          <div className="skeleton-grid-3">
-            <Skeleton height={140} />
-            <Skeleton height={140} />
-            <Skeleton height={140} />
-          </div>
-
-          <div className="skeleton-grid-2col">
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-              <Skeleton height={80} />
-              <Skeleton height={200} />
-              <Skeleton height={150} />
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-              <Skeleton height={250} />
-              <Skeleton height={150} />
-            </div>
+        <div className="review-loading" role="status">
+          <div><span className="busy-mark" aria-hidden="true" /> Reviewing your resume…</div>
+          <p className="muted">Checking keywords, sections, and formatting.</p>
+          <div className="skeleton-grid-3" aria-hidden="true">
+            <Skeleton height={100} />
+            <Skeleton height={100} />
+            <Skeleton height={100} />
           </div>
         </div>
       )}
 
       {/* Input Form / Uploader */}
-      {!loading && !displayAnalysis && (
-        <WorkSheet note={
-          <>
-            <h2>What you’ll get</h2>
-            <ul>
-              <li>An ATS score and missing keywords.</li>
-              <li>Checks for section structure and formatting.</li>
-              <li>Bullet rewrites when AI review is available.</li>
-            </ul>
-            <p>Add a job description for a closer keyword match.</p>
-          </>
-        }>
-          <ResumeUploader onAnalyze={handleAnalyze} loading={loading} />
-        </WorkSheet>
+      {!displayAnalysis && (
+        <div hidden={loading}>
+          <WorkSheet note={
+            <>
+              <h2>What you’ll get</h2>
+              <ul>
+                <li>An ATS score and missing keywords.</li>
+                <li>Checks for section structure and formatting.</li>
+                <li>Bullet rewrites when AI review is available.</li>
+              </ul>
+              <p>Add a job description for a closer keyword match.</p>
+            </>
+          }>
+            <ResumeUploader onAnalyze={handleAnalyze} loading={loading} />
+          </WorkSheet>
+        </div>
       )}
 
       {/* Results View */}
       {!loading && displayAnalysis && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+          <ATSScoreCard
+            atsScore={displayAnalysis.atsScore}
+            contentScore={displayAnalysis.contentScore}
+            formatScore={displayAnalysis.formatScore}
+          />
           {displayAnalysis.isLocalAudit && (
-            <Card hoverable={false} style={{ display: 'flex', gap: '12px', alignItems: 'flex-start', padding: '16px 20px', borderColor: 'var(--accent-warning)' }}>
+            <Card role="status" hoverable={false} className="local-audit-note">
               <Info style={{ width: '20px', height: '20px', color: 'var(--accent-warning)', flexShrink: 0, marginTop: '2px' }} />
               <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
                 <strong style={{ color: 'var(--text-primary)' }}>Local ATS audit.</strong>{' '}
                 {auditReason === 'credits'
-                  ? 'You’re out of AI credits. This review checks keywords, sections, numbers, and formatting in your browser. Refill credits to get rewrites and section feedback.'
+                  ? 'You’re out of AI credits. This review checked keywords, sections, numbers, and formatting in your browser. To get rewrites and section feedback, open Account and refill your credits.'
                   : 'This review checked keywords, sections, numbers, and formatting in your browser. Connect a Google AI key for rewrites and section feedback.'}
               </p>
             </Card>
           )}
-          <ATSScoreCard 
-            atsScore={displayAnalysis.atsScore} 
-            contentScore={displayAnalysis.contentScore} 
-            formatScore={displayAnalysis.formatScore} 
-          />
           {/* Detailed analysis cards */}
-          <ResumeAnalysis 
+          <ResumeAnalysis key={displayAnalysis.id}
             analysis={displayAnalysis} 
-            jobRole={displayAnalysis.jobRole} 
-            experienceLevel={displayAnalysis.experienceLevel} 
-            onReset={handleReset}
             analysisId={displayAnalysis.id}
           />
           {/* Jobs-index semantic search: which roles in the index match this resume */}
@@ -297,16 +266,16 @@ export const ResumeAnalyzer: React.FC = () => {
               <h3 style={{ fontSize: 'var(--text-md)', fontWeight: 600, margin: 0 }}>Matching roles</h3>
             </div>
             <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.5, margin: 0 }}>
-              Search the jobs index with this resume — embeddings rank the closest roles first.
-              The index holds sample postings, not live jobs, so treat the titles as directions, not openings.
+              Compare your resume with sample job postings. Use the results to explore roles.
             </p>
-            {!roleMatches && (
+            {!lastResumeText && <p className="muted">Review the resume again to search with its text.</p>}
+            {lastResumeText && !roleMatches && (
               <Button onClick={handleFindRoles} disabled={rolesLoading} style={{ width: 'fit-content' }}>
-                {rolesLoading ? 'Searching the index…' : 'Find matching roles'}
+                {rolesLoading ? 'Searching sample postings…' : rolesError ? 'Retry role search' : 'Find matching roles'}
               </Button>
             )}
             {rolesError && (
-              <p style={{ fontSize: 'var(--text-xs)', color: 'var(--accent-danger)', lineHeight: 1.5, margin: 0 }}>
+              <p role="alert" style={{ fontSize: 'var(--text-xs)', color: 'var(--accent-danger)', lineHeight: 1.5, margin: 0 }}>
                 {rolesError}
               </p>
             )}
@@ -325,10 +294,10 @@ export const ResumeAnalyzer: React.FC = () => {
                 {roleMatches.map((hit) => (
                   <li key={hit.job.id} style={{ display: 'flex', flexDirection: 'column', gap: '2px', borderTop: '1px solid var(--border-subtle)', paddingTop: '12px' }}>
                     <span style={{ fontSize: 'var(--text-sm)', fontWeight: 600, color: 'var(--text-primary)' }}>
-                      {hit.job.title} · {Math.round(hit.similarity * 100)}% match
+                      {hit.job.title} <small className="numeric">{new Intl.NumberFormat(undefined, { style: 'percent' }).format(hit.similarity)} match</small>
                     </span>
                     <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
-                      {hit.job.company} — {hit.job.location} · {hit.job.source} posting
+                      {hit.job.company}, {hit.job.location} ({hit.job.source} posting)
                     </span>
                   </li>
                 ))}
@@ -340,7 +309,7 @@ export const ResumeAnalyzer: React.FC = () => {
       
       {/* Error state card */}
       {!loading && error && (
-        <Card 
+        <Card role="alert"
           hoverable={false} 
           style={{ 
             borderColor: 'var(--accent-danger)', 

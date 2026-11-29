@@ -13,9 +13,6 @@ import '../../styles/animations.css';
 
 interface ResumeAnalysisProps {
   analysis: IResumeAnalysis;
-  jobRole: string;
-  experienceLevel: string;
-  onReset: () => void;
   /** Stable id of the saved analysis, used to persist checklist progress. */
   analysisId?: string;
 }
@@ -33,9 +30,11 @@ async function copyText(text: string): Promise<boolean> {
       el.style.opacity = '0';
       document.body.appendChild(el);
       el.select();
-      document.execCommand('copy');
-      document.body.removeChild(el);
-      return true;
+      try {
+        return document.execCommand('copy');
+      } finally {
+        el.remove();
+      }
     } catch {
       return false;
     }
@@ -44,38 +43,42 @@ async function copyText(text: string): Promise<boolean> {
 
 export const ResumeAnalysis: React.FC<ResumeAnalysisProps> = ({
   analysis,
-  jobRole,
-  experienceLevel,
-  onReset,
   analysisId,
 }) => {
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
   const [copiedAll, setCopiedAll] = useState(false);
+  const [copyError, setCopyError] = useState(false);
 
   const handleCopyOne = async (text: string, index: number) => {
+    setCopyError(false);
     if (await copyText(text)) {
       setCopiedIndex(index);
       setTimeout(() => setCopiedIndex((cur) => (cur === index ? null : cur)), 2000);
+    } else {
+      setCopyError(true);
     }
   };
 
   const handleCopyAll = async () => {
     const all = analysis.rewrites.map((r) => `• ${r.improved}`).join('\n');
+    setCopyError(false);
     if (await copyText(all)) {
       setCopiedAll(true);
       setTimeout(() => setCopiedAll(false), 2000);
+    } else {
+      setCopyError(true);
     }
   };
   const getPriorityBadge = (priority: 'HIGH' | 'MED' | 'LOW') => {
     switch (priority) {
-      case 'HIGH': return <Badge variant="danger">High Priority</Badge>;
-      case 'MED': return <Badge variant="warning">Medium Priority</Badge>;
-      case 'LOW': return <Badge variant="info">Low Priority</Badge>;
+      case 'HIGH': return <Badge variant="danger">High priority</Badge>;
+      case 'MED': return <Badge variant="warning">Medium priority</Badge>;
+      case 'LOW': return <Badge variant="info">Low priority</Badge>;
     }
   };
 
   // The signal label follows the overall score. It used to read "ATS SIGNAL
-  // ACTIVE" for every resume, including a 40/100 one — a green-looking claim
+  // ACTIVE" for every resume, including a 40/100 one - a green-looking claim
   // next to a failing score.
   const signal =
     analysis.overallScore >= 80
@@ -89,13 +92,11 @@ export const ResumeAnalysis: React.FC<ResumeAnalysisProps> = ({
       <div className="analysis-summary">
         <div>
           <h2>Overall review</h2>
-          <p className="muted">{jobRole} · {experienceLevel}</p>
         </div>
         <div className="summary-verdict">
           <strong className="numeric">{analysis.overallScore}<small>/100</small></strong>
           <span style={{ color: signal.color }}>{signal.label}</span>
         </div>
-        <Button variant="ghost" onClick={onReset}>Review another resume <ArrowRight size={16} aria-hidden="true" /></Button>
       </div>
 
       {/* How the score is built + what to fix next */}
@@ -114,7 +115,7 @@ export const ResumeAnalysis: React.FC<ResumeAnalysisProps> = ({
             missingKeywords={analysis.missingKeywords} 
           />
 
-          {/* AI Rewrite Suggestions — before / after comparison */}
+          {/* AI Rewrite Suggestions - before / after comparison */}
           <Card hoverable={false} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -124,17 +125,16 @@ export const ResumeAnalysis: React.FC<ResumeAnalysisProps> = ({
               {analysis.rewrites.length > 0 && (
                 <Button variant="ghost" onClick={handleCopyAll} style={{ whiteSpace: 'nowrap', flexShrink: 0 }}>
                   {copiedAll ? <CheckCheck style={{ width: '16px', height: '16px' }} /> : <Copy style={{ width: '16px', height: '16px' }} />}
-                  {copiedAll ? 'Copied all' : 'Copy all improved bullets'}
+                  {copiedAll ? 'Copied all' : 'Copy all rewrites'}
                 </Button>
               )}
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+              {copyError && <p className="form-error" role="alert">Couldn’t copy the rewrite. Select the text to copy it.</p>}
               {analysis.rewrites.length === 0 ? (
                 <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-                  No rewrite proposals here. The offline local audit scores the resume
-                  honestly but cannot write personalised rewrites — run the AI analysis
-                  with a Gemini key to get STAR-framework rewrites for weak bullets.
+                  There are no suggested rewrites in this review.
                 </p>
               ) : (
                 analysis.rewrites.map((rewrite, idx) => (
@@ -145,24 +145,22 @@ export const ResumeAnalysis: React.FC<ResumeAnalysisProps> = ({
                     flexDirection: 'column',
                     gap: '12px',
                     padding: '16px',
-                    backgroundColor: 'var(--bg-elevated)',
-                    border: '1px solid var(--border-subtle)',
-                    borderRadius: 'var(--radius-md)'
+                    borderBlockStart: '1px solid var(--border-subtle)'
                   }}
                 >
                   <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
-                    <span style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>
+                    <span style={{ fontSize: 'var(--text-xs)', fontWeight: 700, color: 'var(--text-muted)' }}>
                       Rewrite {idx + 1} of {analysis.rewrites.length}
                     </span>
                     <Button variant="ghost" onClick={() => handleCopyOne(rewrite.improved, idx)} style={{ whiteSpace: 'nowrap', flexShrink: 0 }}>
                       {copiedIndex === idx ? <CheckCheck style={{ width: '16px', height: '16px' }} /> : <Copy style={{ width: '16px', height: '16px' }} />}
-                      {copiedIndex === idx ? 'Copied' : 'Copy improved bullet'}
+                      {copiedIndex === idx ? 'Copied' : 'Copy rewrite'}
                     </Button>
                   </div>
                   <div className="rewrite-compare-grid">
                     <div style={{ borderLeft: '2px solid var(--danger-wash)', paddingLeft: '12px' }}>
-                      <div style={{ fontSize: '9px', fontWeight: 700, color: 'var(--accent-danger)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '4px' }}>
-                        Before (weak bullet)
+                      <div style={{ fontSize: 'var(--text-xs)', fontWeight: 700, color: 'var(--accent-danger)', marginBottom: '4px' }}>
+                        Original
                       </div>
                       <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', fontStyle: 'italic', lineHeight: 1.5 }}>
                         “{rewrite.original}”
@@ -172,8 +170,8 @@ export const ResumeAnalysis: React.FC<ResumeAnalysisProps> = ({
                       <ArrowRight style={{ width: '18px', height: '18px' }} />
                     </div>
                     <div style={{ borderLeft: '2px solid var(--accent-wash)', paddingLeft: '12px' }}>
-                      <div style={{ fontSize: '9px', fontWeight: 700, color: 'var(--accent-primary)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '4px' }}>
-                        After (STAR framework)
+                      <div style={{ fontSize: 'var(--text-xs)', fontWeight: 700, color: 'var(--accent-primary)', marginBottom: '4px' }}>
+                        Suggested rewrite
                       </div>
                       <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-primary)', fontWeight: 500, lineHeight: 1.5 }}>
                         “{rewrite.improved}”
@@ -205,6 +203,7 @@ export const ResumeAnalysis: React.FC<ResumeAnalysisProps> = ({
             </div>
             
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+              {!analysis.recommendations.length && <p className="muted">This review has no recommendations.</p>}
               {analysis.recommendations.slice(0, 5).map((rec, index) => (
                 <div 
                   key={rec.id || index}
@@ -213,9 +212,7 @@ export const ResumeAnalysis: React.FC<ResumeAnalysisProps> = ({
                     flexDirection: 'column',
                     gap: '8px',
                     padding: '16px',
-                    backgroundColor: 'var(--bg-elevated)',
-                    border: '1px solid var(--border-subtle)',
-                    borderRadius: 'var(--radius-md)'
+                    borderBlockStart: '1px solid var(--border-subtle)'
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -240,6 +237,7 @@ export const ResumeAnalysis: React.FC<ResumeAnalysisProps> = ({
             </div>
             
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              {!analysis.atsChecklist.length && <p className="muted">This review has no checklist results.</p>}
               {analysis.atsChecklist.map((item, idx) => (
                 <div 
                   key={idx}
@@ -248,14 +246,13 @@ export const ResumeAnalysis: React.FC<ResumeAnalysisProps> = ({
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     padding: '10px 16px',
-                    backgroundColor: 'var(--bg-elevated)',
-                    borderRadius: 'var(--radius-md)',
-                    border: '1px solid var(--border-subtle)'
+                    borderBlockStart: '1px solid var(--border-subtle)'
                   }}
                 >
                   <span style={{ fontSize: 'var(--text-xs)', fontWeight: 500, color: 'var(--text-secondary)' }}>
                     {item.label}
                   </span>
+                    <span className="sr-only">{item.checked ? 'Passed' : 'Needs work'}</span>
                   {item.checked ? (
                     <div style={{ color: 'var(--accent-primary)', display: 'flex', alignItems: 'center' }}>
                       <Check style={{ width: '16px', height: '16px' }} />

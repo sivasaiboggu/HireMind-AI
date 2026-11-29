@@ -45,7 +45,7 @@ export const FeedbackPanel: React.FC<FeedbackPanelProps> = ({
         <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
           <Card hoverable={false} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '32px 16px', gap: '16px' }}>
             <ProgressRing score={feedback.overallScore * 10} size={100} strokeWidth={8} label="Overall Score" />
-            <span style={{ fontSize: '11px', color: 'var(--text-secondary)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+            <span style={{ fontSize: '11px', color: 'var(--text-secondary)', fontWeight: 600 }}>
               Evaluation Complete
             </span>
           </Card>
@@ -65,7 +65,7 @@ export const FeedbackPanel: React.FC<FeedbackPanelProps> = ({
           <Card hoverable={false} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
             {/* Strengths */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              <span style={{ fontSize: '10px', fontWeight: 700, color: 'var(--accent-primary)', letterSpacing: '0.05em', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <span style={{ fontSize: '10px', fontWeight: 700, color: 'var(--accent-primary)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <Check style={{ width: '14px', height: '14px' }} /> What you did well
               </span>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -82,7 +82,7 @@ export const FeedbackPanel: React.FC<FeedbackPanelProps> = ({
 
             {/* Improvements */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              <span style={{ fontSize: '10px', fontWeight: 700, color: 'var(--accent-secondary)', letterSpacing: '0.05em', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <span style={{ fontSize: '10px', fontWeight: 700, color: 'var(--accent-secondary)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <AlertTriangle style={{ width: '14px', height: '14px' }} /> Key Areas to improve
               </span>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>

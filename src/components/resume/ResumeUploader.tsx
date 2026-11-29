@@ -1,5 +1,5 @@
-import React, { useState, useRef } from 'react';
-import { Upload, AlertCircle, ArrowRight } from 'lucide-react';
+import React, { useState, useRef, useId } from 'react';
+import { FileText, AlertCircle } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { z } from 'zod/mini';
 
@@ -22,6 +22,11 @@ export const ResumeUploader: React.FC<ResumeUploaderProps> = ({
   const [fileName, setFileName] = useState('');
   const [parsing, setParsing] = useState(false);
   const [parseError, setParseError] = useState('');
+  const [textError, setTextError] = useState('');
+  const [roleError, setRoleError] = useState('');
+  const fieldId = useId();
+  const roleRef = useRef<HTMLInputElement>(null);
+  const textRef = useRef<HTMLTextAreaElement>(null);
   // Drag-enter/leave fire per child element, so a bare boolean flickers as
   // the pointer crosses the dropzone's children. Count depth instead: the
   // highlight stays on until the drag truly leaves the whole dropzone.
@@ -42,49 +47,50 @@ export const ResumeUploader: React.FC<ResumeUploaderProps> = ({
     for (let i = 1; i <= pages; i++) {
       const page = await pdf.getPage(i);
       const textContent = await page.getTextContent();
-      // TextMarkedContent items carry no .str — guard so "undefined" never
+      // TextMarkedContent items carry no .str - guard so "undefined" never
       // leaks into the extracted text.
       fullText += textContent.items.map((item: any) => item.str ?? '').join(' ') + '\n';
     }
     return fullText;
   };
 
-  const MAX_FILE_BYTES = 5 * 1024 * 1024; // 5 MB — large scans waste parse time
+  const MAX_FILE_BYTES = 5 * 1024 * 1024; // 5 MB - large scans waste parse time
   const MAX_PDF_PAGES = 40;
   const MIN_RESUME_WORDS = 20;
 
   const handleFile = async (file: File) => {
     // Some browsers and OS share dialogs report no MIME type (or a generic
-    // octet-stream) for PDFs — accept by extension in that case instead of
+    // octet-stream) for PDFs - accept by extension in that case instead of
     // rejecting a valid resume.
     const looksLikePdf = file.type === 'application/pdf' ||
       file.type === '' ||
       file.type === 'application/octet-stream';
     if (!looksLikePdf || !file.name.toLowerCase().endsWith('.pdf')) {
-      setParseError('Only PDF resume documents are currently supported.');
+      setParseError('Choose a PDF or paste your resume text.');
       return;
     }
     if (file.size > MAX_FILE_BYTES) {
-      setParseError(`That PDF is ${(file.size / 1024 / 1024).toFixed(1)} MB — please use a file under 5 MB.`);
+      setParseError(`This PDF is ${new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 }).format(file.size / 1024 / 1024)} MB. Choose a PDF up to 5 MB.`);
       return;
     }
+    setTextError('');
     setParsing(true);
     setParseError('');
     try {
       const text = await extractTextFromPdf(file);
       if (text.split(/\s+/).filter(Boolean).length < MIN_RESUME_WORDS) {
-        setParseError('No readable text was found in this PDF. It may be a scanned image — please paste your resume text instead.');
+        setParseError('This PDF has too little readable text. Paste the full resume below.');
         setResumeText('');
         setFileName('');
         return;
       }
-      // Only claim success once the text is actually extracted — previously
+      // Only claim success once the text is actually extracted - previously
       // the name was shown as "loaded successfully" even when parsing failed.
       setFileName(file.name);
       setResumeText(text);
     } catch (err) {
       console.error(err);
-      setParseError('Failed to parse text from the uploaded PDF document. Please try copy-pasting.');
+      setParseError('Couldn’t read this PDF. Choose it again or paste your resume text.');
       setFileName('');
     } finally {
       setParsing(false);
@@ -119,7 +125,7 @@ export const ResumeUploader: React.FC<ResumeUploaderProps> = ({
   const handleSelectFile = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     // Clear the input so picking the same file again still fires onChange.
-    // Without this, re-selecting a file that failed to parse did nothing —
+    // Without this, re-selecting a file that failed to parse did nothing -
     // the value never changed, so no event fired and the user was stuck.
     e.target.value = '';
     if (file) handleFile(file);
@@ -133,15 +139,18 @@ export const ResumeUploader: React.FC<ResumeUploaderProps> = ({
     e.preventDefault();
     const role = roleInput.safeParse(jobRole);
     if (!role.success) {
-      setParseError('Enter the target role.');
+      setRoleError('Enter the target role.');
+      roleRef.current?.focus();
       return;
     }
     if (!resumeText.trim()) {
-      setParseError('Please upload a PDF resume or paste your resume text below.');
+      setTextError('Choose a PDF or paste your resume text.');
+      textRef.current?.focus();
       return;
     }
     if (resumeText.split(/\s+/).filter(Boolean).length < MIN_RESUME_WORDS) {
-      setParseError('That resume text looks too short to audit — please paste the full resume.');
+      setTextError('Paste the full resume. The review needs at least 20 words.');
+      textRef.current?.focus();
       return;
     }
     void onAnalyze(resumeText, role.data, experienceLevel, jobDescription);
@@ -151,7 +160,10 @@ export const ResumeUploader: React.FC<ResumeUploaderProps> = ({
     <form onSubmit={handleSubmit} className="form-stack form-work">
       <div className="control-pair">
         <label className="form-field">Target role
-          <input required placeholder="Frontend engineer" value={jobRole} onChange={(event) => setJobRole(event.target.value)} />
+          <input ref={roleRef} required placeholder="Frontend engineer" value={jobRole}
+            aria-invalid={!!roleError} aria-describedby={roleError ? `${fieldId}-role` : undefined}
+            onChange={(event) => { setJobRole(event.target.value); setRoleError(''); }} />
+          {roleError && <span id={`${fieldId}-role`} className="form-error" role="alert">{roleError}</span>}
         </label>
         <label className="form-field">Experience level
           <select value={experienceLevel} onChange={(event) => setExperienceLevel(event.target.value)}>
@@ -163,36 +175,46 @@ export const ResumeUploader: React.FC<ResumeUploaderProps> = ({
         </label>
       </div>
 
-      <input type="file" ref={fileInputRef} hidden accept=".pdf" onChange={handleSelectFile} />
-      <button
-        type="button"
-        className="upload-field"
-        data-dragging={isDragging}
-        onDragEnter={onDragEnter}
-        onDragOver={onDragOver}
-        onDragLeave={onDragLeave}
-        onDrop={onDrop}
-        onClick={triggerFileSelect}
-        disabled={parsing}
-        aria-busy={parsing}
-      >
-        {parsing ? <span className="busy-mark" aria-hidden="true" /> : <Upload size={20} aria-hidden="true" />}
-        <span>
-          <strong>{parsing ? 'Reading your PDF…' : fileName || 'Choose a resume PDF'}</strong>
-          <small>{fileName ? 'Choose or drop a PDF to replace it' : 'Or drop a PDF here. Up to 5 MB.'}</small>
-        </span>
-      </button>
+      <div className="resume-upload">
+        <input type="file" ref={fileInputRef} hidden accept=".pdf" onChange={handleSelectFile} />
+        <button
+          type="button"
+          className="upload-field"
+          data-dragging={isDragging}
+          onDragEnter={onDragEnter}
+          onDragOver={onDragOver}
+          onDragLeave={onDragLeave}
+          onDrop={onDrop}
+          onClick={triggerFileSelect}
+          disabled={parsing}
+          aria-busy={parsing}
+          aria-describedby={parseError ? `${fieldId}-pdf` : undefined}
+        >
+          {parsing ? <span className="busy-mark" aria-hidden="true" /> : <FileText size={24} strokeWidth={1.5} aria-hidden="true" />}
+          <span>
+            <strong>{parsing ? 'Reading your PDF…' : fileName || 'Choose a resume PDF'}</strong>
+            <small>{parsing ? 'Extracting text' : fileName ? 'Replace PDF' : 'Or drop a PDF up to 5 MB.'}</small>
+          </span>
+        </button>
 
-      {parseError && <p className="form-error" role="alert"><AlertCircle size={16} aria-hidden="true" />{parseError}</p>}
+        {parseError && <p id={`${fieldId}-pdf`} className="form-error" role="alert"><AlertCircle size={16} aria-hidden="true" />{parseError}</p>}
+        <p className="sr-only" role="status">{parsing ? 'Reading your PDF…' : fileName ? 'Resume text is ready to review.' : ''}</p>
+      </div>
 
       <label className="form-field">Resume text
-        <textarea rows={7} placeholder="Paste your resume or review the text extracted from your PDF." value={resumeText} onChange={(event) => setResumeText(event.target.value)} />
+        <textarea ref={textRef} rows={4} placeholder="Paste your resume or check the text from your PDF." value={resumeText}
+          aria-invalid={!!textError} aria-describedby={textError ? `${fieldId}-text` : undefined}
+          onChange={(event) => { setResumeText(event.target.value); setTextError(''); }} />
+        {textError && <span id={`${fieldId}-text`} className="form-error" role="alert">{textError}</span>}
       </label>
-      <label className="form-field">Job description <span className="muted">(optional)</span>
-        <textarea rows={4} placeholder="Paste the job description to check its keywords." value={jobDescription} onChange={(event) => setJobDescription(event.target.value)} />
-      </label>
-      <Button type="submit" loading={loading} disabled={parsing || !resumeText.trim()}>
-        Review resume <ArrowRight size={16} aria-hidden="true" />
+      <details className="resume-job-description">
+        <summary>{jobDescription ? 'Job description added' : 'Add a job description (optional)'}</summary>
+        <label className="form-field">Job description
+          <textarea rows={4} placeholder="Paste the job description to check its keywords." value={jobDescription} onChange={(event) => setJobDescription(event.target.value)} />
+        </label>
+      </details>
+      <Button type="submit" loading={loading} disabled={parsing}>
+        Review resume
       </Button>
     </form>
   );

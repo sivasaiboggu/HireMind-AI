@@ -135,7 +135,7 @@ export const QuizPractice: React.FC = () => {
 
   const loadPyodideEngine = () => {
     setLoadingPyodide(true);
-    setConsoleOutput('Loading in-browser Python compilation engine (Pyodide). Please wait...\n');
+    setConsoleOutput('Loading Python in your browser…\n');
     const script = document.createElement('script');
     script.src = "https://cdn.jsdelivr.net/pyodide/v0.25.0/full/pyodide.js";
     script.onload = async () => {
@@ -177,7 +177,7 @@ export const QuizPractice: React.FC = () => {
         timerRef.current = setInterval(() => {
           // Pure tick, computed before any state write. The old code ran
           // the expiry handler from inside setSecondsLeft's updater, which
-          // React may invoke twice under StrictMode — double toast and
+          // React may invoke twice under StrictMode - double toast and
           // double auto-submit. Expiry is now handled once, here, after
           // the tick is stored.
           const tick = tickDsaTimer(questionTimesRef.current, currentQuestion.id);
@@ -246,7 +246,7 @@ export const QuizPractice: React.FC = () => {
 
   // Ref-tracked code for timer closures. The countdown effect does not
   // re-run when the user types, so a closure over `activeCode` would hand
-  // the timeout auto-submit the code as of the last effect run — possibly
+  // the timeout auto-submit the code as of the last effect run - possibly
   // the starter template. The ref always holds the latest editor content.
   const activeCodeRef = useRef(activeCode);
   useEffect(() => {
@@ -279,7 +279,7 @@ export const QuizPractice: React.FC = () => {
   const runDsaCodeLocally = async (runOnlyPublic: boolean = true, codeOverride?: string) => {
     if (!currentQuestion) return;
     const code = codeOverride ?? activeCode;
-    setConsoleOutput('Compiling code and checking against test cases...\n');
+    setConsoleOutput('Running test cases…\n');
     setTestCaseResults([]);
     setCompilerTab('testcases');
 
@@ -334,7 +334,7 @@ export const QuizPractice: React.FC = () => {
       }
     } else if (selectedLanguage === 'python') {
       if (!pyodide) {
-        setConsoleOutput('Python runtime is unavailable. Requesting AI review only...\n');
+        setConsoleOutput('Python runtime is unavailable. Requesting AI review only…\n');
         return runDsaCodeViaAi(runCases.map(({ tc }: any) => tc));
       }
 
@@ -443,7 +443,7 @@ export const QuizPractice: React.FC = () => {
   // Interview Questions Review and Next handlers
   const handleReviewAnswer = async () => {
     if (!writtenAnswer.trim() || evalLoading) return;
-    setConsoleOutput('Analyzing answer structure, accuracy, and STAR model completeness...');
+    setConsoleOutput('Analyzing answer structure, accuracy, and STAR model completeness…');
     
     const evaluation = await evaluateAnswer(
       currentQuestion.text,
@@ -561,11 +561,11 @@ export const QuizPractice: React.FC = () => {
             <div className="absolute inset-0 rounded-full border-4 border-cyan-subtle border-t-cyan animate-spin" style={{ borderTopColor: 'var(--accent-primary)' }} />
             <BookOpen className="text-cyan" style={{ width: '32px', height: '32px' }} />
           </div>
-          <div style={{ fontSize: 'var(--text-lg)', fontWeight: 700, color: 'var(--accent-primary)', letterSpacing: '0.05em' }}>
+          <div style={{ fontSize: 'var(--text-lg)', fontWeight: 700, color: 'var(--accent-primary)' }}>
             Preparing your questions…
           </div>
           <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', maxWidth: '480px' }}>
-            {targetCompany} · {splitDetails.easy} easy, {splitDetails.medium} medium, {splitDetails.hard} hard
+            {targetCompany}: {splitDetails.easy} beginner, {splitDetails.medium} intermediate, {splitDetails.hard} advanced
           </p>
           <div style={{ width: '100%', maxWidth: '500px', display: 'flex', flexDirection: 'column', gap: '12px', marginTop: '16px' }}>
             <Skeleton height={16} />
@@ -683,7 +683,7 @@ export const QuizPractice: React.FC = () => {
           {/* Workspace Active Header */}
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <span style={{ fontSize: 'var(--text-xs)', fontWeight: 800, padding: '4px 8px', borderRadius: '4px', backgroundColor: 'color-mix(in srgb, var(--accent-primary) 8%, transparent)', color: 'var(--accent-primary)', textTransform: 'uppercase' }}>
+              <span style={{ fontSize: 'var(--text-xs)', fontWeight: 800, padding: '4px 8px', borderRadius: '4px', backgroundColor: 'color-mix(in srgb, var(--accent-primary) 8%, transparent)', color: 'var(--accent-primary)' }}>
                 Question {currentIdx + 1} of {questions.length}
               </span>
               <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
@@ -738,7 +738,6 @@ export const QuizPractice: React.FC = () => {
                       fontWeight: 800,
                       padding: '2px 8px',
                       borderRadius: '4px',
-                      textTransform: 'uppercase',
                       color: currentQuestion.difficulty === 'easy' ? 'var(--accent-primary)' : currentQuestion.difficulty === 'medium' ? 'var(--accent-secondary)' : 'var(--accent-danger)',
                       backgroundColor: currentQuestion.difficulty === 'easy' ? 'color-mix(in srgb, var(--accent-primary) 8%, transparent)' : currentQuestion.difficulty === 'medium' ? 'color-mix(in srgb, var(--accent-warning) 8%, transparent)' : 'color-mix(in srgb, var(--accent-danger) 8%, transparent)'
                     }}>
@@ -884,7 +883,7 @@ export const QuizPractice: React.FC = () => {
                     {loadingPyodide && (
                       <div style={{ position: 'absolute', inset: 0, backgroundColor: 'var(--modal-overlay)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '12px' }}>
                         <RefreshCw className="animate-spin text-cyan" />
-                        <span style={{ fontSize: '10px', color: 'var(--accent-primary)', fontWeight: 600 }}>Loading browser-local Python runtime...</span>
+                        <span style={{ fontSize: '10px', color: 'var(--accent-primary)', fontWeight: 600 }}>Loading browser-local Python runtime…</span>
                       </div>
                     )}
                   </div>
@@ -989,7 +988,7 @@ export const QuizPractice: React.FC = () => {
                           }}
                           className="btn-press"
                         >
-                          {compilerLoading ? 'Running...' : 'Run code'}
+                          {compilerLoading ? 'Running…' : 'Run code'}
                         </button>
                         
                         <Button
@@ -1016,7 +1015,7 @@ export const QuizPractice: React.FC = () => {
               
               {/* Question information */}
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: '10px', fontWeight: 800, padding: '2px 8px', borderRadius: '4px', color: 'var(--accent-purple)', backgroundColor: 'var(--bg-elevated)', textTransform: 'uppercase' }}>
+                <span style={{ fontSize: '10px', fontWeight: 800, padding: '2px 8px', borderRadius: '4px', color: 'var(--accent-purple)', backgroundColor: 'var(--bg-elevated)' }}>
                   {currentQuestion.category}
                 </span>
                 <span style={{
@@ -1024,7 +1023,6 @@ export const QuizPractice: React.FC = () => {
                   fontWeight: 800,
                   padding: '2px 8px',
                   borderRadius: '4px',
-                  textTransform: 'uppercase',
                   color: currentQuestion.difficulty === 'easy' ? 'var(--accent-primary)' : currentQuestion.difficulty === 'medium' ? 'var(--accent-secondary)' : 'var(--accent-danger)',
                   backgroundColor: currentQuestion.difficulty === 'easy' ? 'color-mix(in srgb, var(--accent-primary) 8%, transparent)' : currentQuestion.difficulty === 'medium' ? 'color-mix(in srgb, var(--accent-warning) 8%, transparent)' : 'color-mix(in srgb, var(--accent-danger) 8%, transparent)'
                 }}>
@@ -1132,7 +1130,7 @@ export const QuizPractice: React.FC = () => {
                       disabled={!writtenAnswer.trim() || evalLoading}
                       style={{ padding: '10px 24px', borderRadius: 'var(--radius-md)' }}
                     >
-                      {evalLoading ? 'Evaluating Answer...' : 'Submit Answer for AI Review'}
+                      {evalLoading ? 'Reviewing your answer…' : 'Submit answer for AI review'}
                     </Button>
                   </div>
                 </div>
@@ -1161,7 +1159,7 @@ export const QuizPractice: React.FC = () => {
                     : getAverageScore() === null ? 'Not assessed' : `${getAverageScore()}/10`
                   }
                 </span>
-                <span style={{ fontSize: '9px', color: 'var(--text-secondary)', fontWeight: 700, textTransform: 'uppercase' }}>
+                <span style={{ fontSize: '9px', color: 'var(--text-secondary)', fontWeight: 700 }}>
                   {practiceMode === 'dsa' ? 'Solved' : `${assessedCount}/${questions.length} assessed`}
                 </span>
               </div>
@@ -1172,7 +1170,7 @@ export const QuizPractice: React.FC = () => {
               <span>•</span>
               <span>Company theme: <strong className="text-cyan">{targetCompany}</strong></span>
               <span>•</span>
-              <span>Difficulty mix: <strong className="text-cyan">{questions.filter(q => q.difficulty === 'easy').length} easy / {questions.filter(q => q.difficulty === 'medium').length} medium / {questions.filter(q => q.difficulty === 'hard').length} hard</strong></span>
+              <span>Difficulty mix: <strong className="text-cyan">{questions.filter(q => q.difficulty === 'easy').length} beginner, {questions.filter(q => q.difficulty === 'medium').length} intermediate, {questions.filter(q => q.difficulty === 'hard').length} advanced</strong></span>
             </div>
           </Card>
 

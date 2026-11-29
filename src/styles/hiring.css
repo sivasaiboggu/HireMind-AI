@@ -61,7 +61,7 @@
   block-size: 100%;
   transform: scaleX(var(--stage-share, 0));
   transform-origin: left;
-  transition: transform 340ms var(--spring);
+  transition: transform 180ms var(--ease-out);
   background: var(--accent-primary);
 }
 [dir="rtl"] .stage-meter i { transform-origin: right; }
@@ -133,7 +133,6 @@
   background: var(--bg-elevated);
   font: 400 .6875rem/1.4 var(--font-mono);
   letter-spacing: .035em;
-  text-transform: uppercase;
 }
 .candidate-table thead th:nth-child(2) { inline-size: 30%; }
 .candidate-table .updated-column { display: none; }
@@ -162,7 +161,6 @@
   border-radius: var(--radius-sm);
   background: var(--bg-elevated);
   font: 400 .6875rem var(--font-mono);
-  text-transform: uppercase;
 }
 .stage-label {
   display: inline-block;

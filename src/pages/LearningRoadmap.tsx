@@ -73,7 +73,7 @@ export const LearningRoadmap: React.FC = () => {
         title={displayRoadmap ? displayRoadmap.role : 'Study plan'}
         action={displayRoadmap && !loading && <Button variant="ghost" onClick={handleReset}><ArrowLeft size={16} aria-hidden="true" /> New plan</Button>}
       >
-        {displayRoadmap ? `${displayRoadmap.totalWeeks} weeks · ${totalTopicsCount} topics` : 'Turn a target role into a week-by-week plan you can work through.'}
+        {displayRoadmap ? `${displayRoadmap.totalWeeks} weeks, ${totalTopicsCount} topics` : 'Turn a target role into a week-by-week plan you can work through.'}
       </PageHeading>
 
       {/* Loading Skeletons */}
@@ -81,11 +81,11 @@ export const LearningRoadmap: React.FC = () => {
         <div style={{ width: '100%' }}>
           <ProgressiveLoader 
             messages={[
-              "Mapping the path to the target role...",
-              "Finding the skill gaps...",
-              "Looking up learning resources...",
-              "Building the week-by-week plan...",
-              "Finishing the roadmap..."
+              "Mapping the path to the target role…",
+              "Finding the skill gaps…",
+              "Looking up learning resources…",
+              "Building the week-by-week plan…",
+              "Finishing the roadmap…"
             ]}
             subtitle="This usually takes a few seconds."
             iconColor="var(--accent-purple)"
