@@ -53,7 +53,7 @@ interface AppState {
   removeToast: (id: string) => void;
   
   // Credit management Actions
-  useCredit: (amount?: number) => Promise<boolean>;
+  useCredit: (amount?: number, options?: { announceError?: boolean }) => Promise<boolean>;
   resetCredits: () => Promise<void>;
   
   // Auth Actions
@@ -546,13 +546,13 @@ export const useAppStore = create<AppState>((set, get) => ({
     });
   },
   
-  useCredit: async (amount = 5) => {
+  useCredit: async (amount = 5, { announceError = true } = {}) => {
     const current = get().credits;
     if (current < amount) {
       // There is no paid upgrade: guests refill from the account panel, signed-in
       // users sync from their account. Say that instead of naming a plan
       // that does not exist.
-      get().addToast('error', get().user
+      if (announceError) get().addToast('error', get().user
         ? 'Insufficient AI credits. Open Account to sync your credits from your account.'
         : 'Insufficient AI credits. Open Account and use the refresh button to refill to 100.');
       return false;
@@ -573,17 +573,15 @@ export const useAppStore = create<AppState>((set, get) => ({
         await supabaseService.updateProfile(user.id, { credits: nextCredits });
       } catch (err) {
         // The server never recorded the spend: roll the local deduction
-        // back instead of leaving credits spent here and refunded on the
-        // next reload, and fail closed so the caller discards the result
-        // rather than handing out a free generation.
+        // back so the local balance reflects the failed update.
         console.error('Failed to sync updated credits to Supabase:', err);
         set({ credits: current, profile: prevProfile });
-        get().addToast('error', 'AI credits could not be updated. Please try again.');
+        if (announceError) get().addToast('error', 'AI credits could not be updated. Please try again.');
         return false;
       }
     } else if (!safeLocalSet(KEYS.CREDITS, JSON.stringify(nextCredits))) {
       set({ credits: current, profile: prevProfile });
-      get().addToast('error', 'AI credits could not be saved. Please try again.');
+      if (announceError) get().addToast('error', 'AI credits could not be saved. Please try again.');
       return false;
     }
     return true;

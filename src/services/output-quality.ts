@@ -52,32 +52,30 @@ export async function improveOutput<T>(options: ImproveOptions<T>): Promise<Impr
   const maxAttempts = Math.max(1, Math.floor(options.maxAttempts ?? 3));
   const evaluations: QualityEvaluation[] = [];
 
-  let output: T = await options.generate();
-  let evaluation = await options.evaluate(output);
-  evaluations.push(evaluation);
-  let best: { output: T; score: number } = { output, score: evaluation.score };
-  const firstScore = evaluation.score;
+  const firstOutput = await options.generate();
+  const firstEvaluation = await options.evaluate(firstOutput);
+  evaluations.push(firstEvaluation);
+  let best: { output: T; evaluation: QualityEvaluation } = { output: firstOutput, evaluation: firstEvaluation };
   let attempts = 1;
 
-  while (evaluation.score < minScore && attempts < maxAttempts) {
+  while (best.evaluation.score < minScore && attempts < maxAttempts) {
     let refined: T;
     try {
-      refined = await options.refine(output, evaluation);
+      refined = await options.refine(best.output, best.evaluation);
     } catch {
       break;
     }
     attempts += 1;
-    output = refined;
-    evaluation = await options.evaluate(output);
+    const evaluation = await options.evaluate(refined);
     evaluations.push(evaluation);
-    if (evaluation.score > best.score) best = { output, score: evaluation.score };
+    if (evaluation.score > best.evaluation.score) best = { output: refined, evaluation };
   }
 
   return {
     output: best.output,
     attempts,
     evaluations,
-    improved: best.score > firstScore,
+    improved: best.evaluation.score > firstEvaluation.score,
   };
 }
 

@@ -9,7 +9,7 @@ import { Button } from '../components/ui/Button';
 import { useGemini } from '../hooks/useGemini';
 import { gemini } from '../services/gemini';
 import { analyzeResumeLocally } from '../services/ats';
-import { buildJobsIndex, searchJobsIndex, SAMPLE_JOBS, type JobsIndex, type JobSearchHit } from '../services/jobs-index';
+import { createJobsIndexCache, searchJobsIndex, SAMPLE_JOBS, type JobSearchHit } from '../services/jobs-index';
 import { buildScoreBreakdown } from '../services/score-breakdown';
 import { localAuditReason, type LocalAuditReason } from '../services/local-audit';
 import { useAppStore, generateId } from '../store/appStore';
@@ -74,30 +74,28 @@ export const ResumeAnalyzer: React.FC = () => {
   // Note shown when some postings could not be embedded: the search still
   // runs on the postings that did embed, and says which were left out.
   const [rolesNote, setRolesNote] = useState<string | null>(null);
-  const jobsIndexRef = useRef<JobsIndex | null>(null);
+  const [getJobsIndex] = useState(() => createJobsIndexCache(SAMPLE_JOBS, gemini.embedText));
+  const reviewVersion = useRef(0);
 
   const handleFindRoles = async () => {
-    if (rolesLoading || !lastResumeText.trim()) return;
+    if (rolesLoading || submittingRef.current || !lastResumeText.trim()) return;
+    const version = reviewVersion.current;
     setRolesLoading(true);
     setRolesError(null);
     setRolesNote(null);
     try {
-      if (!jobsIndexRef.current) {
-        jobsIndexRef.current = await buildJobsIndex(SAMPLE_JOBS, (text) => gemini.embedText(text));
-        if (jobsIndexRef.current.jobs.length === 0) {
-          setRolesError('Couldn’t load the jobs index. Check your Google AI connection and try again.');
-          return;
-        }
-        if (jobsIndexRef.current.skipped.length > 0) {
-          const count = jobsIndexRef.current.skipped.length;
-          setRolesNote(`${count} sample posting${count === 1 ? '' : 's'} could not be embedded and ${count === 1 ? 'was' : 'were'} left out of this search.`);
-        }
+      const index = await getJobsIndex();
+      if (version !== reviewVersion.current) return;
+      const hits = await searchJobsIndex(index, lastResumeText, gemini.embedText);
+      if (version !== reviewVersion.current) return;
+      if (index.skipped.length > 0) {
+        const count = index.skipped.length;
+        setRolesNote(`${count} sample posting${count === 1 ? '' : 's'} could not be embedded and ${count === 1 ? 'was' : 'were'} left out of this search.`);
       }
-      const hits = await searchJobsIndex(jobsIndexRef.current, lastResumeText, (text) => gemini.embedText(text), 5);
       setRoleMatches(hits);
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : 'The jobs index search failed.';
-      setRolesError(message);
+      if (version !== reviewVersion.current) return;
+      setRolesError(err instanceof Error ? err.message : 'The jobs index search failed.');
     } finally {
       setRolesLoading(false);
     }
@@ -124,6 +122,7 @@ export const ResumeAnalyzer: React.FC = () => {
   const runAnalysis = async (resumeText: string, jobRole: string, experienceLevel: string, jobDescription?: string) => {
     // Keep the resume text for the jobs-index search; a new analysis clears
     // the previous matches so stale roles never show under a new resume.
+    reviewVersion.current += 1;
     setLastResumeText(resumeText);
     setRoleMatches(null);
     setRolesError(null);

@@ -205,32 +205,24 @@ export class GeminiService {
     }
   };
 
-  /**
-   * Embed one text with Gemini text-embedding-004 for semantic search
-   * (the jobs index in jobs-index.ts). Returns the 768-dimension vector,
-   * or throws when embeddings are unavailable — the caller must show the
-   * real error, and a fake zero vector is never substituted: similarity
-   * against a fabricated vector would rank real postings on nothing.
-   */
-  embedText = async (text: string): Promise<number[]> => {
-    if (typeof text !== 'string' || !text.trim()) {
-      throw new Error('Nothing to embed.');
-    }
+  /** Embed text for semantic search. Null indicates unavailable embeddings. */
+  embedText = async (text: string): Promise<number[] | null> => {
+    if (typeof text !== 'string' || !text.trim()) return null;
     try {
-      const ai = this.getClient(false);
+      const requestOptions = await this.getRequestOptions();
+      const ai = this.getClient(!!requestOptions);
       const model = ai.getGenerativeModel({ model: 'text-embedding-004' });
-      const response = await withRetry(() => model.embedContent(text.slice(0, 8000)));
-      const values = (response as { embedding?: { values?: unknown } }).embedding?.values;
+      const response = await withRetry(() => model.embedContent(text.slice(0, 8000), requestOptions));
+      const values = response.embedding?.values;
       if (
         !Array.isArray(values) || values.length !== 768 ||
-        !values.every((v) => typeof v === 'number' && Number.isFinite(v)) ||
-        !values.some((v) => v !== 0)
+        !values.every(Number.isFinite) || !values.some((value) => value !== 0)
       ) {
-        throw new Error('The embedding model returned an unusable vector.');
+        return null;
       }
-      return values as number[];
-    } catch (error: any) {
-      return handleApiError(error, 'text embedding');
+      return values;
+    } catch {
+      return null;
     }
   };
 

@@ -28,15 +28,15 @@ test('a tick decrements only its own question and never mutates the input', () =
   assert.deepEqual(before, { a: 1200, b: 60 });
 });
 
-test('the tick at 1 second expires at 0 and stays expired at 0', () => {
+test('the tick at 1 second expires once on the transition to 0', () => {
   const first = tickDsaTimer({ a: 1 }, 'a');
   assert.deepEqual([first.remaining, first.expired], [0, true]);
   const again = tickDsaTimer(first.next, 'a');
-  assert.deepEqual([again.remaining, again.expired], [0, true]);
+  assert.deepEqual([again.remaining, again.expired], [0, false]);
 });
 
-test('an unknown question expires immediately instead of going negative', () => {
+test('an unknown question cannot trigger expiry', () => {
   const tick = tickDsaTimer({}, 'missing');
-  assert.deepEqual([tick.remaining, tick.expired], [0, true]);
+  assert.deepEqual([tick.remaining, tick.expired], [0, false]);
   assert.deepEqual(tick.next, { missing: 0 });
 });

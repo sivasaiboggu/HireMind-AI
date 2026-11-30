@@ -41,8 +41,8 @@ export function Dashboard() {
   const showSetup = !targetRole && (!store.user || !!store.profile);
   const lastResume = store.activeResume || store.resumeHistory[0];
   const interviewCount = store.interviewHistory.length;
-  const average = interviewCount ? store.interviewHistory.reduce((total, session) => total + session.overallScore, 0) / interviewCount : 0;
-  const readiness = careerReadiness(lastResume?.atsScore || 0, average);
+  const average = interviewCount ? store.interviewHistory.reduce((total, session) => total + session.overallScore, 0) / interviewCount : undefined;
+  const readiness = careerReadiness(lastResume?.atsScore, average);
   const activity = store.getRecentActivity();
 
   const history = {

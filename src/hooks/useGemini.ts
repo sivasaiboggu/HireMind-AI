@@ -29,12 +29,13 @@ export function useGemini<Args extends any[], T>(
       inFlight.current = true;
       setState({ data: null, loading: true, error: null });
       try {
-        const result = await generateThenCharge(
+        const { result, charged } = await generateThenCharge(
           () => apiFn(...args),
           () => useAppStore.getState().credits >= creditCost,
-          () => useCredit(creditCost),
+          () => useCredit(creditCost, { announceError: false }),
         );
         setState({ data: result, loading: false, error: null });
+        if (!charged) addToast('error', 'Your result is available, but the credit charge could not be saved.');
         return result;
       } catch (err: any) {
         const error = err instanceof Error ? err : new Error(err?.message || 'AI generation failed');

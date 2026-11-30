@@ -108,3 +108,18 @@ test('scoreRoadmap: missing timeline and skill gaps are named', () => {
   assert.ok(result.issues.some((issue) => issue.includes('timeline')));
   assert.ok(result.issues.some((issue) => issue.includes('skill gaps')));
 });
+
+test('a worse refinement never becomes the input for the next attempt', async () => {
+  const scores = { first: 60, worse: 40, best: 80 };
+  const refinements = [];
+  const result = await improveOutput({
+    generate: async () => 'first',
+    evaluate: async (draft) => ({ score: scores[draft], issues: [draft] }),
+    refine: async (draft, evaluation) => {
+      refinements.push([draft, evaluation]);
+      return refinements.length === 1 ? 'worse' : 'best';
+    },
+  });
+  assert.deepEqual(refinements, Array(2).fill(['first', { score: 60, issues: ['first'] }]));
+  assert.equal(result.output, 'best');
+});

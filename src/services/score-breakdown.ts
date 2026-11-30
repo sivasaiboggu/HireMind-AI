@@ -56,7 +56,7 @@ export function buildScoreBreakdown(analysis: ResumeAnalysis): ScoreBreakdown {
       points: Math.round(40 * keywordRate),
       detail: keywordTotal
         ? `${analysis.matchedKeywords.length} of ${keywordTotal} job keywords found`
-        : 'No job description given — keywords counted as fully covered, so add one for a stricter score',
+        : 'No job description given. Keywords counted as fully covered, so add one for a stricter score',
     },
     {
       label: 'Sections',
@@ -65,7 +65,7 @@ export function buildScoreBreakdown(analysis: ResumeAnalysis): ScoreBreakdown {
       points: Math.round(25 * sectionRate),
       detail: analysis.sections.length
         ? `${passedSections} of ${analysis.sections.length} expected sections present` +
-          (missingSections.length ? ` — missing: ${missingSections.join(', ')}` : '')
+          (missingSections.length ? `. Missing: ${missingSections.join(', ')}` : '')
         : 'No sections checked',
     },
     {
@@ -86,15 +86,16 @@ export function buildScoreBreakdown(analysis: ResumeAnalysis): ScoreBreakdown {
 
   const totalPoints = parts.reduce((sum, p) => sum + p.points, 0);
 
-  // Highest-impact fix = the highest-weight part that is not yet full.
-  const weakest = [...parts].sort((a, b) => b.weight - a.weight).find((p) => p.rate < 1);
+  const remainingGain = (part: ScorePart) => part.weight * (1 - part.rate);
+  const weakest = parts.filter((part) => remainingGain(part) > 0)
+    .sort((a, b) => remainingGain(b) - remainingGain(a))[0];
   let nextFix: ScoreBreakdown['nextFix'] = null;
   if (weakest) {
     if (weakest.label === 'Job keywords') {
       nextFix = {
         title: `Add missing keywords: ${analysis.missingKeywords.slice(0, 3).join(', ')}`,
         description:
-          'Keywords carry the most weight in the score. Add them only where you genuinely have the experience — inventing them backfires in interviews.',
+          'Keywords carry the most weight in the score. Add them only where you genuinely have the experience.',
       };
     } else if (weakest.label === 'Sections') {
       nextFix = {

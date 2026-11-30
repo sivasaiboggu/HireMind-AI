@@ -4,21 +4,26 @@
  * A request that hangs forever is worse than a fast failure: every attempt
  * is capped, and transient failures (rate limits, 5xx, network blips) are
  * retried with exponential backoff. Permanent errors (bad key, unknown
- * model, malformed response) are thrown immediately — retrying them only
- * burns quota and time.
+ * model, malformed response, exhausted quota) are thrown immediately.
  */
 
 export const REQUEST_TIMEOUT_MS = 60_000;
 export const MAX_ATTEMPTS = 3;
 
 const RETRYABLE =
-  /429|500|502|503|504|rate.?limit|quota|resource exhausted|fetch failed|network|timed? ?out|ECONNRESET|ETIMEDOUT/i;
+  /429|500|502|503|504|rate.?limit|fetch failed|network|timed? ?out|ECONNRESET|ETIMEDOUT/i;
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export function isRetryableError(error: unknown): boolean {
-  const message = error instanceof Error ? error.message : '';
-  const status = (error as { status?: unknown } | null)?.status;
+  const details = error as { message?: string; status?: unknown; statusText?: unknown; code?: unknown; errorDetails?: unknown } | null;
+  const message = typeof error === 'string' ? error : details?.message ?? '';
+  const status = details?.status;
+  if (/quota|resource(?: has been)?[ _-]+exhausted/i.test(`${message} ${status} ${details?.statusText} ${details?.code}`) ||
+      (Array.isArray(details?.errorDetails) &&
+        details.errorDetails.some((detail) => String(detail?.['@type']).endsWith('.QuotaFailure')))) {
+    return false;
+  }
   return (
     RETRYABLE.test(message) ||
     status === 429 ||
@@ -27,23 +32,20 @@ export function isRetryableError(error: unknown): boolean {
 }
 
 export async function withRetry<T>(fn: () => Promise<T>): Promise<T> {
-  let lastError: unknown;
-  for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
+  for (let attempt = 0; ; attempt++) {
+    let timeout: ReturnType<typeof setTimeout> | undefined;
     try {
       return await Promise.race([
         fn(),
-        sleep(REQUEST_TIMEOUT_MS).then(() => {
-          throw new Error('The AI request timed out after 60 seconds. Please try again.');
+        new Promise<never>((_, reject) => {
+          timeout = setTimeout(() => reject(new Error('The AI request timed out after 60 seconds. Please try again.')), REQUEST_TIMEOUT_MS);
         }),
       ]);
     } catch (error) {
-      lastError = error;
-      if (attempt < MAX_ATTEMPTS - 1 && isRetryableError(error)) {
-        await sleep(500 * 2 ** attempt);
-        continue;
-      }
-      throw error;
+      if (attempt + 1 >= MAX_ATTEMPTS || !isRetryableError(error)) throw error;
+    } finally {
+      clearTimeout(timeout);
     }
+    await sleep(500 * 2 ** attempt);
   }
-  throw lastError;
 }
