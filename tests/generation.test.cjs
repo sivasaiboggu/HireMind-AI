@@ -15,7 +15,7 @@ test('failed AI requests never deduct credits',async()=>{
 });
 test('successful requests charge exactly once after generation',async()=>{
   const order=[];
-  assert.equal(await generateThenCharge(async()=>{order.push('generate');return 'result'},()=>true,async()=>{order.push('charge');return true}),'result');
+  assert.deepEqual(await generateThenCharge(async()=>{order.push('generate');return 'result'},()=>true,async()=>{order.push('charge');return true}),{result:'result',charged:true});
   assert.deepEqual(order,['generate','charge']);
 });
 test('insufficient credits prevent generation',async()=>{
@@ -23,6 +23,9 @@ test('insufficient credits prevent generation',async()=>{
   await assert.rejects(generateThenCharge(async()=>{calls++;},()=>false,async()=>{calls++;return true}),/Insufficient/);
   assert.equal(calls,0);
 });
-test('changed credit balance does not return a falsely accounted result',async()=>{
-  await assert.rejects(generateThenCharge(async()=>'result',()=>true,async()=>false),/credits changed/);
+test('a failed charge keeps the successful generation and reports the charge status', async () => {
+  for (const charge of [async () => false, async () => { throw new Error('save failed'); }]) {
+    const generated = await generateThenCharge(async () => 'result', () => true, charge);
+    assert.deepEqual(generated, { result: 'result', charged: false });
+  }
 });

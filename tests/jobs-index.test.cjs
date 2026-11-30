@@ -9,7 +9,7 @@ process.on('exit', () => rmSync(output, { recursive: true, force: true }));
 execFileSync(process.execPath, [require.resolve('typescript/bin/tsc'),
   'src/services/jobs-index.ts', '--module', 'commonjs', '--target', 'es2022',
   '--skipLibCheck', '--rootDir', 'src', '--outDir', output]);
-const { cosineSimilarity, buildJobsIndex, searchJobsIndex, SAMPLE_JOBS } = require(path.join(output, 'services/jobs-index.js'));
+const { cosineSimilarity, buildJobsIndex, createJobsIndexCache, searchJobsIndex, SAMPLE_JOBS } = require(path.join(output, 'services/jobs-index.js'));
 
 /**
  * Deterministic stand-in for a real embedding model: a binary bag-of-words
@@ -75,8 +75,7 @@ test('unavailable embeddings are reported, never faked', async () => {
   const index = await buildJobsIndex(SAMPLE_JOBS, nullEmbedder);
   assert.deepEqual(index.jobs, []);
   assert.deepEqual(index.skipped, SAMPLE_JOBS.map((job) => job.id));
-  const hits = await searchJobsIndex(index, 'Python', nullEmbedder);
-  assert.deepEqual(hits, []);
+  await assert.rejects(searchJobsIndex(index, 'Python', nullEmbedder), /Embeddings are unavailable/);
 });
 
 test('empty query and empty index return no hits', async () => {
@@ -89,4 +88,33 @@ test('sample postings are labelled as samples, not live roles', () => {
   assert.ok(SAMPLE_JOBS.length >= 5);
   assert.ok(SAMPLE_JOBS.every((job) => job.source === 'Sample'));
   assert.ok(SAMPLE_JOBS.every((job) => job.id && job.title && job.description.trim()));
+});
+
+test('retry rebuilds a failed index and only caches the first searchable index', async () => {
+  const postings = SAMPLE_JOBS.slice(0, 2);
+  let calls = 0;
+  const getIndex = createJobsIndexCache(postings, async () => ++calls <= postings.length ? null : [1, 0]);
+  await assert.rejects(getIndex(), /Embeddings are unavailable/);
+  const index = await getIndex();
+  assert.equal(index.jobs.length, postings.length);
+  assert.equal(await getIndex(), index);
+  assert.equal(calls, postings.length * 2);
+});
+
+test('a throwing posting is skipped without losing postings before or after it', async () => {
+  const postings = SAMPLE_JOBS.slice(0, 3);
+  const index = await buildJobsIndex(postings, async (text) => {
+    if (text.startsWith(postings[1].title)) throw new Error('provider unavailable');
+    return [1, 0];
+  });
+  assert.deepEqual(index.skipped, [postings[1].id]);
+  assert.deepEqual(index.jobs.map((job) => job.id), [postings[0].id, postings[2].id]);
+});
+
+test('an unavailable resume embedding and a dimension mismatch both fail search explicitly', async () => {
+  const index = await buildJobsIndex(SAMPLE_JOBS, async () => [1, 0]);
+  await assert.rejects(searchJobsIndex(index, 'Python', async () => null), /Embeddings are unavailable/);
+  await assert.rejects(searchJobsIndex(index, 'Python', async () => [1, 0, 0]), /dimensions do not match/);
+  index.jobs[1].embedding = [1, 0, 0];
+  await assert.rejects(searchJobsIndex(index, 'Python', async () => [1, 0]), /dimensions do not match/);
 });

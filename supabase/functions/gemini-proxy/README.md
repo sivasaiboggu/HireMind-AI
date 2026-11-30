@@ -1,8 +1,8 @@
 # gemini-proxy (not yet deployed)
 
 Keeps the Google AI key on the server. The browser sends the user's Supabase
-access token; the function verifies it and forwards an allowlisted, non-
-streaming generateContent request to Google with the server-side
+access token; the function verifies it and forwards an allowlisted request to Google
+(`gemini-3.8-flash:generateContent` or `text-embedding-004:embedContent`) with the server-side
 GEMINI_API_KEY.
 
 ## Deploy (requires project owner action - currently blocked on Supabase

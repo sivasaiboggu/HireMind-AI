@@ -11,10 +11,8 @@
  * The embedder is injected (dependency injection, like AuditMind's rag.ts):
  * the app passes the Gemini text-embedding-004 adapter, tests pass a
  * deterministic fake, and nobody ever substitutes a fabricated vector.
- * An embedder that returns null means "unavailable" — the posting is
- * reported in `skipped`, never silently dropped and never given a fake
- * zero vector. An embedder that throws fails loudly; the caller must show
- * the real error (for example, "connect a Gemini key first").
+ * Postings with unavailable embeddings are reported in `skipped`. Search
+ * reports an error when embeddings are unavailable for the index or query.
  *
  * Seed data is clearly-marked SAMPLE data: example postings written for
  * this index, not live roles. The index accepts any postings the caller
@@ -81,7 +79,13 @@ export async function buildJobsIndex(jobs: JobPosting[], embed: Embedder): Promi
   const indexed: IndexedJob[] = [];
   const skipped: string[] = [];
   for (const job of jobs) {
-    const embedding = await embed(searchableText(job));
+    let embedding: number[] | null;
+    try {
+      embedding = await embed(searchableText(job));
+    } catch {
+      skipped.push(job.id);
+      continue;
+    }
     if (embedding === null) {
       skipped.push(job.id);
       continue;
@@ -91,12 +95,21 @@ export async function buildJobsIndex(jobs: JobPosting[], embed: Embedder): Promi
   return { jobs: indexed, skipped };
 }
 
-/**
- * Search the index with a query string (a resume, a job description, or
- * plain keywords). Returns at most `topK` hits ordered by similarity,
- * highest first. An empty query or an unavailable query embedding returns
- * no hits rather than a made-up ranking.
- */
+const EMBEDDINGS_UNAVAILABLE = 'Embeddings are unavailable. Check your Google AI connection and try again.';
+
+/** Keep a searchable index for the lifetime of the resume review page. */
+export function createJobsIndexCache(jobs: JobPosting[], embed: Embedder) {
+  let cached: JobsIndex | undefined;
+  return async (): Promise<JobsIndex> => {
+    if (cached) return cached;
+    const index = await buildJobsIndex(jobs, embed);
+    if (index.jobs.length === 0) throw new Error(EMBEDDINGS_UNAVAILABLE);
+    cached = index;
+    return index;
+  };
+}
+
+/** Return up to topK postings ordered by cosine similarity. */
 export async function searchJobsIndex(
   index: JobsIndex,
   query: string,
@@ -104,9 +117,15 @@ export async function searchJobsIndex(
   topK = 5,
 ): Promise<JobSearchHit[]> {
   if (typeof query !== 'string' || !query.trim()) return [];
-  if (index.jobs.length === 0) return [];
+  if (index.jobs.length === 0) {
+    if (index.skipped.length > 0) throw new Error(EMBEDDINGS_UNAVAILABLE);
+    return [];
+  }
   const queryEmbedding = await embed(query);
-  if (queryEmbedding === null) return [];
+  if (queryEmbedding === null) throw new Error(EMBEDDINGS_UNAVAILABLE);
+  if (index.jobs.some(({ embedding }) => embedding.length !== queryEmbedding.length)) {
+    throw new Error('Embedding dimensions do not match. The sample postings could not be ranked.');
+  }
   const hits = index.jobs
     .map((job) => ({
       job: {

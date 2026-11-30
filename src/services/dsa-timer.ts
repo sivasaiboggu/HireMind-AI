@@ -31,10 +31,11 @@ export function tickDsaTimer(
   remainingByQuestion: Record<string, number>,
   questionId: string,
 ): DsaTick {
-  const remaining = Math.max(0, (remainingByQuestion[questionId] ?? 0) - 1);
+  const previous = remainingByQuestion[questionId] ?? 0;
+  const remaining = Math.max(0, previous - 1);
   return {
     remaining,
-    expired: remaining === 0,
+    expired: previous > 0 && remaining === 0,
     next: { ...remainingByQuestion, [questionId]: remaining },
   };
 }

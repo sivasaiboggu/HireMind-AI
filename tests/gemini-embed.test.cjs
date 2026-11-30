@@ -16,8 +16,8 @@ writeFileSync(path.join(output, 'genai-stub.js'), `
 class GoogleGenerativeAI {
   constructor(key) { this.key = key; }
   getGenerativeModel(opts) {
-    return { embedContent: async (text) => {
-      global.__embedCalls.push(text);
+    return { embedContent: async (text, requestOptions) => {
+      global.__embedCalls.push({ text, requestOptions, key: this.key, model: opts.model });
       const vector = global.__embedResponse;
       if (vector instanceof Error) throw vector;
       return { embedding: { values: vector } };
@@ -26,7 +26,7 @@ class GoogleGenerativeAI {
 }
 module.exports = { GoogleGenerativeAI };
 `);
-writeFileSync(path.join(output, 'supabase-stub.js'), 'module.exports = { supabase: null };\n');
+writeFileSync(path.join(output, 'supabase-stub.js'), 'module.exports = { supabase: { auth: { getSession: async () => ({ data: { session: global.__embedSession } }) } } };\n');
 
 const stub = (name) => path.join(output, name).replace(/\\/g, '/');
 const geminiSrc = require('node:fs').readFileSync(
@@ -48,18 +48,13 @@ esbuild.buildSync({
   outfile: path.join(output, 'gemini.cjs'),
   logLevel: 'silent',
   define: {
-    'import.meta.env.VITE_GEMINI_PROXY_URL': '""',
+    'import.meta.env.VITE_GEMINI_PROXY_URL': '"https://proxy.example/gemini-proxy"',
     'import.meta.env.VITE_GEMINI_API_KEY': '"test-browser-key"',
     'import.meta.env.DEV': 'true',
     'import.meta.env.VITE_SUPABASE_URL': '""',
     'import.meta.env.VITE_SUPABASE_ANON_KEY': '""',
   },
 });
-
-// withRetry races every call against a 60s timeout timer that is never
-// cleared; unref the timers so they cannot keep the test process alive.
-const realSetTimeout = global.setTimeout;
-global.setTimeout = (...args) => { const timer = realSetTimeout(...args); timer.unref?.(); return timer; };
 
 const { GeminiService } = require(path.join(output, 'gemini.cjs'));
 const service = new GeminiService();
@@ -68,10 +63,10 @@ function vector768(fill) {
   return Array.from({ length: 768 }, (_, index) => (fill ? fill(index) : index === 0 ? 1 : 0));
 }
 
-test('a blank or non-string input is rejected before any model call', async () => {
+test('a blank or non-string input returns null before any model call', async () => {
   global.__embedCalls = [];
   for (const input of ['', '   ', 42, null, undefined]) {
-    await assert.rejects(service.embedText(input), /Nothing to embed/);
+    assert.equal(await service.embedText(input), null);
   }
   assert.deepEqual(global.__embedCalls, []);
 });
@@ -82,7 +77,9 @@ test('a usable 768-dimension vector is returned and long text is capped at 8000 
   global.__embedResponse = vector;
   const result = await service.embedText(`${'x'.repeat(9000)}`);
   assert.deepEqual(result, vector);
-  assert.equal(global.__embedCalls[0].length, 8000);
+  assert.equal(global.__embedCalls[0].text.length, 8000);
+  assert.equal(global.__embedCalls[0].key, 'test-browser-key');
+  assert.equal(global.__embedCalls[0].requestOptions, undefined);
 });
 
 test('an unusable vector is never returned: wrong length, non-finite, or all zeros', async () => {
@@ -94,6 +91,32 @@ test('an unusable vector is never returned: wrong length, non-finite, or all zer
     null,
   ]) {
     global.__embedResponse = bad;
-    await assert.rejects(service.embedText('python internship'), /could not be completed/);
+    assert.equal(await service.embedText('python internship'), null);
+  }
+});
+
+test('provider failures return null without fabricating a vector', async () => {
+  global.__embedResponse = new Error('429 RESOURCE_EXHAUSTED');
+  assert.equal(await service.embedText('Python'), null);
+});
+
+test('signed-in embeddings use the configured proxy and its server-managed credential', async () => {
+  global.__embedCalls = [];
+  global.__embedResponse = vector768();
+  global.__embedSession = { access_token: 'session-token' };
+  try {
+    assert.deepEqual(await service.embedText('Python'), global.__embedResponse);
+    assert.deepEqual(global.__embedCalls, [{
+      text: 'Python',
+      model: 'text-embedding-004',
+      key: 'server-managed',
+      requestOptions: {
+        baseUrl: 'https://proxy.example/gemini-proxy',
+        apiVersion: 'v1beta',
+        customHeaders: { Authorization: 'Bearer session-token' },
+      },
+    }]);
+  } finally {
+    delete global.__embedSession;
   }
 });

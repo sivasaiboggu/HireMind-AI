@@ -144,3 +144,41 @@ test('deprecated gemini-3.5-flash-lite is rejected and never reaches upstream', 
   assert.equal(res.status, 400);
   assert.equal(captured.length, 0);
 });
+
+test('the authenticated embedding route forwards its body and uses only the server key', async () => {
+  const { deps, captured } = makeDeps({ verifyUser: async (token) => token === 'tok' ? 'embedding-user' : null });
+  const url = 'https://fn.example/v1beta/models/text-embedding-004:embedContent';
+  const body = JSON.stringify({ content: { parts: [{ text: 'Python' }] } });
+  const request = (token) => new Request(url, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'x-goog-api-key': 'server-managed' },
+    body,
+  });
+  assert.equal((await handler(request('wrong-token'), deps)).status, 401);
+  assert.equal(captured.length, 0);
+  assert.equal((await handler(request('tok'), deps)).status, 200);
+  assert.equal(captured[0].url, 'https://generativelanguage.googleapis.com/v1beta/models/text-embedding-004:embedContent?key=server-secret-key');
+  assert.equal(captured[0].init.body, body);
+  assert.deepEqual(captured[0].init.headers, { 'Content-Type': 'application/json' });
+});
+
+test('the proxy rejects unsupported model and action pairs', async () => {
+  const { deps, captured } = makeDeps();
+  for (const path of ['gemini-3.8-flash:embedContent', 'text-embedding-004:generateContent']) {
+    const request = new Request(`https://fn.example/v1beta/models/${path}`, {
+      method: 'POST',
+      headers: { Authorization: 'Bearer tok' },
+      body: '{}',
+    });
+    assert.equal((await handler(request, deps)).status, 400);
+  }
+  assert.equal(captured.length, 0);
+});
+
+test('CORS accepts the headers sent by the Gemini browser SDK', async () => {
+  const response = await handler(new Request('https://fn.example', { method: 'OPTIONS' }));
+  const allowed = response.headers.get('Access-Control-Allow-Headers').split(', ');
+  for (const header of ['authorization', 'content-type', 'x-goog-api-client', 'x-goog-api-key']) {
+    assert.ok(allowed.includes(header));
+  }
+});

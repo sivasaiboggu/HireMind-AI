@@ -15,7 +15,7 @@ test('retries transient 429 failures and then succeeds', async () => {
   let calls = 0;
   const result = await withRetry(async () => {
     calls++;
-    if (calls < 3) throw new Error('429 Resource exhausted');
+    if (calls < 3) throw new Error('429 Rate limit');
     return 'ok';
   });
   assert.equal(result, 'ok');
@@ -44,4 +44,20 @@ test('gives up after three attempts on persistent 503s', async () => {
     /503/,
   );
   assert.equal(calls, 3);
+});
+
+test('quota and resource exhaustion take precedence over a transient HTTP status', async () => {
+  for (const error of [
+    new Error('503 Daily quota exceeded'),
+    new Error('429 Resource exhausted'),
+    new Error('429 Resource has been exhausted'),
+    Object.assign(new Error('Too many requests'), { status: 429, code: 'RESOURCE_EXHAUSTED' }),
+    Object.assign(new Error('Too many requests'), {
+      status: 429, errorDetails: [{ '@type': 'type.googleapis.com/google.rpc.QuotaFailure' }],
+    }),
+  ]) {
+    let calls = 0;
+    await assert.rejects(withRetry(async () => { calls++; throw error; }), (thrown) => thrown === error);
+    assert.equal(calls, 1);
+  }
 });

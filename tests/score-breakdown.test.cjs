@@ -52,7 +52,7 @@ test('breakdown parts add up to the ATS score (within rounding)', () => {
     `parts total ${totalPoints} vs ATS score ${analysis.atsScore}`);
 });
 
-test('next fix points at missing keywords first — the heaviest driver', () => {
+test('next fix points at missing keywords when they have the most points left', () => {
   const thin = analyzeResumeLocally('Jane Doe\njane@example.com\n\nSummary\nDeveloper.\n\nSkills\nPython', JOB);
   const { nextFix } = buildScoreBreakdown(thin);
   assert.ok(nextFix, 'expected a next fix for a thin resume');
@@ -133,4 +133,16 @@ test('no job description says keywords were counted as covered, not unscored', (
   assert.equal(keywords.rate, 1);
   assert.match(keywords.detail, /counted as fully covered/);
   assert.match(keywords.detail, /stricter score/);
+});
+
+test('next fix picks the largest gain even when a heavier driver has points left', () => {
+  const analysis = analyzeResumeLocally(STRONG_RESUME, JOB);
+  analysis.matchedKeywords = ['React', 'Node.js', 'TypeScript', 'PostgreSQL'];
+  analysis.missingKeywords = ['GraphQL'];
+  analysis.sections = [{ name: 'Experience', score: 0 }];
+  analysis.formatScore = 100;
+  analysis.contentScore = 100;
+
+  const { nextFix } = buildScoreBreakdown(analysis);
+  assert.equal(nextFix.title, 'Add missing sections: Experience');
 });

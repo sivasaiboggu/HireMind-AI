@@ -174,6 +174,7 @@ export const QuizPractice: React.FC = () => {
         setSecondsLeft(initialTime);
 
         if (timerRef.current) clearInterval(timerRef.current);
+        if (initialTime <= 0) return;
         timerRef.current = setInterval(() => {
           // Pure tick, computed before any state write. The old code ran
           // the expiry handler from inside setSecondsLeft's updater, which

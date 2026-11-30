@@ -5,7 +5,7 @@
 // the request to Google's Gemini API with the server-side GEMINI_API_KEY.
 //
 // Abuse and cost controls:
-//   - only POST, only non-streaming generateContent, only allowlisted models
+//   - only POST, only allowlisted model and action pairs
 //   - request body capped at 1 MB
 //   - maxOutputTokens clamped to MAX_OUTPUT_TOKENS so a caller cannot request
 //     unbounded generation
@@ -21,12 +21,9 @@ import { serve } from 'https://deno.land/std@0.224.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
 const GOOGLE_BASE = 'https://generativelanguage.googleapis.com';
-// Google deprecated gemini-2.5-flash, gemini-2.5-pro and gemini-2.0-flash in
-// Nov 2026, and gemini-3.5-flash-lite is deprecated and overloaded too.
-// Only the current Flash model is allowlisted; anything else gets a 400
-// and never reaches upstream.
-const ALLOWED_MODELS = new Set([
-  'gemini-3.8-flash'
+const ALLOWED_ACTIONS = new Map([
+  ['gemini-3.8-flash', 'generateContent'],
+  ['text-embedding-004', 'embedContent'],
 ]);
 const MAX_BODY_BYTES = 1_000_000;
 const MAX_OUTPUT_TOKENS = 8192;
@@ -35,7 +32,7 @@ const RATE_LIMIT_MAX = 30;
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, content-type, x-client-info',
+  'Access-Control-Allow-Headers': 'authorization, content-type, x-client-info, x-goog-api-client, x-goog-api-key',
   'Access-Control-Allow-Methods': 'POST, OPTIONS'
 };
 
@@ -147,8 +144,8 @@ export async function handler(req: Request, deps: ProxyDeps = liveDeps): Promise
   }
 
   const url = new URL(req.url);
-  const match = url.pathname.match(/\/v1beta\/models\/([a-z0-9.\-]+):generateContent$/);
-  if (!match || !ALLOWED_MODELS.has(match[1])) {
+  const match = url.pathname.match(/\/v1beta\/models\/([a-z0-9.\-]+):(generateContent|embedContent)$/);
+  if (!match || ALLOWED_ACTIONS.get(match[1]) !== match[2]) {
     return json({ error: 'This model or action is not supported.' }, 400);
   }
 
@@ -172,14 +169,19 @@ export async function handler(req: Request, deps: ProxyDeps = liveDeps): Promise
   let outbound = body;
   try {
     const parsed = JSON.parse(body);
-    parsed.generationConfig = parsed.generationConfig || {};
-    if (
-      typeof parsed.generationConfig.maxOutputTokens !== 'number' ||
-      parsed.generationConfig.maxOutputTokens > MAX_OUTPUT_TOKENS
-    ) {
-      parsed.generationConfig.maxOutputTokens = MAX_OUTPUT_TOKENS;
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return json({ error: 'Request body must be a JSON object.' }, 400);
     }
-    outbound = JSON.stringify(parsed);
+    if (match[2] === 'generateContent') {
+      parsed.generationConfig = parsed.generationConfig || {};
+      if (
+        typeof parsed.generationConfig.maxOutputTokens !== 'number' ||
+        parsed.generationConfig.maxOutputTokens > MAX_OUTPUT_TOKENS
+      ) {
+        parsed.generationConfig.maxOutputTokens = MAX_OUTPUT_TOKENS;
+      }
+      outbound = JSON.stringify(parsed);
+    }
   } catch {
     return json({ error: 'Request body must be valid JSON.' }, 400);
   }
@@ -187,7 +189,7 @@ export async function handler(req: Request, deps: ProxyDeps = liveDeps): Promise
   let upstreamResp: Response;
   try {
     upstreamResp = await deps.upstream(
-      `${GOOGLE_BASE}/v1beta/models/${match[1]}:generateContent?key=${geminiKey}`,
+      `${GOOGLE_BASE}/v1beta/models/${match[1]}:${match[2]}?key=${geminiKey}`,
       { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: outbound }
     );
   } catch {
