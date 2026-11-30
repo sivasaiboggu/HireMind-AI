@@ -1057,14 +1057,6 @@ export const InterviewPractice: React.FC = () => {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <div 
-              style={{
-                width: '8px',
-                height: '8px',
-                borderRadius: '50%',
-                backgroundColor: sessionState === 'loading_questions' ? 'var(--accent-warning)' : 'var(--accent-danger)',
-              }}
-            />
             <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-primary)' }}>
               {sessionState === 'loading_questions' ? 'Preparing questions…' : 'Mock interview'}
             </span>
@@ -1078,7 +1070,6 @@ export const InterviewPractice: React.FC = () => {
             <span style={{ fontSize: '10px', fontWeight: 600, color: 'var(--accent-primary)' }}>
               {currentQuestion ? `ROUND: ${currentQuestion.category.replace('-', ' ')}` : 'Getting ready…'}
             </span>
-            <span style={{ color: 'var(--text-muted)' }}>•</span>
             <span style={{ fontSize: '10px', color: 'var(--text-secondary)', fontFamily: 'var(--font-mono)' }}>
               {currentQuestion ? `Difficulty: ${currentQuestion.difficulty}` : ''}
             </span>
@@ -1110,8 +1101,8 @@ export const InterviewPractice: React.FC = () => {
               subtitle={`Setting up the call for the ${activeConfig?.jobRole} profile. Please allow camera and microphone access if asked.`}
               iconColor="var(--accent-primary)"
             />
-            <div style={{ width: '100%', maxWidth: '400px', height: '4px', backgroundColor: 'var(--bg-elevated)', borderRadius: '2px', overflow: 'hidden', marginTop: '-20px', zIndex: 10 }}>
-              <div style={{ height: '100%', backgroundColor: 'var(--accent-primary)', width: '60%', animation: 'voicePulse 400ms var(--spring) infinite alternate' }} />
+            <div style={{ width: '100%', maxWidth: '400px', height: '4px', backgroundColor: 'var(--bg-elevated)', borderRadius: 'var(--radius-sm)', overflow: 'hidden', marginTop: '-20px', zIndex: 10 }}>
+              <div style={{ height: '100%', backgroundColor: 'var(--accent-primary)', width: '60%', animation: 'voicePulse 400ms var(--ease-out) infinite alternate' }} />
             </div>
           </div>
         ) : sessionState === 'lobby' ? (
@@ -1141,7 +1132,7 @@ export const InterviewPractice: React.FC = () => {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                borderRadius: '16px',
+                borderRadius: 'var(--radius-xl)',
                 border: '1px solid var(--border-subtle)',
                 overflow: 'hidden'
               }}
@@ -1166,7 +1157,7 @@ export const InterviewPractice: React.FC = () => {
                   <div style={{
                     width: '72px',
                     height: '72px',
-                    borderRadius: '50%',
+                    borderRadius: 'var(--radius-pill)',
                     backgroundColor: 'var(--bg-elevated)',
                     color: 'var(--text-secondary)',
                     border: '1px solid var(--border-subtle)',
@@ -1191,7 +1182,7 @@ export const InterviewPractice: React.FC = () => {
                   style={{
                     width: '44px',
                     height: '44px',
-                    borderRadius: '50%',
+                    borderRadius: 'var(--radius-pill)',
                     backgroundColor: micMuted ? 'var(--danger-wash)' : 'var(--bg-elevated)',
                     color: micMuted ? 'var(--text-primary)' : 'var(--text-primary)',
                     border: '1px solid var(--border-subtle)',
@@ -1210,7 +1201,7 @@ export const InterviewPractice: React.FC = () => {
                   style={{
                     width: '44px',
                     height: '44px',
-                    borderRadius: '50%',
+                    borderRadius: 'var(--radius-pill)',
                     backgroundColor: !cameraEnabled ? 'var(--danger-wash)' : 'var(--bg-elevated)',
                     color: !cameraEnabled ? 'var(--text-primary)' : 'var(--text-primary)',
                     border: '1px solid var(--border-subtle)',
@@ -1287,7 +1278,6 @@ export const InterviewPractice: React.FC = () => {
                   display: 'flex',
                   alignItems: 'center',
                   gap: '10px',
-                  letterSpacing: '0.05em',
                   transition: 'transform 180ms var(--spring)'
                 }}
                 className="btn-press"
@@ -1322,7 +1312,6 @@ export const InterviewPractice: React.FC = () => {
                   {/* Presentation Top bar with Mini feeds */}
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid var(--border-subtle)', paddingBottom: '12px', marginBottom: '8px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <span style={{ display: 'inline-block', width: '8px', height: '8px', borderRadius: '50%', backgroundColor: 'var(--accent-primary)' }} />
                       <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-primary)' }}>
                         {currentInterviewer.name} is reviewing your answer
                       </span>
@@ -1330,12 +1319,10 @@ export const InterviewPractice: React.FC = () => {
 
                     {/* Conference Mini Feeds row */}
                     <div style={{ display: 'flex', gap: '8px' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '3px 8px', backgroundColor: 'var(--bg-elevated)', borderRadius: '4px', border: '1px solid var(--border-subtle)' }}>
-                        <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: 'var(--accent-primary)' }} />
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '3px 8px', backgroundColor: 'var(--bg-elevated)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-subtle)' }}>
                         <span style={{ fontSize: '9px', fontWeight: 600, color: 'var(--text-primary)' }}>{currentInterviewer.name}</span>
                       </div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '3px 8px', backgroundColor: 'var(--bg-elevated)', borderRadius: '4px', border: '1px solid var(--border-subtle)' }}>
-                        <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: cameraEnabled ? 'var(--accent-primary)' : 'var(--text-muted)' }} />
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '3px 8px', backgroundColor: 'var(--bg-elevated)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-subtle)' }}>
                         <span style={{ fontSize: '9px', fontWeight: 600, color: 'var(--text-primary)' }}>You</span>
                       </div>
                     </div>
@@ -1359,8 +1346,8 @@ export const InterviewPractice: React.FC = () => {
                   <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', maxWidth: '400px', textAlign: 'center', lineHeight: 1.5 }}>
                     Checking the answer for accuracy, clarity, and examples.
                   </p>
-                  <div style={{ width: '100%', maxWidth: '400px', height: '4px', backgroundColor: 'var(--bg-elevated)', borderRadius: '2px', overflow: 'hidden' }}>
-                    <div style={{ height: '100%', backgroundColor: 'var(--accent-purple)', width: '40%', animation: 'voicePulse 400ms var(--spring) infinite alternate' }} />
+                  <div style={{ width: '100%', maxWidth: '400px', height: '4px', backgroundColor: 'var(--bg-elevated)', borderRadius: 'var(--radius-sm)', overflow: 'hidden' }}>
+                    <div style={{ height: '100%', backgroundColor: 'var(--accent-purple)', width: '40%', animation: 'voicePulse 400ms var(--ease-out) infinite alternate' }} />
                   </div>
                 </div>
               ) : (
@@ -1388,7 +1375,7 @@ export const InterviewPractice: React.FC = () => {
                       alignItems: 'center',
                       justifyContent: 'center',
                       minHeight: '320px',
-                      borderRadius: '16px',
+                      borderRadius: 'var(--radius-xl)',
                       border: '1px solid var(--border-subtle)'
                     }}
                   >
@@ -1404,12 +1391,11 @@ export const InterviewPractice: React.FC = () => {
                         fontWeight: 700, 
                         color: isSpeaking ? 'var(--accent-primary)' : 'var(--text-secondary)',
                         padding: '4px 10px',
-                        borderRadius: '16px',
+                        borderRadius: 'var(--radius-xl)',
                         backgroundColor: isSpeaking ? 'var(--danger-wash)' : 'var(--bg-elevated)',
                         border: isSpeaking ? '1px solid var(--danger-wash)' : '1px solid var(--border-subtle)',
-                        letterSpacing: '0.05em'
                       }}>
-                        {isAiResponding ? '• THINKING' : (isSpeaking ? '• SPEAKING' : '• LISTENING')}
+                        {isAiResponding ? 'Thinking' : (isSpeaking ? 'Speaking' : 'Listening')}
                       </span>
                     </div>
 
@@ -1434,7 +1420,7 @@ export const InterviewPractice: React.FC = () => {
                               width: '2px',
                               height: '10px',
                               backgroundColor: 'var(--accent-primary)',
-                              borderRadius: '1px',
+                              borderRadius: '0',
                               animationDelay: `${i * 100}ms`
                             }}
                           />
@@ -1454,7 +1440,7 @@ export const InterviewPractice: React.FC = () => {
                       alignItems: 'center',
                       justifyContent: 'center',
                       minHeight: '320px',
-                      borderRadius: '16px',
+                      borderRadius: 'var(--radius-xl)',
                       border: '1px solid var(--border-subtle)'
                     }}
                   >
@@ -1478,7 +1464,7 @@ export const InterviewPractice: React.FC = () => {
                         <div style={{
                           width: '64px',
                           height: '64px',
-                          borderRadius: '50%',
+                          borderRadius: 'var(--radius-pill)',
                           background: 'var(--bg-elevated)',
                           color: 'var(--text-secondary)',
                           border: '1px solid var(--border-subtle)',
@@ -1503,15 +1489,14 @@ export const InterviewPractice: React.FC = () => {
                         </span>
                         <span style={{ fontSize: '10px', color: micMuted ? 'var(--accent-danger)' : 'var(--accent-primary)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '4px' }}>
                           {micMuted ? <MicOff style={{ width: '10px', height: '10px' }} /> : <Mic style={{ width: '10px', height: '10px' }} />}
-                          {micMuted ? 'MIC MUTED' : 'MIC ACTIVE'}
+                          {micMuted ? 'Mic muted' : 'Mic active'}
                         </span>
                       </div>
                     </div>
 
-                    <div style={{ position: 'absolute', top: '16px', right: '16px', display: 'flex', alignItems: 'center', gap: '6px', backgroundColor: 'var(--bg-elevated)', padding: '4px 10px', borderRadius: '16px', border: '1px solid var(--border-subtle)', zIndex: 5 }}>
-                      <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: (isRecording && !micMuted) ? 'var(--accent-danger)' : 'var(--text-muted)', display: 'inline-block' }} />
+                    <div style={{ position: 'absolute', top: '16px', right: '16px', display: 'flex', alignItems: 'center', gap: '6px', backgroundColor: 'var(--bg-elevated)', padding: '4px 10px', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border-subtle)', zIndex: 5 }}>
                       <span style={{ fontSize: '9px', fontWeight: 700, color: 'var(--text-secondary)' }}>
-                        {(isRecording && !micMuted) ? 'SPEAKING' : 'IDLE'}
+                        {(isRecording && !micMuted) ? 'Speaking' : 'Idle'}
                       </span>
                     </div>
                   </div>
@@ -1526,7 +1511,7 @@ export const InterviewPractice: React.FC = () => {
                       backgroundColor: 'var(--bg-elevated)',
                       color: 'var(--text-primary)',
                       padding: '10px 24px',
-                      borderRadius: '24px',
+                      borderRadius: 'var(--radius-xl)',
                       border: '1px solid var(--border-subtle)',
                       maxWidth: '85%',
                       textAlign: 'center',
@@ -1550,7 +1535,7 @@ export const InterviewPractice: React.FC = () => {
                       backgroundColor: 'var(--accent-secondary)',
                       color: 'var(--on-accent)',
                       padding: '10px 24px',
-                      borderRadius: '24px',
+                      borderRadius: 'var(--radius-xl)',
                       maxWidth: '85%',
                       textAlign: 'center',
                       fontSize: '13px',
@@ -1584,7 +1569,7 @@ export const InterviewPractice: React.FC = () => {
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center', marginTop: '4px' }}>
                     <span style={{ fontSize: '9px', color: 'var(--text-secondary)', fontWeight: 700 }}>Topics to cover:</span>
                     {currentQuestion.expectedTopics.map(topic => (
-                      <span key={topic} style={{ fontSize: '9px', padding: '2px 6px', borderRadius: '4px', backgroundColor: 'var(--bg-elevated)', color: 'var(--text-secondary)', border: '1px solid var(--border-subtle)' }}>
+                      <span key={topic} style={{ fontSize: '9px', padding: '2px 6px', borderRadius: 'var(--radius-sm)', backgroundColor: 'var(--bg-elevated)', color: 'var(--text-secondary)', border: '1px solid var(--border-subtle)' }}>
                         {topic}
                       </span>
                     ))}
@@ -1623,7 +1608,7 @@ export const InterviewPractice: React.FC = () => {
                         style={{
                           padding: '2px 6px',
                           fontSize: '9px',
-                          borderRadius: '4px',
+                          borderRadius: 'var(--radius-sm)',
                           backgroundColor: 'var(--bg-surface)',
                           border: '1px solid var(--border-subtle)',
                           color: 'var(--text-primary)',
@@ -1698,7 +1683,7 @@ export const InterviewPractice: React.FC = () => {
                     <button 
                       onClick={runMockTests}
                       disabled={runningTests}
-                      style={{ fontSize: '10px', padding: '6px 12px', backgroundColor: 'var(--bg-surface)', border: '1px solid var(--border-subtle)', color: 'var(--text-primary)', borderRadius: '4px', cursor: 'pointer' }}
+                      style={{ fontSize: '10px', padding: '6px 12px', backgroundColor: 'var(--bg-surface)', border: '1px solid var(--border-subtle)', color: 'var(--text-primary)', borderRadius: 'var(--radius-sm)', cursor: 'pointer' }}
                       className="btn-press"
                     >
                       {runningTests ? 'Compiling…' : 'Run test cases'}
@@ -1821,7 +1806,7 @@ export const InterviewPractice: React.FC = () => {
             <button
               onClick={handleVoiceSubmit}
               disabled={!typedAnswer.trim()}
-              title="Submit Answer Response"
+              title="Submit answer Response"
               style={{
                 display: 'flex',
                 alignItems: 'center',
@@ -1841,7 +1826,7 @@ export const InterviewPractice: React.FC = () => {
               className="btn-press"
             >
               <Send style={{ width: '12px', height: '12px' }} />
-              Submit Answer
+              Submit answer
             </button>
 
             <button
@@ -1922,7 +1907,7 @@ export const InterviewPractice: React.FC = () => {
 
   // STANDARD PLATFORM VIEW (Setup & Summary - Out of call)
   return (
-    <div className="container tool-page page-enter">
+    <div className="container tool-page interview-page">
       <PageHeading title={sessionState === 'summary' ? 'Interview review' : 'Mock interview'}>
         {sessionState === 'setup' && 'Rehearse an interview for the role you want. Get feedback after each answer.'}
       </PageHeading>

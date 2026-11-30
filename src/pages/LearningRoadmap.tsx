@@ -68,7 +68,7 @@ export const LearningRoadmap: React.FC = () => {
   const velocity = displayRoadmap ? getVelocityHrs(currentTimeline || '6 months') : 10;
 
   return (
-    <div className="container tool-page page-enter">
+    <div className="container tool-page study-page">
       <PageHeading
         title={displayRoadmap ? displayRoadmap.role : 'Study plan'}
         action={displayRoadmap && !loading && <Button variant="ghost" onClick={handleReset}><ArrowLeft size={16} aria-hidden="true" /> New plan</Button>}
@@ -150,7 +150,7 @@ export const LearningRoadmap: React.FC = () => {
                           <span>Estimated demand</span>
                           <span style={{ color: 'var(--accent-primary)', fontWeight: 700 }}>{gap.demandPercentage}%</span>
                         </div>
-                        <div style={{ height: '4px', backgroundColor: 'var(--bg-elevated)', borderRadius: '2px', overflow: 'hidden' }}>
+                        <div style={{ height: '4px', backgroundColor: 'var(--bg-elevated)', borderRadius: 'var(--radius-sm)', overflow: 'hidden' }}>
                           <div style={{ height: '100%', backgroundColor: 'var(--accent-primary)', width: `${gap.demandPercentage}%` }} />
                         </div>
                       </div>
@@ -161,7 +161,7 @@ export const LearningRoadmap: React.FC = () => {
                           <span>Your gap</span>
                           <span style={{ color: 'var(--accent-danger)', fontWeight: 700 }}>{gap.gapPercentage}%</span>
                         </div>
-                        <div style={{ height: '4px', backgroundColor: 'var(--bg-elevated)', borderRadius: '2px', overflow: 'hidden' }}>
+                        <div style={{ height: '4px', backgroundColor: 'var(--bg-elevated)', borderRadius: 'var(--radius-sm)', overflow: 'hidden' }}>
                           <div style={{ height: '100%', backgroundColor: 'var(--accent-danger)', width: `${gap.gapPercentage}%` }} />
                         </div>
                       </div>

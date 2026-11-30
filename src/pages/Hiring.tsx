@@ -141,10 +141,79 @@ function HiringRegister({ workspace }: { workspace: string }) {
         })}
       </nav>
 
+      <div className="hiring-columns">
+        <section className="candidate-register" aria-labelledby="register-title">
+          <div className="register-title">
+            <div>
+              <h2 id="register-title" ref={registerHeading} tabIndex={-1}>Candidate register</h2>
+              <p>{candidates === null ? 'Applications by stage' : `${visible.length} of ${candidates.length} ${candidates.length === 1 ? 'candidate' : 'candidates'}`}</p>
+            </div>
+            <div className="register-search">
+              <Search size={17} aria-hidden="true" />
+              <input type="search" aria-label="Search candidates by name or role" placeholder="Search name or role"
+                value={query} onChange={(event) => setQuery(event.target.value)} />
+            </div>
+          </div>
+          {stage !== 'All' && <div className="register-filter">
+            <span>Stage: {stage}</span><button type="button" className="text-control" onClick={() => setStage('All')}>Show all stages</button>
+          </div>}
+          {loadError ? <div className="register-empty">
+            <p className="error-text" role="alert">{loadError}</p>
+            <Button variant="ghost" onClick={() => void reload()}>Try again</Button>
+          </div> : candidates === null ? <p className="register-empty muted" role="status">Opening the candidate register…</p> : (
+            <table className="candidate-table" aria-labelledby="register-title">
+              <thead>
+                <tr><th scope="col">Candidate</th><th scope="col">Stage</th><th scope="col" className="updated-column">Last activity</th></tr>
+              </thead>
+              <tbody>
+                {visible.map((candidate) => <tr key={candidate.id}>
+                  <th scope="row">
+                    <button type="button" className="record-link" onClick={() => open({ id: candidate.id })}>
+                      <span className="candidate-initials" aria-hidden="true">{candidate.name.split(/\s+/).slice(0, 2).map((word) => Array.from(word)[0]).join('')}</span>
+                      <span><strong>{candidate.name}</strong><small>{candidate.role}</small></span>
+                      <ArrowUpRight size={16} aria-hidden="true" />
+                    </button>
+                  </th>
+                  <td><span className="stage-label" data-stage={candidate.stage}>{candidate.stage}</span></td>
+                  <td className="updated-column"><time dateTime={new Date(candidate.activity[0].at).toISOString()}>
+                    {new Date(candidate.activity[0].at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
+                  </time></td>
+                </tr>)}
+                {!visible.length && <tr><td colSpan={3}>
+                  <div className="register-empty">
+                    <UsersRound size={24} aria-hidden="true" />
+                    <h3>{candidates.length ? 'No matching candidates' : 'No candidates yet'}</h3>
+                    <p>{candidates.length ? 'Try a different name, role, or stage.' : 'Add an applicant to start the register. Open their record when it’s time to review.'}</p>
+                    {candidates.length > 0 && <Button variant="ghost" onClick={() => { setQuery(''); setStage('All'); }}>Clear filters</Button>}
+                  </div>
+                </td></tr>}
+              </tbody>
+            </table>
+          )}
+        </section>
+
+        <aside className="interview-agenda" aria-labelledby="agenda-title">
+          <div className="agenda-title"><CalendarDays size={18} aria-hidden="true" /><h2 id="agenda-title">Interview agenda</h2></div>
+          {scheduled.length ? (
+            <ol className="agenda-list">
+              {scheduled.map(({ id, name, interview }) => <li key={id}>
+                <time dateTime={new Date(interview.start).toISOString()}>{interviewTime(interview.start)}</time>
+                <button type="button" className="record-link" onClick={() => open({ id })}>
+                  <span><strong>{name}</strong><small>{interview.topic}, {interview.duration} min</small></span>
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </button>
+                {interview.start <= now && <p className="agenda-note">Awaiting outcome</p>}
+              </li>)}
+            </ol>
+          ) : <p className="agenda-copy">{candidates === null ? 'Interview times appear here.' : 'No interviews scheduled. Open a candidate in Review to record a recommendation and set a time.'}</p>}
+          <p className="agenda-footer">Saved in this browser</p>
+        </aside>
+      </div>
+
       <section className="rank-panel" aria-labelledby="rank-title">
         <div className="rank-intro">
           <h2 id="rank-title">Rank candidates</h2>
-          <p>Paste the job description to rank candidates by their application notes using the same ATS audit for each candidate. Short notes tend to score lower than full resumes. Use the order to decide whom to review first.</p>
+          <p>Rank candidates by how their application notes match the job description. Short notes may score lower than full resumes.</p>
         </div>
         <label className="rank-label" htmlFor="rank-job-description">Job description</label>
         <textarea id="rank-job-description" rows={4} maxLength={10000} value={jobDescription}
@@ -199,75 +268,6 @@ function HiringRegister({ workspace }: { workspace: string }) {
           <p className="rank-note" role="status">No candidates to rank.</p>
         )}
       </section>
-
-      <div className="hiring-columns">
-        <section className="candidate-register" aria-labelledby="register-title">
-          <div className="register-title">
-            <div>
-              <h2 id="register-title" ref={registerHeading} tabIndex={-1}>Candidate register</h2>
-              <p>{candidates === null ? 'Applications by stage' : `${visible.length} of ${candidates.length} ${candidates.length === 1 ? 'candidate' : 'candidates'}`}</p>
-            </div>
-            <div className="register-search">
-              <Search size={17} aria-hidden="true" />
-              <input type="search" aria-label="Search candidates by name or role" placeholder="Search name or role"
-                value={query} onChange={(event) => setQuery(event.target.value)} />
-            </div>
-          </div>
-          {stage !== 'All' && <div className="register-filter">
-            <span>Stage: {stage}</span><button type="button" className="text-control" onClick={() => setStage('All')}>Show all stages</button>
-          </div>}
-          {loadError ? <div className="register-empty">
-            <p className="error-text" role="alert">{loadError}</p>
-            <Button variant="ghost" onClick={() => void reload()}>Try again</Button>
-          </div> : candidates === null ? <p className="register-empty muted" role="status">Opening the candidate register…</p> : (
-            <table className="candidate-table" aria-labelledby="register-title">
-              <thead>
-                <tr><th scope="col">Candidate</th><th scope="col">Stage</th><th scope="col" className="updated-column">Last activity</th></tr>
-              </thead>
-              <tbody>
-                {visible.map((candidate, index) => <tr key={candidate.id} style={{ '--row-delay': `${Math.min(index, 4) * 32}ms` } as CSSProperties}>
-                  <th scope="row">
-                    <button type="button" className="record-link" onClick={() => open({ id: candidate.id })}>
-                      <span className="candidate-initials" aria-hidden="true">{candidate.name.split(/\s+/).slice(0, 2).map((word) => Array.from(word)[0]).join('')}</span>
-                      <span><strong>{candidate.name}</strong><small>{candidate.role}</small></span>
-                      <ArrowUpRight size={16} aria-hidden="true" />
-                    </button>
-                  </th>
-                  <td><span className="stage-label" data-stage={candidate.stage}>{candidate.stage}</span></td>
-                  <td className="updated-column"><time dateTime={new Date(candidate.activity[0].at).toISOString()}>
-                    {new Date(candidate.activity[0].at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
-                  </time></td>
-                </tr>)}
-                {!visible.length && <tr><td colSpan={3}>
-                  <div className="register-empty">
-                    <UsersRound size={24} aria-hidden="true" />
-                    <h3>{candidates.length ? 'No matching candidates' : 'No candidates yet'}</h3>
-                    <p>{candidates.length ? 'Try a different name, role, or stage.' : 'Add an applicant to start the register. Open their record when it’s time to review.'}</p>
-                    {candidates.length > 0 && <Button variant="ghost" onClick={() => { setQuery(''); setStage('All'); }}>Clear filters</Button>}
-                  </div>
-                </td></tr>}
-              </tbody>
-            </table>
-          )}
-        </section>
-
-        <aside className="interview-agenda" aria-labelledby="agenda-title">
-          <div className="agenda-title"><CalendarDays size={18} aria-hidden="true" /><h2 id="agenda-title">Interview agenda</h2></div>
-          {scheduled.length ? (
-            <ol className="agenda-list">
-              {scheduled.map(({ id, name, interview }) => <li key={id}>
-                <time dateTime={new Date(interview.start).toISOString()}>{interviewTime(interview.start)}</time>
-                <button type="button" className="record-link" onClick={() => open({ id })}>
-                  <span><strong>{name}</strong><small>{interview.topic}, {interview.duration} min</small></span>
-                  <ArrowUpRight size={16} aria-hidden="true" />
-                </button>
-                {interview.start <= now && <p className="agenda-note">Awaiting outcome</p>}
-              </li>)}
-            </ol>
-          ) : <p className="agenda-copy">{candidates === null ? 'Interview times appear here.' : 'No interviews scheduled. Open a candidate in Review to record a recommendation and set a time.'}</p>}
-          <p className="agenda-footer">Saved in this browser</p>
-        </aside>
-      </div>
 
       {selection === 'add' && <AddCandidate close={close} save={save} busy={busy} error={error} />}
       {selected && <CandidateRecord key={selected.id} candidate={selected} close={close} save={save} busy={busy} error={error} clearError={() => setError('')} now={now} />}

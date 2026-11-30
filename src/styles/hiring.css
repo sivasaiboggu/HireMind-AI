@@ -136,7 +136,6 @@
 }
 .candidate-table thead th:nth-child(2) { inline-size: 30%; }
 .candidate-table .updated-column { display: none; }
-.candidate-table tr:has(.record-link) { animation: pageFadeUp 210ms var(--spring) var(--row-delay, 0ms) both; }
 .candidate-table tbody tr:has(.record-link):hover { background: var(--bg-elevated); }
 .candidate-table .record-link, .agenda-list .record-link {
   flex-direction: row;
@@ -204,7 +203,7 @@
 .agenda-copy { padding-block-end: var(--space-4); color: var(--text-secondary); }
 .agenda-footer { padding-block: var(--space-2); border-block-start: 1px solid var(--border-subtle); color: var(--text-muted); font-size: var(--text-sm); }
 .agenda-list { list-style: none; padding: 0; }
-.agenda-list li { padding-block: var(--space-3); border-block-start: 1px solid var(--border-subtle); animation: pageFadeUp 240ms var(--spring) both; }
+.agenda-list li { padding-block: var(--space-3); border-block-start: 1px solid var(--border-subtle); }
 .agenda-list time, .record-activity time { display: block; color: var(--text-secondary); font: 400 .75rem/1.5 var(--font-mono); }
 .agenda-list .record-link { justify-content: space-between; }
 .agenda-note { color: var(--accent-warning); font-size: var(--text-sm); }
@@ -265,7 +264,7 @@
 .record-section { display: grid; gap: var(--space-2); border-block-start: 1px solid var(--border-subtle); padding-block-start: var(--space-3); }
 .record-section h3 { font-size: var(--text-xl); font-weight: 550; }
 .record-notes { white-space: pre-wrap; }
-.record-editor { animation: pageFadeUp 200ms var(--spring) both; }
+.record-editor { animation: pageFadeUp 200ms var(--ease-out) both; }
 .record-activity summary { min-block-size: 44px; padding-block: var(--space-2); cursor: pointer; font-weight: 600; }
 .record-activity ol { list-style: none; padding-inline-start: var(--space-4); border-inline-start: 1px solid var(--border-active); }
 .record-activity li + li { margin-block-start: var(--space-3); }

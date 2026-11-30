@@ -550,7 +550,7 @@ export const QuizPractice: React.FC = () => {
   const splitDetails = calculateProportionalSplit(questionCount);
 
   return (
-    <div className="container tool-page page-enter">
+    <div className="container tool-page practice-page">
       <PageHeading title={quizState === 'results' ? 'Practice review' : 'Practice lab'}>
         {quizState === 'setup' && 'Run code against test cases or rehearse open-ended interview answers.'}
       </PageHeading>
@@ -684,11 +684,11 @@ export const QuizPractice: React.FC = () => {
           {/* Workspace Active Header */}
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <span style={{ fontSize: 'var(--text-xs)', fontWeight: 800, padding: '4px 8px', borderRadius: '4px', backgroundColor: 'color-mix(in srgb, var(--accent-primary) 8%, transparent)', color: 'var(--accent-primary)' }}>
+              <span style={{ fontSize: 'var(--text-xs)', fontWeight: 800, padding: '4px 8px', borderRadius: 'var(--radius-sm)', backgroundColor: 'color-mix(in srgb, var(--accent-primary) 8%, transparent)', color: 'var(--accent-primary)' }}>
                 Question {currentIdx + 1} of {questions.length}
               </span>
               <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
-                Target: {targetCompany} • {currentQuestion.category ? currentQuestion.category.toUpperCase() : 'DSA'}
+                Target: {targetCompany}. {currentQuestion.category || 'DSA'}
               </span>
             </div>
 
@@ -711,7 +711,7 @@ export const QuizPractice: React.FC = () => {
           </div>
 
           {/* Core progress line bar */}
-          <div style={{ height: '4px', backgroundColor: 'var(--bg-elevated)', borderRadius: '2px', overflow: 'hidden' }}>
+          <div style={{ height: '4px', backgroundColor: 'var(--bg-elevated)', borderRadius: 'var(--radius-sm)', overflow: 'hidden' }}>
             <div 
               style={{ 
                 height: '100%', 
@@ -738,7 +738,7 @@ export const QuizPractice: React.FC = () => {
                       fontSize: '9px',
                       fontWeight: 800,
                       padding: '2px 8px',
-                      borderRadius: '4px',
+                      borderRadius: 'var(--radius-sm)',
                       color: currentQuestion.difficulty === 'easy' ? 'var(--accent-primary)' : currentQuestion.difficulty === 'medium' ? 'var(--accent-secondary)' : 'var(--accent-danger)',
                       backgroundColor: currentQuestion.difficulty === 'easy' ? 'color-mix(in srgb, var(--accent-primary) 8%, transparent)' : currentQuestion.difficulty === 'medium' ? 'color-mix(in srgb, var(--accent-warning) 8%, transparent)' : 'color-mix(in srgb, var(--accent-danger) 8%, transparent)'
                     }}>
@@ -769,7 +769,7 @@ export const QuizPractice: React.FC = () => {
                             alignItems: 'center',
                             padding: '8px 12px',
                             backgroundColor: 'var(--bg-elevated)',
-                            borderRadius: '6px',
+                            borderRadius: 'var(--radius-md)',
                             border: '1px solid var(--border-subtle)'
                           }}
                         >
@@ -819,7 +819,7 @@ export const QuizPractice: React.FC = () => {
                         aria-label="Programming language"
                         value={selectedLanguage}
                         onChange={(e) => setSelectedLanguage(e.target.value as any)}
-                        style={{ fontSize: '10px', padding: '4px 10px', backgroundColor: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: '4px', cursor: 'pointer', color: 'var(--accent-primary)', fontWeight: 600 }}
+                        style={{ fontSize: '10px', padding: '4px 10px', backgroundColor: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-sm)', cursor: 'pointer', color: 'var(--accent-primary)', fontWeight: 600 }}
                       >
                         <option value="javascript">JavaScript (Browser local)</option>
                         <option value="python">Python 3 (Browser local)</option>
@@ -939,7 +939,7 @@ export const QuizPractice: React.FC = () => {
                             <span style={{ color: 'var(--text-secondary)' }}>No test case results yet. Click "Run code".</span>
                           ) : (
                             testCaseResults.map((res: any, idx: number) => (
-                              <div key={idx} style={{ padding: '10px', backgroundColor: 'var(--bg-elevated)', borderRadius: '6px', borderLeft: `3px solid ${res.passed ? 'var(--accent-primary)' : 'var(--accent-danger)'}` }}>
+                              <div key={idx} style={{ padding: '10px', backgroundColor: 'var(--bg-elevated)', borderRadius: 'var(--radius-md)', borderLeft: `3px solid ${res.passed ? 'var(--accent-primary)' : 'var(--accent-danger)'}` }}>
                                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
                                   <span style={{ fontWeight: 700, color: 'var(--text-primary)' }}>
                                     {res.hidden ? `Test Case ${idx + 1} (Hidden)` : `Input: ${res.input}`}
@@ -1016,14 +1016,14 @@ export const QuizPractice: React.FC = () => {
               
               {/* Question information */}
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: '10px', fontWeight: 800, padding: '2px 8px', borderRadius: '4px', color: 'var(--accent-purple)', backgroundColor: 'var(--bg-elevated)' }}>
+                <span style={{ fontSize: '10px', fontWeight: 800, padding: '2px 8px', borderRadius: 'var(--radius-sm)', color: 'var(--accent-purple)', backgroundColor: 'var(--bg-elevated)' }}>
                   {currentQuestion.category}
                 </span>
                 <span style={{
                   fontSize: '9px',
                   fontWeight: 800,
                   padding: '2px 8px',
-                  borderRadius: '4px',
+                  borderRadius: 'var(--radius-sm)',
                   color: currentQuestion.difficulty === 'easy' ? 'var(--accent-primary)' : currentQuestion.difficulty === 'medium' ? 'var(--accent-secondary)' : 'var(--accent-danger)',
                   backgroundColor: currentQuestion.difficulty === 'easy' ? 'color-mix(in srgb, var(--accent-primary) 8%, transparent)' : currentQuestion.difficulty === 'medium' ? 'color-mix(in srgb, var(--accent-warning) 8%, transparent)' : 'color-mix(in srgb, var(--accent-danger) 8%, transparent)'
                 }}>
@@ -1166,18 +1166,16 @@ export const QuizPractice: React.FC = () => {
               </div>
             </div>
 
-            <div style={{ display: 'flex', gap: '24px', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px 24px', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
               <span>Time spent: <strong className="text-cyan">{formatTime(totalTime)}</strong></span>
-              <span>•</span>
               <span>Company theme: <strong className="text-cyan">{targetCompany}</strong></span>
-              <span>•</span>
               <span>Difficulty mix: <strong className="text-cyan">{questions.filter(q => q.difficulty === 'easy').length} beginner, {questions.filter(q => q.difficulty === 'medium').length} intermediate, {questions.filter(q => q.difficulty === 'hard').length} advanced</strong></span>
             </div>
           </Card>
 
           {/* Breakdown Analysis Board */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-            <h4 style={{ fontSize: 'var(--text-md)', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '6px' }}><Layers style={{ color: 'var(--accent-primary)' }} /> Code & Review Analysis Board</h4>
+            <h4 style={{ fontSize: 'var(--text-md)', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '6px' }}><Layers style={{ color: 'var(--accent-primary)' }} /> Question review</h4>
             
             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
               {questions.map((q, idx) => {
@@ -1244,7 +1242,7 @@ export const QuizPractice: React.FC = () => {
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '10px' }}>
                           <div><strong>Model Ideal Answer:</strong> <p style={{ color: 'var(--text-secondary)', marginTop: '2px' }}>{qEval.modelAnswer}</p></div>
                           {qEval.improvements && qEval.improvements.length > 0 && (
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 12px', borderRadius: '6px', backgroundColor: 'color-mix(in srgb, var(--accent-danger) 2%, transparent)', border: '1px solid var(--border-danger)', color: 'var(--accent-danger)' }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 12px', borderRadius: 'var(--radius-md)', backgroundColor: 'color-mix(in srgb, var(--accent-danger) 2%, transparent)', border: '1px solid var(--border-danger)', color: 'var(--accent-danger)' }}>
                               <AlertTriangle style={{ width: '12px' }} />
                               <span>Improvement Tips: {qEval.improvements.join(' | ')}</span>
                             </div>

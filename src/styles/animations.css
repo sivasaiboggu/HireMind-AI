@@ -1,6 +1,6 @@
 /* Page Transitions */
 .page-enter {
-  animation: pageFadeUp 240ms var(--spring) backwards;
+  animation: pageFadeUp 240ms var(--ease-out) backwards;
 }
 
 @keyframes pageFadeUp {

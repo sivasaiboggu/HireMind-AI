@@ -1,0 +1,226 @@
+@font-face {
+  font-family: "Newsreader";
+  src: url("../assets/fonts/newsreader.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Rethink Sans";
+  src: url("../assets/fonts/rethink-sans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:is(.resume-page, .study-page, .interview-page, .practice-page, .hiring-page) {
+  gap: clamp(var(--space-6), 4vw, var(--space-12));
+}
+
+:is(.resume-page, .study-page, .interview-page, .practice-page) > .page-heading,
+.hiring-page > .hiring-lede {
+  min-inline-size: 0;
+  align-items: center;
+  border-block-end: 1px solid var(--border-subtle);
+  padding-block: var(--space-2) var(--space-6);
+}
+
+:is(.resume-page, .study-page, .interview-page, .practice-page) .page-heading h1,
+.hiring-page .hiring-lede h1 {
+  font: 480 var(--text-editorial)/1.1 var(--font-editorial);
+  letter-spacing: -.04em;
+  min-inline-size: 0;
+  overflow-wrap: break-word;
+}
+
+:is(.resume-page, .study-page, .interview-page, .practice-page, .hiring-page) p {
+  max-inline-size: var(--measure-editorial);
+}
+
+:is(.resume-page, .study-page, .interview-page, .practice-page) .worksheet-form {
+  border-radius: var(--radius-xl);
+  padding: clamp(var(--space-4), 3vw, var(--space-8));
+}
+
+:is(.resume-page, .study-page, .interview-page, .practice-page) .worksheet-note {
+  background: transparent;
+  border: 0;
+  border-block-start: 2px solid var(--accent-primary);
+  border-radius: 0;
+  padding: var(--space-4) 0;
+}
+
+:is(.worksheet-note, .matching-roles, .register-title, .agenda-title) > h2,
+.register-title h2 {
+  font: 500 var(--text-editorial-section)/1.1 var(--font-editorial);
+}
+
+.resume-page .resume-upload .upload-field {
+  background: var(--bg-base);
+  min-block-size: 64px;
+}
+
+.resume-page .worksheet-form textarea:not([name]) {
+  background: var(--bg-base);
+}
+
+.resume-page .local-audit-note {
+  box-shadow: none;
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+}
+
+.matching-roles {
+  min-inline-size: 0;
+  display: grid;
+  gap: var(--space-3);
+  padding: clamp(var(--space-4), 3vw, var(--space-8));
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--bg-surface);
+}
+
+.matching-roles > h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.matching-roles h2 svg {
+  flex: none;
+  color: var(--accent-primary);
+  stroke-width: 1.5;
+}
+
+.matched-role-list {
+  list-style: none;
+  padding: 0;
+}
+
+.matched-role-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+  border-block-start: 1px solid var(--border-subtle);
+  padding-block: var(--space-4);
+  overflow-wrap: anywhere;
+}
+
+.matched-role-list h3 {
+  font: 600 var(--text-base)/1.1 var(--font-body);
+}
+
+.matched-role-list p {
+  margin-block-start: var(--space-1);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.matched-role-list strong {
+  color: var(--accent-primary);
+  font-size: var(--text-sm);
+}
+
+.hiring-page .pipeline-stages {
+  background: var(--bg-surface);
+  border-radius: var(--radius-xl);
+}
+
+.hiring-page .candidate-register {
+  border-radius: var(--radius-xl);
+  box-shadow: none;
+}
+
+.hiring-page .pipeline-stage strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.study-page .study-timeline > li {
+  padding-block: var(--space-2);
+}
+
+.interview-page .worksheet-form {
+  max-inline-size: var(--measure-editorial);
+}
+
+.practice-page .lab-setup .tabs {
+  margin-block-end: var(--space-2);
+}
+
+.secure-call-room {
+  background: var(--bg-base);
+}
+
+.button {
+  transition: transform 140ms var(--ease-out);
+}
+
+@media (max-width: 539px) {
+  .matched-role-list li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.hiring-page .rank-panel {
+  box-shadow: none;
+  background: transparent;
+}
+
+.hiring-page .rank-intro h2 {
+  font: 500 var(--text-editorial-section)/1.1 var(--font-editorial);
+}
+
+.practice-page .dsa-grid > div {
+  min-inline-size: 0;
+}
+
+.practice-page .dsa-grid h3,
+.study-page .study-timeline h3 {
+  font-family: var(--font-editorial);
+}
+
+.practice-page :is(pre, textarea) {
+  tab-size: 2;
+}
+
+.secure-call-room :is(h1, h2) {
+  font-family: var(--font-editorial) !important;
+}
+
+:is(.resume-page, .study-page, .interview-page, .practice-page, .hiring-page) :focus-visible,
+.secure-call-room :focus-visible {
+  transition: none;
+}
+
+@media (min-width: 900px) {
+  .resume-page .worksheet {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  }
+
+  .interview-page .worksheet {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .interview-page > .page-heading {
+    padding-block-end: var(--space-4);
+  }
+
+  .interview-page .worksheet-form {
+    padding: var(--space-6);
+    max-inline-size: none;
+  }
+
+  .interview-page .form-work {
+    gap: var(--space-2);
+  }
+}
+
+@media (max-width: 767px) {
+  .workspace-main .skill-tag {
+    min-block-size: 44px;
+  }
+}

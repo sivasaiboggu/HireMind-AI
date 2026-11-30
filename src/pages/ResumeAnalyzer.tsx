@@ -259,18 +259,15 @@ export const ResumeAnalyzer: React.FC = () => {
             analysisId={displayAnalysis.id}
           />
           {/* Jobs-index semantic search: which roles in the index match this resume */}
-          <Card hoverable={false} style={{ display: 'flex', flexDirection: 'column', gap: '16px', padding: '20px 24px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-              <Search style={{ width: '20px', height: '20px', color: 'var(--accent-primary)', flexShrink: 0 }} />
-              <h3 style={{ fontSize: 'var(--text-md)', fontWeight: 600, margin: 0 }}>Matching roles</h3>
-            </div>
+          <section className="matching-roles" aria-labelledby="matching-roles-title">
+            <h2 id="matching-roles-title"><Search size={22} aria-hidden="true" /> Matching roles</h2>
             <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.5, margin: 0 }}>
               Compare your resume with sample job postings. Use the results to explore roles.
             </p>
             {!lastResumeText && <p className="muted">Review the resume again to search with its text.</p>}
             {lastResumeText && !roleMatches && (
               <Button onClick={handleFindRoles} disabled={rolesLoading} style={{ width: 'fit-content' }}>
-                {rolesLoading ? 'Searching sample postings…' : rolesError ? 'Retry role search' : 'Find matching roles'}
+                {rolesLoading ? <span role="status">Searching sample postings…</span> : rolesError ? 'Retry role search' : 'Find matching roles'}
               </Button>
             )}
             {rolesError && (
@@ -289,20 +286,21 @@ export const ResumeAnalyzer: React.FC = () => {
               </p>
             )}
             {roleMatches && roleMatches.length > 0 && (
-              <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                {roleMatches.map((hit) => (
-                  <li key={hit.job.id} style={{ display: 'flex', flexDirection: 'column', gap: '2px', borderTop: '1px solid var(--border-subtle)', paddingTop: '12px' }}>
-                    <span style={{ fontSize: 'var(--text-sm)', fontWeight: 600, color: 'var(--text-primary)' }}>
-                      {hit.job.title} <small className="numeric">{new Intl.NumberFormat(undefined, { style: 'percent' }).format(hit.similarity)} match</small>
-                    </span>
-                    <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
-                      {hit.job.company}, {hit.job.location} ({hit.job.source} posting)
-                    </span>
+              <ol className="matched-role-list">
+                {roleMatches.map(({ job, similarity }) => (
+                  <li key={job.id}>
+                    <div>
+                      <h3>{job.title}</h3>
+                      <p>{job.company}, {job.location} ({job.source} posting)</p>
+                    </div>
+                    <strong className="numeric">
+                      {new Intl.NumberFormat(undefined, { style: 'percent' }).format(similarity)} match
+                    </strong>
                   </li>
                 ))}
-              </ul>
+              </ol>
             )}
-          </Card>
+          </section>
         </div>
       )}
       
