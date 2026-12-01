@@ -88,7 +88,7 @@ export const LearningRoadmap: React.FC = () => {
               "Finishing the roadmap…"
             ]}
             subtitle="This usually takes a few seconds."
-            iconColor="var(--accent-purple)"
+            iconColor="var(--accent-primary)"
           />
           <div style={{ width: '100%', maxWidth: '800px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '24px', marginTop: '20px' }}>
             <Skeleton height={60} />
@@ -146,7 +146,7 @@ export const LearningRoadmap: React.FC = () => {
                       
                       {/* Market demand line */}
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '9px', color: 'var(--text-secondary)' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
                           <span>Estimated demand</span>
                           <span style={{ color: 'var(--accent-primary)', fontWeight: 700 }}>{gap.demandPercentage}%</span>
                         </div>
@@ -157,7 +157,7 @@ export const LearningRoadmap: React.FC = () => {
 
                       {/* Candidate Gap line */}
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '9px', color: 'var(--text-secondary)' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
                           <span>Your gap</span>
                           <span style={{ color: 'var(--accent-danger)', fontWeight: 700 }}>{gap.gapPercentage}%</span>
                         </div>
@@ -173,7 +173,7 @@ export const LearningRoadmap: React.FC = () => {
               {/* 2. Learning Velocity */}
               <Card hoverable={false} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                  <Clock style={{ width: '18px', height: '18px', color: 'var(--accent-purple)' }} />
+                  <Clock style={{ width: '18px', height: '18px', color: 'var(--accent-primary)' }} />
                   <h4 style={{ fontSize: 'var(--text-sm)', fontWeight: 600, color: 'var(--text-primary)' }}>
                     Weekly study time
                   </h4>

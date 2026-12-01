@@ -1,16 +1,10 @@
+/* Hallmark · shape: app screen · genre: editorial · theme: warm paper journal (by request) · nav: masthead + bottom tabs · signature: readiness sheet and story cards · states: loading, empty, error, filled
+ * axes: type, rules, space · contrast: pass · v2.0.0 */
 @font-face {
   font-family: "Newsreader";
   src: url("../assets/fonts/newsreader.woff2") format("woff2");
   font-style: normal;
   font-weight: 400 600;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Rethink Sans";
-  src: url("../assets/fonts/rethink-sans.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400 700;
   font-display: swap;
 }
 
@@ -125,7 +119,6 @@
 
 .hiring-page .pipeline-stages {
   background: var(--bg-surface);
-  border-radius: var(--radius-xl);
 }
 
 .hiring-page .candidate-register {

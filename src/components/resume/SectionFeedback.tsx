@@ -120,10 +120,10 @@ export const SectionFeedback: React.FC<SectionFeedbackProps> = ({ sections }) =>
             {isExpanded && (
               <div
                 id={`section-panel-${idx}`}
-                style={{ 
+                className="fade-in"
+                style={{
                   padding: '0 24px 24px 24px',
-                  borderTop: '1px solid var(--border-subtle)',
-                  animation: 'fadeIn 250ms ease'
+                  borderTop: '1px solid var(--border-subtle)'
                 }}
               >
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', paddingTop: '20px' }}>

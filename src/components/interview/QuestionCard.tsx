@@ -65,11 +65,11 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
           <span 
             style={{ 
-              fontSize: '11px', 
+              fontSize: 'var(--text-xs)', 
               fontWeight: 700, 
               backgroundColor: 'var(--bg-elevated)', 
               border: '1px solid var(--border-subtle)',
-              borderRadius: '4px',
+              borderRadius: 'var(--radius-sm)',
               padding: '4px 8px',
               color: 'var(--accent-primary)',
               fontFamily: 'var(--font-numeric)'
@@ -108,6 +108,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
             rows={12}
             required
             disabled={loading}
+            aria-label="Your answer"
             placeholder="Type your answer"
             value={answer}
             onChange={(e) => setAnswer(e.target.value)}
@@ -123,7 +124,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
               position: 'absolute', 
               bottom: '12px', 
               right: '16px', 
-              fontSize: '10px', 
+              fontSize: 'var(--text-xs)', 
               color: 'var(--text-muted)',
               fontWeight: 600
             }}

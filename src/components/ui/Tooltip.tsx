@@ -65,7 +65,6 @@ export const Tooltip: React.FC<TooltipProps> = ({
             lineHeight: 1.2,
             whiteSpace: 'nowrap',
             pointerEvents: 'none',
-            boxShadow: 'var(--shadow-depth-2)',
             ...getTooltipPosition()
           }}
         >

@@ -30,7 +30,7 @@ export const ProgressRing: React.FC<ProgressRingProps> = ({
   const circumference = radius * 2 * Math.PI;
   const offset = circumference - (safeScore / 100) * circumference;
 
-  // Dynamic colors: cyan > 80, amber 60-80, rose < 60
+  // Scores: 80 and up rust, 60 to 79 ink, below 60 danger red
   const getRingColor = (val: number) => {
     if (val >= 80) return 'var(--accent-primary)';
     if (val >= 60) return 'var(--accent-secondary)';

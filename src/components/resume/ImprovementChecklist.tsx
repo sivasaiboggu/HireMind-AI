@@ -153,7 +153,7 @@ export const ImprovementChecklist: React.FC<ImprovementChecklistProps> = ({
                 <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
                   {step.description}
                 </span>
-                <span style={{ fontSize: '10px', fontWeight: 700, color: priorityColor(step.priority) }}>
+                <span style={{ fontSize: 'var(--text-xs)', fontWeight: 700, color: priorityColor(step.priority) }}>
                   {step.priority === 'HIGH' ? 'High impact' : step.priority === 'MED' ? 'Medium impact' : 'Low impact'}
                 </span>
               </span>

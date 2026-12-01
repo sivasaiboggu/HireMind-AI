@@ -49,7 +49,7 @@ function hexTokens(block) {
 const TEXT_TOKENS = ['text-primary', 'text-secondary', 'text-muted',
   'accent-primary', 'accent-secondary', 'accent-warning', 'accent-danger'];
 
-for (const [name, selector] of [['dark', ':root'], ['light', "[data-theme='light']"]]) {
+for (const [name, selector] of [['light', ':root'], ['dark', "[data-theme='dark']"]]) {
   test(`${name} theme: every text token passes WCAG AA (4.5:1) on the background`, () => {
     const tokens = hexTokens(themeBlock(selector));
     const bg = tokens['bg-base'];
@@ -111,7 +111,7 @@ test('no indigo remnant and no glow token anywhere in src', () => {
 
 test('tokens.json contrast table matches the CSS fallbacks', () => {
   const tokens = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/styles/tokens.json'), 'utf8'));
-  for (const [theme, selector] of [['dark', ':root'], ['light', "[data-theme='light']"]]) {
+  for (const [theme, selector] of [['light', ':root'], ['dark', "[data-theme='dark']"]]) {
     const css = hexTokens(themeBlock(selector));
     for (const [token, entry] of Object.entries(tokens.color[theme])) {
       assert.equal(entry.hex.toLowerCase(), (css[token] || '').toLowerCase(),
@@ -122,7 +122,7 @@ test('tokens.json contrast table matches the CSS fallbacks', () => {
 
 test('documented text and control contrast holds on all measured surfaces', () => {
   const { contrast: measured } = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/styles/tokens.json'), 'utf8'));
-  for (const [theme, selector] of [['dark', ':root'], ['light', "[data-theme='light']"]]) {
+  for (const [theme, selector] of [['light', ':root'], ['dark', "[data-theme='dark']"]]) {
     const css = hexTokens(themeBlock(selector));
     for (const [pair, recorded] of Object.entries(measured[theme])) {
       const [foreground, background] = pair.split(' / ');

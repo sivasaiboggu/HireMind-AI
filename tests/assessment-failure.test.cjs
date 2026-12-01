@@ -45,7 +45,7 @@ test('real nonempty local test results still submit and advance',async()=>{
 });
 test('mobile shell reserves safe-area space and practice controls can wrap',()=>{
  const quiz=fs.readFileSync('src/pages/QuizPractice.tsx','utf8');const css=fs.readFileSync('src/styles/globals.css','utf8');
- assert.match(css,/\.workspace-main\s*\{[^}]*padding-block-end: calc\(64px \+ env\(safe-area-inset-bottom\)\)/);
+ assert.match(css,/\.workspace-main\s*\{[^}]*padding-block-end: calc\((?:64px|var\(--space-16\)) \+ env\(safe-area-inset-bottom\)\)/);
  assert.match(css,/\.mobile-nav\s*\{[^}]*padding-block-end: env\(safe-area-inset-bottom\)/);
  assert.match(css,/\.mobile-nav a\s*\{[^}]*min-block-size: 56px/);
  assert.match(quiz,/className="practice-runner-footer"[^\n]*flexWrap: 'wrap'/);

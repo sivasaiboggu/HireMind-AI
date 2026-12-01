@@ -15,7 +15,7 @@ export const ResourceLinks: React.FC<ResourceLinksProps> = ({ resources }) => {
       case 'article':
         return <BookOpen style={{ width: '14px', height: '14px', color: 'var(--accent-primary)' }} />;
       case 'project':
-        return <Terminal style={{ width: '14px', height: '14px', color: 'var(--accent-purple)' }} />;
+        return <Terminal style={{ width: '14px', height: '14px', color: 'var(--accent-primary)' }} />;
       case 'quiz':
         return <CheckCircle2 style={{ width: '14px', height: '14px', color: 'var(--accent-primary)' }} />;
     }
@@ -23,7 +23,7 @@ export const ResourceLinks: React.FC<ResourceLinksProps> = ({ resources }) => {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', width: '100%' }}>
-      <span style={{ fontSize: '9px', fontWeight: 700, color: 'var(--text-muted)' }}>
+      <span style={{ fontSize: 'var(--text-xs)', fontWeight: 700, color: 'var(--text-muted)' }}>
         Curated Study Materials
       </span>
       <div 
@@ -49,7 +49,7 @@ export const ResourceLinks: React.FC<ResourceLinksProps> = ({ resources }) => {
               borderRadius: 'var(--radius-sm)',
               textDecoration: 'none',
               color: 'var(--text-secondary)',
-              fontSize: '11px',
+              fontSize: 'var(--text-xs)',
               fontWeight: 500,
               transition: 'transform 180ms var(--spring)'
             }}

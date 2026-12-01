@@ -43,7 +43,7 @@ export const ScoreBar: React.FC<ScoreBarProps> = ({
         style={{
           height: '6px',
           backgroundColor: 'var(--bg-elevated)',
-          borderRadius: '3px',
+          borderRadius: 'var(--radius-sm)',
           overflow: 'hidden',
           width: '100%',
           position: 'relative'
@@ -60,7 +60,7 @@ export const ScoreBar: React.FC<ScoreBarProps> = ({
             height: '100%',
             backgroundColor: barColor,
             '--progress': percentage / 100,
-            borderRadius: '3px'
+            borderRadius: 'var(--radius-sm)'
           } as CSSProperties}
         />
       </div>

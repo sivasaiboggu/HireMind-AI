@@ -130,7 +130,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         {toasts.map(({ id, type, message }) => {
           const Icon = type === 'success' ? Check : Info;
           return (
-            <div key={id} className="workspace-toast page-enter" data-kind={type}>
+            <div key={id} className="workspace-toast" data-kind={type}>
               <Icon size={18} aria-hidden="true" />
               <p role={type === 'error' ? 'alert' : 'status'}>{message}</p>
               <button type="button" className="icon-control" aria-label="Dismiss message" onClick={() => removeToast(id)}>

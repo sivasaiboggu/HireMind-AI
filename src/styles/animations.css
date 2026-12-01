@@ -1,3 +1,5 @@
+/* Hallmark · shape: app screen · genre: editorial · theme: warm paper journal (by request) · nav: masthead + bottom tabs · signature: readiness sheet and story cards · states: loading, empty, error, filled
+ * axes: type, rules, space · contrast: pass · v2.0.0 */
 /* Page Transitions */
 .page-enter {
   animation: pageFadeUp 240ms var(--ease-out) backwards;
@@ -16,11 +18,11 @@
 
 /* Button Press */
 .btn-press {
-  transition: transform 180ms var(--spring);
+  transition: transform 140ms var(--ease-out);
 }
 
 .btn-press:active {
-  transform: translateY(1px);
+  transform: scale(.97);
 }
 
 /* Skeleton Loading: a static block. Animated shimmer is decoration, so
@@ -63,6 +65,12 @@
 [dir="rtl"] .progress-bar-fill { transform-origin: right; }
 @starting-style { .progress-bar-fill { transform: scaleX(0); } }
 
+/* Speaking pulse for progress fills. 240ms alternate, per the motion plan.
+   The global reduced-motion block in this file stops it. */
+.pulse-fill {
+  animation: voicePulse 240ms var(--ease-out) infinite alternate;
+}
+
 /* Fade in general */
 .fade-in {
   animation: fadeIn 180ms var(--ease-out) forwards;
@@ -91,5 +99,17 @@ textarea:focus-visible,
 select:focus-visible,
 [tabindex]:focus-visible {
   outline: 2px solid var(--accent-primary);
-  outline-offset: 4px;
+  outline-offset: 3px;
+}
+
+/* Toasts enter and exit from the same direction, 400ms ease. */
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

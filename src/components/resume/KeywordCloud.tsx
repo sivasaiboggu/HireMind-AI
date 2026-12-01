@@ -53,7 +53,7 @@ export const KeywordCloud: React.FC<KeywordCloudProps> = ({
 
       {/* Matched keywords with Lucide Check Icon */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-        <span style={{ fontSize: '10px', fontWeight: 700, color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+        <span style={{ fontSize: 'var(--text-xs)', fontWeight: 700, color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '6px' }}>
           <CheckCircle2 style={{ width: '14px', height: '14px', color: 'var(--accent-primary)' }} />
           Matched keywords ({matchedKeywords.length})
         </span>
@@ -72,7 +72,7 @@ export const KeywordCloud: React.FC<KeywordCloudProps> = ({
 
       {/* Missing keywords with Lucide Cross Icon */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-        <span style={{ fontSize: '10px', fontWeight: 700, color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+        <span style={{ fontSize: 'var(--text-xs)', fontWeight: 700, color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '6px' }}>
           <XCircle style={{ width: '14px', height: '14px', color: 'var(--accent-danger)' }} />
           Missing keywords ({missingKeywords.length})
         </span>
