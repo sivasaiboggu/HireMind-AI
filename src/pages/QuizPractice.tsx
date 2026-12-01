@@ -652,15 +652,15 @@ export const QuizPractice: React.FC = () => {
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '12px', marginTop: '8px', padding: '12px', backgroundColor: 'var(--bg-elevated)', borderRadius: 'var(--radius-md)' }}>
                 <div style={{ textAlign: 'center', borderRight: '1px solid var(--border-subtle)' }}>
                   <span style={{ display: 'block', fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--text-secondary)' }}>Easy</span>
-                  <strong style={{ fontSize: 'var(--text-md)', color: 'var(--text-primary)' }}>{splitDetails.easy}</strong>
+                  <strong style={{ fontSize: 'var(--text-md)', color: 'var(--text-primary)', fontVariantNumeric: 'tabular-nums' }}>{splitDetails.easy}</strong>
                 </div>
                 <div style={{ textAlign: 'center', borderRight: '1px solid var(--border-subtle)' }}>
                   <span style={{ display: 'block', fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--text-secondary)' }}>Medium</span>
-                  <strong style={{ fontSize: 'var(--text-md)', color: 'var(--text-primary)' }}>{splitDetails.medium}</strong>
+                  <strong style={{ fontSize: 'var(--text-md)', color: 'var(--text-primary)', fontVariantNumeric: 'tabular-nums' }}>{splitDetails.medium}</strong>
                 </div>
                 <div style={{ textAlign: 'center' }}>
                   <span style={{ display: 'block', fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--text-secondary)' }}>Hard</span>
-                  <strong style={{ fontSize: 'var(--text-md)', color: 'var(--text-primary)' }}>{splitDetails.hard}</strong>
+                  <strong style={{ fontSize: 'var(--text-md)', color: 'var(--text-primary)', fontVariantNumeric: 'tabular-nums' }}>{splitDetails.hard}</strong>
                 </div>
               </div>
             </div>

@@ -38,7 +38,7 @@
   display: grid;
   gap: var(--space-1);
   min-inline-size: 0;
-  padding: var(--space-3) var(--space-2);
+  padding: var(--space-4) var(--space-3);
   text-align: start;
 }
 .pipeline-stage + .pipeline-stage { border-inline-start: 1px solid var(--border-subtle); }
@@ -49,7 +49,7 @@
   color: var(--accent-primary);
 }
 .pipeline-stage > span:first-child { font-size: var(--text-xs); font-weight: 500; }
-.pipeline-stage strong { font-size: clamp(1.75rem, 1.25rem + 2vw, 3rem); font-weight: 500; line-height: 1; }
+.pipeline-stage strong { font-size: clamp(1.75rem, 1.25rem + 2vw, 3rem); font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
 .stage-meter {
   display: block;
   block-size: 3px;
@@ -274,7 +274,7 @@
 }
 @media (min-width: 640px) {
   .hiring-page { --folio-inset: var(--space-6); }
-  .pipeline-stage { padding: var(--space-4); gap: var(--space-2); }
+  .pipeline-stage { padding: 20px; gap: var(--space-2); }
   .pipeline-stage > span:first-child { font-size: var(--text-sm); }
   .candidate-table .updated-column { display: table-cell; inline-size: 22%; }
   .candidate-table td.updated-column { font-size: var(--text-sm); color: var(--text-secondary); }

@@ -110,6 +110,8 @@
   --accent-warning: oklch(0.458055 0.095171 63.157);
   --accent-success: #1E4D3B;
   --accent-success: oklch(0.381809 0.060397 165.441);
+  --sepia-wash: #F1E9D8;
+  --sepia-ink: #5C4A2E;
   --header-bg: #FAF7F2;
   --header-bg: oklch(0.977060 0.007366 80.721);
   --panel-bg: #FFFFFF;
@@ -154,6 +156,8 @@
   --accent-warning: oklch(0.784967 0.101744 82.633);
   --accent-success: #8FBFA9;
   --accent-success: oklch(0.764288 0.059777 164.995);
+  --sepia-wash: #2E2820;
+  --sepia-ink: #C9B48A;
   --header-bg: #2B2620;
   --header-bg: oklch(0.272042 0.013100 72.277);
   --panel-bg: #2B2620;
@@ -484,8 +488,47 @@ pre { overflow: auto; }
 .overview-intro h1, .auth-intro h1 { font-size: var(--text-5xl); font-weight: 500; line-height: 1.02; letter-spacing: -.03em; margin-block: var(--space-4); }
 /* The one italic accent word in a headline, in the forest accent. */
 .overview-intro h1 em, .auth-intro h1 em { font-style: italic; color: var(--accent-primary); }
-/* A small drawn sprig on the sign-in page, the desk plant at the corner. */
-.auth-sprig { display: block; margin-block-start: var(--space-8); color: var(--accent-primary); }
+/* The arched window on the sign-in page: one framed illustration in code,
+   grown from the wave-5 sprig. A tall arch holds a lamplit room with a
+   desk and the desk plant; the windows flicker softly and then stay lit,
+   and the whole arch settles after one gentle rise. */
+.auth-arch { display: block; margin-block-start: var(--space-8); inline-size: 200px; max-inline-size: 100%; block-size: auto; color: var(--accent-primary); animation: archSettle 2400ms var(--ease-out) both; }
+.auth-arch .arch-room { fill: var(--accent-wash); }
+.auth-arch .arch-glow { fill: var(--sepia-wash); }
+.auth-arch .arch-lamp-glow { fill: var(--accent-warning); opacity: .2; }
+.auth-arch .arch-window { fill: var(--accent-warning); opacity: .92; animation: windowFlicker 1800ms var(--ease-out) both; }
+.auth-arch .arch-window-late { animation-delay: 500ms; }
+.auth-arch .arch-mullion { stroke: var(--accent-wash); stroke-width: 2; fill: none; }
+.auth-arch .arch-frame { fill: none; stroke: var(--accent-primary); stroke-width: 2; }
+.auth-arch .arch-frame-inner { stroke-width: 1.5; }
+.auth-arch .arch-line { stroke: var(--accent-primary); fill: none; stroke-width: 1.5; }
+.auth-arch .arch-plant { fill: var(--accent-primary); }
+.auth-arch .arch-lamp { fill: var(--accent-primary); }
+.auth-arch .arch-paper { fill: var(--bg-surface); stroke: var(--accent-primary); stroke-width: 1; }
+@keyframes archSettle {
+  0% { transform: translateY(8px); }
+  40% { transform: translateY(-3px); }
+  100% { transform: translateY(0); }
+}
+@keyframes windowFlicker {
+  0% { opacity: .35; }
+  30% { opacity: .9; }
+  55% { opacity: .55; }
+  100% { opacity: .92; }
+}
+/* Headline words rise out of a mask, one at a time, on the sign-in page. */
+.auth-intro h1 .rise-mask { display: inline-block; overflow: hidden; vertical-align: bottom; padding-block-end: .08em; margin-block-end: -.08em; padding-inline-end: .06em; margin-inline-end: -.06em; }
+.auth-intro h1 .rise-word { display: inline-block; transform: translateY(110%); animation: wordRise 400ms var(--ease-out) both; }
+.auth-intro h1 .rise-mask:nth-of-type(2) .rise-word { animation-delay: 50ms; }
+.auth-intro h1 .rise-mask:nth-of-type(3) .rise-word { animation-delay: 100ms; }
+@keyframes wordRise {
+  from { transform: translateY(110%); }
+  to { transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-arch, .auth-arch .arch-window, .auth-intro h1 .rise-word { animation: none; }
+  .auth-intro h1 .rise-word { transform: none; }
+}
 .overview-intro > p:not(.meta-label), .auth-intro p:not(.meta-label) { max-inline-size: 40ch; color: var(--text-secondary); }
 .overview-intro > .button { margin-block-start: 20px; }
 .readiness-sheet {
@@ -505,10 +548,10 @@ pre { overflow: auto; }
 @starting-style { .readiness-track span { transform: scaleX(0); } }
 .readiness-sheet > p:last-child { color: var(--text-secondary); font-size: var(--text-sm); }
 .score-ledger { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--border-subtle); }
-.score-ledger > div { display: flex; flex-direction: column-reverse; justify-content: end; min-inline-size: 0; gap: var(--space-1); padding: var(--space-3) var(--space-2); }
+.score-ledger > div { display: flex; flex-direction: column-reverse; justify-content: end; min-inline-size: 0; gap: var(--space-1); padding: 20px var(--space-4); }
 .score-ledger > div + div { border-inline-start: 1px solid var(--border-subtle); }
 .score-ledger dt { color: var(--text-secondary); font-size: var(--text-xs); line-height: 1.3; }
-.score-ledger dd { font-size: var(--text-2xl); font-weight: 500; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.score-ledger dd { font-size: var(--text-2xl); font-weight: 600; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .role-setup { display: grid; gap: var(--space-3); background: var(--bg-surface); padding: var(--space-4); border: 1px solid var(--border-subtle); }
 .role-setup h2, .section-title { font-size: var(--text-2xl); font-weight: 500; }
 .role-setup p { font-size: var(--text-sm); margin-block-start: var(--space-1); }
@@ -537,10 +580,14 @@ pre { overflow: auto; }
 .history-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3); margin-block-end: var(--space-3); }
 .history-search, .command-search { display: flex; align-items: center; gap: var(--space-2); }
 .history-search svg, .command-search svg { color: var(--text-secondary); flex: none; }
-.tabs { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
-.tabs button { min-block-size: 44px; padding-inline: var(--space-1); border-block-end: 2px solid transparent; color: var(--text-secondary); font-weight: 500; font-size: var(--text-sm); }
-.tabs button[aria-pressed="true"] { border-color: var(--accent-primary); color: var(--text-primary); }
-.tabs button:hover { color: var(--accent-primary); }
+/* Pill segmented control: one control, one selected segment filled ink
+   with paper text. Used by the saved-work tabs, the interview format
+   tabs and the practice mode tabs. */
+.tabs { display: inline-flex; flex-wrap: wrap; gap: var(--space-1); background: var(--bg-elevated); border-radius: var(--radius-pill); padding: var(--space-1); }
+.tabs button { min-block-size: 36px; padding: var(--space-1) var(--space-4); border-radius: var(--radius-pill); color: var(--text-secondary); font-weight: 500; font-size: var(--text-sm); transition: background-color 120ms var(--ease-out), color 120ms var(--ease-out); }
+.tabs button[aria-pressed="true"] { background: var(--text-primary); color: var(--bg-base); }
+.tabs button:hover { color: var(--text-primary); }
+.tabs button[aria-pressed="true"]:hover { color: var(--bg-base); }
 .history-list li { display: flex; align-items: center; gap: var(--space-2); }
 .record-link { flex-direction: column; align-items: start; gap: var(--space-1); }
 @media (min-width: 560px) {
@@ -551,7 +598,7 @@ pre { overflow: auto; }
   .dashboard { gap: 40px; }
   .overview-lead { gap: var(--space-6) 56px; }
   .readiness-sheet { padding: var(--space-6); }
-  .score-ledger > div { padding: var(--space-4) 20px; }
+  .score-ledger > div { padding: var(--space-6) var(--space-6); }
   .dashboard-columns { grid-template-columns: minmax(0, 6fr) minmax(0, 4fr); gap: 40px; }
 }
 
@@ -608,7 +655,10 @@ pre { overflow: auto; }
 .guest-option p { margin-block-start: var(--space-2); font-size: var(--text-sm); }
 .otp-inputs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-1); margin-block-start: var(--space-2); }
 .otp-inputs input { padding-inline: 0 !important; text-align: center; }
-.auth-footer { padding-block: var(--space-4) var(--space-8); font-size: var(--text-sm); }
+/* Antique sepia editorial footer: a double rule over a sepia wash, the
+   colophon of the paper desk. Landing and footer chrome only. */
+.auth-footer { padding-block: var(--space-4) var(--space-8); font-size: var(--text-sm); background: var(--sepia-wash); border-block-start: 3px double var(--sepia-ink); color: var(--sepia-ink); }
+.auth-footer a { color: var(--sepia-ink); }
 @media (min-width: 768px) {
   .auth-header, .auth-footer, .auth-layout { padding-inline: var(--space-8); }
   .auth-layout { grid-template-columns: minmax(0, 13fr) minmax(0, 9fr); padding-block: var(--space-16); gap: var(--space-12); }
