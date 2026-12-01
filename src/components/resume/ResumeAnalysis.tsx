@@ -149,7 +149,7 @@ export const ResumeAnalysis: React.FC<ResumeAnalysisProps> = ({
                   }}
                 >
                   <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
-                    <span style={{ fontSize: 'var(--text-xs)', fontWeight: 700, color: 'var(--text-muted)' }}>
+                    <span style={{ fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--text-muted)' }}>
                       Rewrite {idx + 1} of {analysis.rewrites.length}
                     </span>
                     <Button variant="ghost" onClick={() => handleCopyOne(rewrite.improved, idx)} style={{ whiteSpace: 'nowrap', flexShrink: 0 }}>
@@ -159,7 +159,7 @@ export const ResumeAnalysis: React.FC<ResumeAnalysisProps> = ({
                   </div>
                   <div className="rewrite-compare-grid">
                     <div style={{ borderLeft: '2px solid var(--danger-wash)', paddingLeft: '12px' }}>
-                      <div style={{ fontSize: 'var(--text-xs)', fontWeight: 700, color: 'var(--accent-danger)', marginBottom: '4px' }}>
+                      <div style={{ fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--accent-danger)', marginBottom: '4px' }}>
                         Original
                       </div>
                       <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', fontStyle: 'italic', lineHeight: 1.5 }}>
@@ -170,7 +170,7 @@ export const ResumeAnalysis: React.FC<ResumeAnalysisProps> = ({
                       <ArrowRight style={{ width: '18px', height: '18px' }} />
                     </div>
                     <div style={{ borderLeft: '2px solid var(--accent-wash)', paddingLeft: '12px' }}>
-                      <div style={{ fontSize: 'var(--text-xs)', fontWeight: 700, color: 'var(--accent-primary)', marginBottom: '4px' }}>
+                      <div style={{ fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--accent-primary)', marginBottom: '4px' }}>
                         Suggested rewrite
                       </div>
                       <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-primary)', fontWeight: 500, lineHeight: 1.5 }}>

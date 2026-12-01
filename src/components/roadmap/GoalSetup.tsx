@@ -60,7 +60,7 @@ export function GoalSetup({ onGenerate, loading }: GoalSetupProps) {
         </div>
         {skills.length > 0 && (
           <div className="skill-tags">
-            {skills.map((skill) => <button type="button" key={skill} className="skill-tag" aria-label={`Remove ${skill}`} onClick={() => setSkills((current) => current.filter((item) => item !== skill))}>{skill}<X size={14} aria-hidden="true" /></button>)}
+            {skills.map((skill) => <button type="button" key={skill} className="skill-tag" aria-label={`Remove ${skill}`} onClick={() => setSkills((current) => current.filter((item) => item !== skill))}>{skill}<X size={16} aria-hidden="true" /></button>)}
           </div>
         )}
       </div>

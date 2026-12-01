@@ -278,7 +278,7 @@ export const Auth: React.FC = () => {
       <main className="auth-layout page-enter">
         <section className="auth-intro">
           <div>
-            <h1>Hire and prepare</h1>
+            <h1>Hire and <em>prepare</em></h1>
             <p>Track candidates and schedule interviews. When you’re applying for a role yourself, review your resume and practise your answers.</p>
           </div>
           <ul>
@@ -287,6 +287,13 @@ export const Auth: React.FC = () => {
             <li><strong>Mock interviews</strong><span>Answer by voice or text and review your feedback.</span></li>
             <li><strong>Coding practice</strong><span>Run JavaScript or Python against test cases.</span></li>
           </ul>
+          <svg className="auth-sprig" viewBox="0 0 48 96" width="48" height="96" aria-hidden="true">
+            <path d="M24 92 C 24 64, 24 40, 24 10" fill="none" stroke="currentColor" strokeWidth="1.5" />
+            <path d="M24 64 C 15 60, 9 52, 9 43 C 17 45, 22 51, 24 58 Z" fill="currentColor" />
+            <path d="M24 50 C 33 46, 39 38, 39 29 C 31 31, 26 37, 24 44 Z" fill="currentColor" />
+            <path d="M24 34 C 16 30, 12 24, 12 18 C 19 20, 22 25, 24 30 Z" fill="currentColor" />
+            <circle cx="24" cy="8" r="3" fill="currentColor" />
+          </svg>
         </section>
         <section className="auth-form" aria-labelledby="auth-title">
           <header><h2 id="auth-title">{title}</h2><p>{description}</p></header>

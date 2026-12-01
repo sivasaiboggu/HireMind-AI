@@ -14,9 +14,9 @@
 }
 .hiring-lede h1 {
   font-size: var(--text-5xl);
-  font-weight: 480;
-  line-height: .95;
-  letter-spacing: -.057em;
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -.03em;
 }
 .hiring-lede p {
   margin-block-start: var(--space-2);
@@ -48,8 +48,8 @@
   box-shadow: inset 0 -2px currentColor;
   color: var(--accent-primary);
 }
-.pipeline-stage > span:first-child { font-size: var(--text-xs); font-weight: 600; }
-.pipeline-stage strong { font-size: clamp(1.75rem, 1.25rem + 2vw, 3rem); font-weight: 450; line-height: .95; }
+.pipeline-stage > span:first-child { font-size: var(--text-xs); font-weight: 500; }
+.pipeline-stage strong { font-size: clamp(1.75rem, 1.25rem + 2vw, 3rem); font-weight: 500; line-height: 1; }
 .stage-meter {
   display: block;
   block-size: 3px;
@@ -86,7 +86,7 @@
   gap: var(--space-3);
   padding: var(--folio-inset, var(--space-4));
 }
-.register-title h2, .agenda-title h2 { font-size: var(--text-2xl); font-weight: 550; overflow-wrap: anywhere; }
+.register-title h2, .agenda-title h2 { font-size: var(--text-2xl); font-weight: 500; overflow-wrap: anywhere; }
 .register-title p { color: var(--text-secondary); font-size: var(--text-sm); }
 .register-search {
   position: relative;
@@ -96,7 +96,7 @@
   pointer-events: none;
   position: absolute;
   inset-inline-start: var(--space-3);
-  inset-block-start: 14px;
+  inset-block-start: 12px;
   color: var(--text-muted);
 }
 .register-search input[type="search"] {
@@ -130,7 +130,7 @@
 .candidate-table thead th {
   color: var(--text-secondary);
   background: var(--bg-elevated);
-  font: 600 var(--text-xs)/1.4 var(--font-body);
+  font: 500 var(--text-xs)/1.4 var(--font-body);
 }
 .candidate-table thead th:nth-child(2) { inline-size: 30%; }
 .candidate-table .updated-column { display: none; }
@@ -157,18 +157,18 @@
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   background: var(--bg-elevated);
-  font: 600 .6875rem var(--font-body);
+  font: 500 .6875rem var(--font-body);
 }
 .stage-label {
   display: inline-block;
   max-inline-size: 100%;
-  padding: 2px var(--space-2) 0;
+  padding: var(--space-1) var(--space-2);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   background: var(--bg-base);
   color: var(--text-secondary);
   font-size: var(--text-xs);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.65;
 }
 .stage-label[data-stage="Interview"] { background: var(--accent-wash); color: var(--accent-primary); }
@@ -181,7 +181,7 @@
 }
 .candidate-table .register-empty { padding-inline: 0; }
 .register-empty > svg { color: var(--accent-primary); }
-.register-empty h3 { font-size: var(--text-xl); font-weight: 550; }
+.register-empty h3 { font-size: var(--text-xl); font-weight: 500; }
 .register-empty p { max-inline-size: 40ch; color: var(--text-secondary); }
 .register-empty p[role="alert"] { color: var(--accent-danger); }
 
@@ -209,7 +209,7 @@
 .hiring-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 
 /* Candidate ranking: one panel between the stage strip and the register.
- * Same surface, hairlines and radii as the register — the ranked list is
+ * Same surface, hairlines and radii as the register, the ranked list is
  * a working list, not a second design. */
 .rank-panel {
   display: grid;
@@ -219,9 +219,9 @@
   background: var(--bg-surface);
   padding: var(--folio-inset, var(--space-4));
 }
-.rank-intro h2 { font-size: var(--text-2xl); font-weight: 550; }
+.rank-intro h2 { font-size: var(--text-2xl); font-weight: 500; }
 .rank-intro p { max-inline-size: 68ch; color: var(--text-secondary); font-size: var(--text-sm); line-height: 1.6; }
-.rank-label { font-size: var(--text-sm); font-weight: 600; }
+.rank-label { font-size: var(--text-sm); font-weight: 500; }
 .rank-panel textarea {
   inline-size: 100%;
   resize: vertical;
@@ -246,22 +246,22 @@
   padding-block: var(--space-3);
   border-block-start: 1px solid var(--border-subtle);
 }
-.rank-position { font-size: var(--text-2xl); font-weight: 550; color: var(--accent-primary); min-inline-size: 2ch; text-align: end; }
+.rank-position { font-size: var(--text-2xl); font-weight: 500; color: var(--accent-primary); min-inline-size: 2ch; text-align: end; }
 .rank-main { display: grid; gap: var(--space-1); min-inline-size: 0; }
 .rank-main .record-link { justify-content: flex-start; }
 .rank-main .stage-label { justify-self: start; }
 .rank-keywords { color: var(--text-secondary); font-size: var(--text-sm); line-height: 1.6; overflow-wrap: anywhere; }
 .rank-scores { display: flex; gap: var(--space-4); }
 .rank-scores > span { display: grid; justify-items: end; }
-.rank-scores strong { font-size: var(--text-xl); font-weight: 600; }
+.rank-scores strong { font-size: var(--text-xl); font-weight: 500; }
 .rank-scores small { color: var(--text-muted); font-size: var(--text-xs); }
 .candidate-record { display: grid; gap: var(--space-4); overflow-wrap: anywhere; }
 .candidate-record:focus:not(:focus-visible) { outline: none; }
 .candidate-subtitle { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); color: var(--text-secondary); }
 .record-section { display: grid; gap: var(--space-2); border-block-start: 1px solid var(--border-subtle); padding-block-start: var(--space-3); }
-.record-section h3 { font-size: var(--text-xl); font-weight: 550; }
+.record-section h3 { font-size: var(--text-xl); font-weight: 500; }
 .record-notes { white-space: pre-wrap; }
-.record-editor { animation: pageFadeUp 200ms var(--ease-out) both; }
+.record-editor { animation: pageFadeUp var(--duration-standard) var(--ease-out) both; }
 @media (prefers-reduced-motion: reduce) {
   .record-editor { animation: none; }
 }

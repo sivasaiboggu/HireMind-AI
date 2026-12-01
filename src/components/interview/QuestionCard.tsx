@@ -66,7 +66,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
           <span 
             style={{ 
               fontSize: 'var(--text-xs)', 
-              fontWeight: 700, 
+              fontWeight: 600, 
               backgroundColor: 'var(--bg-elevated)', 
               border: '1px solid var(--border-subtle)',
               borderRadius: 'var(--radius-sm)',
@@ -150,7 +150,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
             }}
             className="fade-in"
           >
-            <Lightbulb style={{ width: '14px', height: '14px', flexShrink: 0 }} />
+            <Lightbulb style={{ width: '16px', height: '16px', flexShrink: 0 }} />
             <span>
               <strong>Focus Areas:</strong> Consider explaining: {question.expectedTopics.join(', ')}
             </span>

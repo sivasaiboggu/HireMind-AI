@@ -148,7 +148,7 @@ export const LearningRoadmap: React.FC = () => {
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
                           <span>Estimated demand</span>
-                          <span style={{ color: 'var(--accent-primary)', fontWeight: 700 }}>{gap.demandPercentage}%</span>
+                          <span style={{ color: 'var(--accent-primary)', fontWeight: 600 }}>{gap.demandPercentage}%</span>
                         </div>
                         <div style={{ height: '4px', backgroundColor: 'var(--bg-elevated)', borderRadius: 'var(--radius-sm)', overflow: 'hidden' }}>
                           <div style={{ height: '100%', backgroundColor: 'var(--accent-primary)', width: `${gap.demandPercentage}%` }} />
@@ -159,10 +159,10 @@ export const LearningRoadmap: React.FC = () => {
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
                           <span>Your gap</span>
-                          <span style={{ color: 'var(--accent-danger)', fontWeight: 700 }}>{gap.gapPercentage}%</span>
+                          <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>{gap.gapPercentage}%</span>
                         </div>
                         <div style={{ height: '4px', backgroundColor: 'var(--bg-elevated)', borderRadius: 'var(--radius-sm)', overflow: 'hidden' }}>
-                          <div style={{ height: '100%', backgroundColor: 'var(--accent-danger)', width: `${gap.gapPercentage}%` }} />
+                          <div style={{ height: '100%', backgroundColor: 'var(--border-active)', width: `${gap.gapPercentage}%` }} />
                         </div>
                       </div>
                     </div>

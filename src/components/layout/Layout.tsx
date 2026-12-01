@@ -107,12 +107,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <nav className="mobile-nav" aria-label="Workspace">
         {primaryNav.map(({ path, label, short, icon: Icon }) => (
           <NavLink key={path} to={path === '/hiring' && pathname === '/' ? '/' : path} aria-label={label}>
-            <Icon size={19} aria-hidden="true" /><span>{short}</span>
+            <Icon size={18} aria-hidden="true" /><span>{short}</span>
           </NavLink>
         ))}
         <button type="button" onClick={() => setMoreOpen(true)} aria-haspopup="dialog"
           data-current={moreNav.some(({ path }) => pathname === path)}>
-          <Ellipsis size={19} aria-hidden="true" />More
+          <Ellipsis size={18} aria-hidden="true" />More
         </button>
       </nav>
       <Modal isOpen={moreOpen} onClose={() => setMoreOpen(false)} title="More workspace pages">
@@ -120,7 +120,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           {moreNav.map(({ path, label, icon: Icon }) => (
             <li key={path}>
               <NavLink to={path} onClick={() => setMoreOpen(false)}>
-                <Icon size={19} aria-hidden="true" />{label}
+                <Icon size={18} aria-hidden="true" />{label}
               </NavLink>
             </li>
           ))}

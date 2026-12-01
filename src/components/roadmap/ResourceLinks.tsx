@@ -11,19 +11,19 @@ export const ResourceLinks: React.FC<ResourceLinksProps> = ({ resources }) => {
   const getResourceIcon = (type: 'video' | 'article' | 'project' | 'quiz') => {
     switch (type) {
       case 'video':
-        return <Video style={{ width: '14px', height: '14px', color: 'var(--accent-secondary)' }} />;
+        return <Video style={{ width: '16px', height: '16px', color: 'var(--accent-secondary)' }} />;
       case 'article':
-        return <BookOpen style={{ width: '14px', height: '14px', color: 'var(--accent-primary)' }} />;
+        return <BookOpen style={{ width: '16px', height: '16px', color: 'var(--accent-primary)' }} />;
       case 'project':
-        return <Terminal style={{ width: '14px', height: '14px', color: 'var(--accent-primary)' }} />;
+        return <Terminal style={{ width: '16px', height: '16px', color: 'var(--accent-primary)' }} />;
       case 'quiz':
-        return <CheckCircle2 style={{ width: '14px', height: '14px', color: 'var(--accent-primary)' }} />;
+        return <CheckCircle2 style={{ width: '16px', height: '16px', color: 'var(--accent-primary)' }} />;
     }
   };
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', width: '100%' }}>
-      <span style={{ fontSize: 'var(--text-xs)', fontWeight: 700, color: 'var(--text-muted)' }}>
+      <span style={{ fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--text-muted)' }}>
         Curated Study Materials
       </span>
       <div 
@@ -59,7 +59,7 @@ export const ResourceLinks: React.FC<ResourceLinksProps> = ({ resources }) => {
               {getResourceIcon(res.type)}
               <span>{res.title}</span>
             </div>
-            <ExternalLink style={{ width: '10px', height: '10px', flexShrink: 0, color: 'var(--text-muted)' }} />
+            <ExternalLink style={{ width: '16px', height: '16px', flexShrink: 0, color: 'var(--text-muted)' }} />
           </a>
         ))}
       </div>

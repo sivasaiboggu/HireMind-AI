@@ -190,7 +190,7 @@ export const ResumeUploader: React.FC<ResumeUploaderProps> = ({
           aria-busy={parsing}
           aria-describedby={parseError ? `${fieldId}-pdf` : undefined}
         >
-          {parsing ? <span className="busy-mark" aria-hidden="true" /> : <FileText size={24} strokeWidth={1.5} aria-hidden="true" />}
+          {parsing ? <span className="busy-mark" aria-hidden="true" /> : <FileText size={18} strokeWidth={1.5} aria-hidden="true" />}
           <span>
             <strong>{parsing ? 'Reading your PDF…' : fileName || 'Choose a resume PDF'}</strong>
             <small>{parsing ? 'Extracting text' : fileName ? 'Replace PDF' : 'Or drop a PDF up to 5 MB.'}</small>

@@ -102,7 +102,7 @@ export const SectionFeedback: React.FC<SectionFeedbackProps> = ({ sections }) =>
                   style={{ 
                     fontFamily: 'var(--font-numeric)', 
                     fontSize: 'var(--text-sm)', 
-                    fontWeight: 700,
+                    fontWeight: 600,
                     color: 'var(--text-primary)'
                   }}
                 >

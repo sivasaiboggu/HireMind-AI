@@ -18,13 +18,9 @@ export const ScoreBar: React.FC<ScoreBarProps> = ({
   // them can run past the track (or below it) on out-of-range input.
   const safeValue = clamp(value, 0, max);
   const percentage = max > 0 ? clamp((safeValue / max) * 100, 0, 100) : 0;
-  const getColor = (pct: number) => {
-    if (pct >= 80) return 'var(--accent-primary)';
-    if (pct >= 60) return 'var(--accent-secondary)';
-    return 'var(--accent-danger)';
-  };
-
-  const barColor = getColor(percentage);
+  // One neutral fill for every bar. The length already says how high the
+  // score is; a green, ink and red scale would judge it three times over.
+  const barColor = 'var(--accent-secondary)';
 
   return (
     <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -34,7 +30,7 @@ export const ScoreBar: React.FC<ScoreBarProps> = ({
             {label}
           </span>
         )}
-        <span className="numeric" style={{ fontSize: 'var(--text-xs)', fontWeight: 700, fontFamily: 'var(--font-numeric)', color: 'var(--text-primary)' }}>
+        <span className="numeric" style={{ fontSize: 'var(--text-xs)', fontWeight: 600, fontFamily: 'var(--font-numeric)', color: 'var(--text-primary)' }}>
           {safeValue}/{max}
         </span>
       </div>

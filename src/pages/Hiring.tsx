@@ -150,7 +150,7 @@ function HiringRegister({ workspace }: { workspace: string }) {
               <p>{candidates === null ? 'Applications by stage' : `${visible.length} of ${candidates.length} ${candidates.length === 1 ? 'candidate' : 'candidates'}`}</p>
             </div>
             <div className="register-search">
-              <Search size={17} aria-hidden="true" />
+              <Search size={16} aria-hidden="true" />
               <input type="search" aria-label="Search candidates by name or role" placeholder="Search name or role"
                 value={query} onChange={(event) => setQuery(event.target.value)} />
             </div>
@@ -187,7 +187,7 @@ function HiringRegister({ workspace }: { workspace: string }) {
                 </tr>)}
                 {!visible.length && <tr><td colSpan={3}>
                   <div className="register-empty">
-                    <UsersRound size={24} aria-hidden="true" />
+                    <UsersRound size={18} aria-hidden="true" />
                     <h3>{candidates.length ? 'No matching candidates' : 'No candidates yet'}</h3>
                     <p>{candidates.length ? 'Try a different name, role, or stage.' : 'Add an applicant to start the register. Open their record when it’s time to review.'}</p>
                     {candidates.length > 0 && <Button variant="ghost" onClick={() => { setQuery(''); setStage('All'); }}>Clear filters</Button>}

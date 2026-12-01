@@ -65,13 +65,13 @@ export const FeedbackPanel: React.FC<FeedbackPanelProps> = ({
           <Card hoverable={false} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
             {/* Strengths */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              <span style={{ fontSize: 'var(--text-xs)', fontWeight: 700, color: 'var(--accent-primary)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <Check style={{ width: '14px', height: '14px' }} /> What you did well
+              <span style={{ fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--accent-primary)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <Check style={{ width: '16px', height: '16px' }} /> What you did well
               </span>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 {feedback.strengths.map((str, idx) => (
                   <div key={idx} style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', display: 'flex', alignItems: 'flex-start', gap: '8px', lineHeight: 1.4 }}>
-                    <Check style={{ width: '12px', height: '12px', color: 'var(--accent-primary)', flexShrink: 0, marginTop: '2px' }} />
+                    <Check style={{ width: '16px', height: '16px', color: 'var(--accent-primary)', flexShrink: 0, marginTop: '2px' }} />
                     <span>{str}</span>
                   </div>
                 ))}
@@ -82,8 +82,8 @@ export const FeedbackPanel: React.FC<FeedbackPanelProps> = ({
 
             {/* Improvements */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              <span style={{ fontSize: 'var(--text-xs)', fontWeight: 700, color: 'var(--accent-secondary)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <AlertTriangle style={{ width: '14px', height: '14px' }} /> Key Areas to improve
+              <span style={{ fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--accent-secondary)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <AlertTriangle style={{ width: '16px', height: '16px' }} /> Key Areas to improve
               </span>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 {feedback.improvements.map((imp, idx) => (
@@ -124,7 +124,7 @@ export const FeedbackPanel: React.FC<FeedbackPanelProps> = ({
               }}
             >
               <span style={{ fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <Lightbulb style={{ width: '14px', height: '14px', color: 'var(--accent-primary)' }} />
+                <Lightbulb style={{ width: '16px', height: '16px', color: 'var(--accent-primary)' }} />
                 View example answer
               </span>
               {modelOpen ? (

@@ -92,8 +92,8 @@ export function SetupForm({ onGenerate, loading }: SetupFormProps) {
           <Button variant="ghost" aria-label="Add skill" onClick={() => addTag(tagInput)}><Plus size={18} aria-hidden="true" /></Button>
         </div>
         <div className="skill-tags">
-          {techStack.map((tag) => <button type="button" key={tag} className="skill-tag" aria-label={`Remove ${tag}`} onClick={() => setTechStack((current) => current.filter((item) => item !== tag))}>{tag}<X size={14} aria-hidden="true" /></button>)}
-          {presetTags.filter((tag) => !techStack.includes(tag)).map((tag) => <button type="button" key={tag} className="skill-tag skill-suggestion" onClick={() => addTag(tag)}><Plus size={14} aria-hidden="true" />{tag}</button>)}
+          {techStack.map((tag) => <button type="button" key={tag} className="skill-tag" aria-label={`Remove ${tag}`} onClick={() => setTechStack((current) => current.filter((item) => item !== tag))}>{tag}<X size={16} aria-hidden="true" /></button>)}
+          {presetTags.filter((tag) => !techStack.includes(tag)).map((tag) => <button type="button" key={tag} className="skill-tag skill-suggestion" onClick={() => addTag(tag)}><Plus size={16} aria-hidden="true" />{tag}</button>)}
         </div>
       </div>
 

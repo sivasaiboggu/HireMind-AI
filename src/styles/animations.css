@@ -43,7 +43,7 @@
 }
 
 .slide-in-right {
-  animation: slideInRight 240ms var(--ease-out) forwards;
+  animation: slideInRight var(--duration-standard) var(--ease-out) forwards;
 }
 
 @keyframes slideInRight {
@@ -83,16 +83,14 @@
   to { opacity: 1; }
 }
 
-/* List entrances: one short fade and rise per row, each row 70ms after the
+/* List entrances: one short fade and rise per row, each row 50ms after the
    one before it, so a list lands in order instead of all at once. The delay
-   comes from --i, set inline per row. This is the framer-motion variants
-   pattern (container hidden/visible with a per-item delay) written in CSS:
-   one delay per item, capped at 5 items, so the whole cascade stays inside
-   motion-design's standard budget of under 400ms. Runs once, on first load
-   only; tabs and filters do not replay it. Transform and opacity only. */
+   comes from --i, set inline per row, capped at six items, so the whole
+   cascade stays inside 550ms. Runs once, on first load only; tabs and
+   filters do not replay it. Transform and opacity only. */
 .desk-enter {
   animation: deskEnter var(--duration-standard) var(--ease-out) both;
-  animation-delay: calc(var(--i, 0) * 70ms);
+  animation-delay: calc(var(--i, 0) * 50ms);
 }
 
 @keyframes deskEnter {

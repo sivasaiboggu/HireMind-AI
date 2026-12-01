@@ -95,7 +95,7 @@ export const ProgressRing: React.FC<ProgressRingProps> = ({
         <span className="numeric"
           style={{
             fontSize: size > 80 ? 'var(--text-2xl)' : 'var(--text-sm)',
-            fontWeight: 700,
+            fontWeight: 600,
             fontFamily: 'var(--font-numeric)',
             color: 'var(--text-primary)',
             lineHeight: 1

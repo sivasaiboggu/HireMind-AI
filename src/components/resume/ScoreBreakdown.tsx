@@ -63,7 +63,7 @@ export const ScoreBreakdown: React.FC<{ analysis: ResumeAnalysis }> = ({ analysi
         >
           <ArrowUpRight style={{ width: '18px', height: '18px', color: 'var(--accent-primary)', flexShrink: 0, marginTop: '2px' }} />
           <div>
-            <div style={{ fontSize: 'var(--text-xs)', fontWeight: 700, color: 'var(--text-primary)' }}>
+            <div style={{ fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--text-primary)' }}>
               What to fix next: {nextFix.title}
             </div>
             <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.5, marginTop: '4px' }}>

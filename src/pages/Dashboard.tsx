@@ -108,7 +108,7 @@ export function Dashboard() {
     <div className="container dashboard page-enter">
       <section className="overview-lead" aria-labelledby="overview-title">
         <div className="overview-intro">
-          <h1 id="overview-title">Career overview</h1>
+          <h1 id="overview-title">Career <em>overview</em></h1>
           <p>{name?.trim() ? `${name.trim().split(/\s+/)[0]}, use this space to review your resume, rehearse answers, and plan what to study.` : 'Review your resume, rehearse interview answers, and plan what to study.'}</p>
           <Link to="/resume" className="button primary-button">{lastResume ? 'Open resume review' : 'Review your resume'}</Link>
         </div>
@@ -142,7 +142,7 @@ export function Dashboard() {
           <h2 id="action-title" className="section-title">What to work on</h2>
           <ul className="action-list">
             {actions.map(({ title, detail, to, icon: Icon }, index) => (
-              <li key={to} className="desk-enter" style={{ '--i': Math.min(index, 5) } as CSSProperties}><Link to={to}><Icon size={20} aria-hidden="true" /><span><strong>{title}</strong><small>{detail}</small></span><ArrowUpRight size={18} aria-hidden="true" /></Link></li>
+              <li key={to} className="desk-enter" style={{ '--i': Math.min(index, 5) } as CSSProperties}><Link to={to}><Icon size={18} aria-hidden="true" /><span><strong>{title}</strong><small>{detail}</small></span><ArrowUpRight size={18} aria-hidden="true" /></Link></li>
             ))}
           </ul>
         </section>

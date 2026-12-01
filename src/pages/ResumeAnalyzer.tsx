@@ -260,7 +260,7 @@ export const ResumeAnalyzer: React.FC = () => {
           />
           {/* Jobs-index semantic search: which roles in the index match this resume */}
           <section className="matching-roles" aria-labelledby="matching-roles-title">
-            <h2 id="matching-roles-title"><Search size={22} aria-hidden="true" /> Matching roles</h2>
+            <h2 id="matching-roles-title"><Search size={18} aria-hidden="true" /> Matching roles</h2>
             <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.5, margin: 0 }}>
               Compare your resume with sample job postings. Use the results to explore roles.
             </p>

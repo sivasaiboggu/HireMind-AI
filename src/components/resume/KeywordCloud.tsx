@@ -31,7 +31,7 @@ export const KeywordCloud: React.FC<KeywordCloudProps> = ({
       <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--text-xs)', fontWeight: 600 }}>
           <span style={{ color: 'var(--text-secondary)' }}>Keyword match rate</span>
-          <span style={{ color: 'var(--accent-primary)', fontFamily: 'var(--font-numeric)', fontWeight: 700 }}>
+          <span style={{ color: 'var(--accent-primary)', fontFamily: 'var(--font-numeric)', fontWeight: 600 }}>
             {percentage}%
           </span>
         </div>
@@ -53,8 +53,8 @@ export const KeywordCloud: React.FC<KeywordCloudProps> = ({
 
       {/* Matched keywords with Lucide Check Icon */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-        <span style={{ fontSize: 'var(--text-xs)', fontWeight: 700, color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-          <CheckCircle2 style={{ width: '14px', height: '14px', color: 'var(--accent-primary)' }} />
+        <span style={{ fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+          <CheckCircle2 style={{ width: '16px', height: '16px', color: 'var(--accent-primary)' }} />
           Matched keywords ({matchedKeywords.length})
         </span>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
@@ -72,8 +72,8 @@ export const KeywordCloud: React.FC<KeywordCloudProps> = ({
 
       {/* Missing keywords with Lucide Cross Icon */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-        <span style={{ fontSize: 'var(--text-xs)', fontWeight: 700, color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-          <XCircle style={{ width: '14px', height: '14px', color: 'var(--accent-danger)' }} />
+        <span style={{ fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+          <XCircle style={{ width: '16px', height: '16px', color: 'var(--accent-danger)' }} />
           Missing keywords ({missingKeywords.length})
         </span>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
