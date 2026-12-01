@@ -457,7 +457,7 @@ connector CLI and confirm the commit is head.
 Filled in when the work is done. Nothing here is claimed before it is
 verified.
 
-- New main head SHA (verified live): not yet.
+- New main head SHA (verified live): f15edee771418fe35378a433044ff120218b53fb.
 - Tests: base 246 passing. After wave 3: 246 passing, 0 failing, full
   suite run 1 Dec 2026 after the final edit. One test was updated in the
   same change: `tests/assessment-failure.test.cjs` now accepts the
