@@ -2,6 +2,7 @@ import { useState, type CSSProperties, type FormEvent } from 'react';
 import { ArrowUpRight, FileText, Mic, Map, Search, Trash2 } from 'lucide-react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { z } from 'zod/mini';
+import { useCountUp } from '../hooks/useCountUp';
 import { Button } from '../components/ui/Button';
 import { safeLocalGet, safeLocalSet, useAppStore } from '../store/appStore';
 import { supabaseService } from '../services/supabase';
@@ -43,11 +44,12 @@ export function Dashboard() {
   const interviewCount = store.interviewHistory.length;
   const average = interviewCount ? store.interviewHistory.reduce((total, session) => total + session.overallScore, 0) / interviewCount : undefined;
   const readiness = careerReadiness(lastResume?.atsScore, average);
+  const shownReadiness = useCountUp(readiness, 360, Boolean(lastResume || interviewCount));
   const activity = store.getRecentActivity();
 
   const history = {
     resume: store.resumeHistory.map((item) => ({
-      ...item, name: item.jobRole, detail: `ATS score ${item.atsScore}%`,
+      ...item, name: item.jobRole, detail: `Resume score ${item.atsScore}%`,
     })),
     interview: store.interviewHistory.map((item) => ({
       ...item, name: item.config.jobRole, detail: `${item.overallScore}/10, ${item.answers.length} answers`,
@@ -103,7 +105,7 @@ export function Dashboard() {
   };
 
   return (
-    <div className="container dashboard">
+    <div className="container dashboard page-enter">
       <section className="overview-lead" aria-labelledby="overview-title">
         <div className="overview-intro">
           <h1 id="overview-title">Career overview</h1>
@@ -112,12 +114,12 @@ export function Dashboard() {
         </div>
         <aside className="readiness-sheet" aria-labelledby="readiness-label">
           <div className="sheet-top"><h2 id="readiness-label">Career readiness</h2></div>
-          <p className="readiness-number numeric">{lastResume || interviewCount ? <>{readiness}<small>%</small></> : 'Pending'}</p>
+          <p className="readiness-number numeric">{lastResume || interviewCount ? <>{shownReadiness}<small>%</small></> : 'Pending'}</p>
           {(lastResume || interviewCount > 0) && <div className="readiness-track" aria-hidden="true"><span style={{ '--progress': readiness / 100 } as CSSProperties} /></div>}
           <p>{lastResume || interviewCount ? 'Based on your latest resume score and average interview score, where available.' : 'Your score will appear after your first resume review or scored interview.'}</p>
         </aside>
         <dl className="score-ledger" aria-label="Preparation scores">
-          <div><dt>Latest ATS score</dt><dd>{lastResume ? `${lastResume.atsScore}%` : 'Pending'}</dd></div>
+          <div><dt>Latest resume score</dt><dd>{lastResume ? `${lastResume.atsScore}%` : 'Pending'}</dd></div>
           <div><dt>Interviews completed</dt><dd>{interviewCount}</dd></div>
           <div><dt>Skills in active plan</dt><dd>{store.activeRoadmap?.skillGaps.length || 0}</dd></div>
         </dl>
@@ -139,8 +141,8 @@ export function Dashboard() {
         <section aria-labelledby="action-title">
           <h2 id="action-title" className="section-title">What to work on</h2>
           <ul className="action-list">
-            {actions.map(({ title, detail, to, icon: Icon }) => (
-              <li key={to}><Link to={to}><Icon size={20} aria-hidden="true" /><span><strong>{title}</strong><small>{detail}</small></span><ArrowUpRight size={18} aria-hidden="true" /></Link></li>
+            {actions.map(({ title, detail, to, icon: Icon }, index) => (
+              <li key={to} className="desk-enter" style={{ '--i': Math.min(index, 5) } as CSSProperties}><Link to={to}><Icon size={20} aria-hidden="true" /><span><strong>{title}</strong><small>{detail}</small></span><ArrowUpRight size={18} aria-hidden="true" /></Link></li>
             ))}
           </ul>
         </section>
@@ -150,8 +152,8 @@ export function Dashboard() {
             <p className="blank-note">Your saved reviews, interviews, and plans will appear here.</p>
           ) : (
             <ul className="action-list">
-              {activity.slice(0, 5).map((item) => (
-                <li key={`${item.type}-${item.id}`}>
+              {activity.slice(0, 5).map((item, index) => (
+                <li key={`${item.type}-${item.id}`} className="desk-enter" style={{ '--i': Math.min(index, 5) } as CSSProperties}>
                   <button type="button" onClick={() => openRecord(item.type, item.id)}><span><strong>{item.title}</strong><small>{item.subtitle}</small></span><ArrowUpRight size={18} aria-hidden="true" /></button>
                 </li>
               ))}
@@ -174,8 +176,8 @@ export function Dashboard() {
           <p className="blank-note">{search.trim() ? 'No saved work matches that role.' : `No saved ${activeTab === 'resume' ? 'resume reviews' : activeTab === 'interview' ? 'interviews' : 'study plans'} yet.`}</p>
         ) : (
           <ul className="history-list">
-            {filtered.map((item) => (
-              <li key={item.id}>
+            {filtered.map((item, index) => (
+              <li key={item.id} className="desk-enter" style={{ '--i': Math.min(index, 5) } as CSSProperties}>
                 <button type="button" className="record-link" onClick={() => openRecord(activeTab, item.id)}>
                   <strong>{item.name}</strong><small><time dateTime={new Date(item.timestamp).toISOString()}>{new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(item.timestamp)}</time> <span>{item.detail}</span></small>
                 </button>

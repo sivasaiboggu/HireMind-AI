@@ -148,14 +148,14 @@ export const QuizPractice: React.FC = () => {
         addToast('success', 'Browser-local Python runtime loaded.');
       } catch (err) {
         console.error("Failed to load Pyodide:", err);
-        setConsoleOutput(prev => prev + '[error] Could not load the Python compiler. AI review only is available; no Python execution.\n');
+        setConsoleOutput(prev => prev + '[error] Could not load the Python compiler. Review only is available; no Python execution.\n');
         addToast('error', 'Failed to load Python compiler environment.');
       } finally {
         setLoadingPyodide(false);
       }
     };
     script.onerror = () => {
-      setConsoleOutput(prev => prev + '[error] Could not load the compiler script. AI review only is available; no Python execution.\n');
+      setConsoleOutput(prev => prev + '[error] Could not load the compiler script. Review only is available; no Python execution.\n');
       setLoadingPyodide(false);
     };
     document.body.appendChild(script);
@@ -335,7 +335,7 @@ export const QuizPractice: React.FC = () => {
       }
     } else if (selectedLanguage === 'python') {
       if (!pyodide) {
-        setConsoleOutput('Python runtime is unavailable. Requesting AI review only…\n');
+        setConsoleOutput('Python runtime is unavailable. Requesting a review only…\n');
         return runDsaCodeViaAi(runCases.map(({ tc }: any) => tc));
       }
 
@@ -391,14 +391,14 @@ export const QuizPractice: React.FC = () => {
   const runDsaCodeViaAi = async (tCases: any[]) => {
     setCompilerTab('console');
     setTestCaseResults([]);
-    setConsoleOutput('Requesting AI code review. No compiler or test execution is performed.');
+    setConsoleOutput('Requesting a code review. No compiler or test run is performed.');
     const result = await getCompilerRun(activeCode, selectedLanguage, tCases);
     if (!result) {
-      setConsoleOutput('AI review unavailable. No code was executed and no test result was recorded.');
+      setConsoleOutput('Review unavailable. No code was run and no test result was recorded.');
       return null;
     }
     // Provider output is a prediction, never evidence of compiled execution.
-    setConsoleOutput('AI code review only. Predictions below are unverified and do not count toward scores.\n' + JSON.stringify(result, null, 2));
+    setConsoleOutput('Review only. Predictions below are unverified and do not count toward scores.\n' + JSON.stringify(result, null, 2));
     return null;
   };
 
@@ -444,7 +444,7 @@ export const QuizPractice: React.FC = () => {
   // Interview Questions Review and Next handlers
   const handleReviewAnswer = async () => {
     if (!writtenAnswer.trim() || evalLoading) return;
-    setConsoleOutput('Analyzing answer structure, accuracy, and STAR model completeness…');
+    setConsoleOutput('Checking answer structure, accuracy, and STAR completeness…');
     
     const evaluation = await evaluateAnswer(
       currentQuestion.text,
@@ -486,13 +486,13 @@ export const QuizPractice: React.FC = () => {
     if (practiceMode === 'dsa') {
       generated = await getDsaQuestions(jobRole, targetCompany, questionCount, easy, medium, hard);
       if (!generated || generated.length === 0) {
-        addToast('info', 'AI questions unavailable. Loading bundled practice questions, not verified company questions.');
+        addToast('info', 'Review questions unavailable. Showing practice questions from the built-in set instead.');
         generated = getDsaFallback(targetCompany, questionCount);
       }
     } else {
       generated = await getNonDsaQuestions(jobRole, targetCompany, questionCount, easy, medium, hard);
       if (!generated || generated.length === 0) {
-        addToast('info', 'AI questions unavailable. Loading bundled practice questions, not verified company questions.');
+        addToast('info', 'Review questions unavailable. Showing practice questions from the built-in set instead.');
         generated = getNonDsaFallback(targetCompany, questionCount);
       }
     }
@@ -550,7 +550,7 @@ export const QuizPractice: React.FC = () => {
   const splitDetails = calculateProportionalSplit(questionCount);
 
   return (
-    <div className="container tool-page practice-page">
+    <div className="container tool-page practice-page page-enter">
       <PageHeading title={quizState === 'results' ? 'Practice review' : 'Practice lab'}>
         {quizState === 'setup' && 'Run code against test cases or rehearse open-ended interview answers.'}
       </PageHeading>
@@ -582,7 +582,7 @@ export const QuizPractice: React.FC = () => {
             <h2>{practiceMode === 'dsa' ? 'Writing code' : 'Reviewing answers'}</h2>
             <p>{practiceMode === 'dsa'
               ? 'Run JavaScript and Python in your browser. For C++ and Java, compare your answer with the reference solution.'
-              : 'Write answers to technical or behavioural questions. AI feedback explains what worked and what to improve.'}</p>
+              : 'Write answers to technical or behavioural questions. Feedback explains what worked and what to improve.'}</p>
             <p>The company sets the practice theme.</p>
           </>
         }>
@@ -823,8 +823,8 @@ export const QuizPractice: React.FC = () => {
                       >
                         <option value="javascript">JavaScript (Browser local)</option>
                         <option value="python">Python 3 (Browser local)</option>
-                        <option value="cpp">C++ (AI review only)</option>
-                        <option value="java">Java (AI review only)</option>
+                        <option value="cpp">C++ (review only)</option>
+                        <option value="java">Java (review only)</option>
                       </select>
                     </div>
                   </div>
@@ -929,7 +929,7 @@ export const QuizPractice: React.FC = () => {
                         consoleOutput || (
                           <span style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-muted)' }}>
                             <Lightbulb style={{ width: '14px', height: '14px', color: 'var(--accent-primary)', flexShrink: 0 }} />
-                            Click "Run code" to compile and execute current code.
+                            Click “Run code” to check your current code.
                           </span>
                         )
                       ) : (
@@ -1051,7 +1051,7 @@ export const QuizPractice: React.FC = () => {
                       <span style={{ fontSize: 'var(--text-lg)', fontWeight: 800 }}>{aiEvaluation.overallScore}/10</span>
                     </div>
                     <div>
-                      <h4 style={{ fontSize: 'var(--text-sm)', fontWeight: 700 }}>Gemini AI Interview Feedback</h4>
+                      <h4 style={{ fontSize: 'var(--text-sm)', fontWeight: 700 }}>Interview feedback</h4>
                       <div style={{ display: 'flex', gap: '10px', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', marginTop: '4px' }}>
                         <span>Accuracy: <strong>{aiEvaluation.accuracy}/10</strong></span>
                         <span>Clarity: <strong>{aiEvaluation.clarity}/10</strong></span>
@@ -1084,7 +1084,7 @@ export const QuizPractice: React.FC = () => {
                   </div>
 
                   <div style={{ padding: '16px', backgroundColor: 'var(--bg-elevated)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-subtle)' }}>
-                    <h5 style={{ fontSize: 'var(--text-xs)', color: 'var(--text-primary)', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '8px' }}><BookOpen style={{ width: '14px', color: 'var(--accent-primary)' }} /> Elite Reference Answer Model</h5>
+                    <h5 style={{ fontSize: 'var(--text-xs)', color: 'var(--text-primary)', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '8px' }}><BookOpen style={{ width: '14px', color: 'var(--accent-primary)' }} /> Example answer</h5>
                     <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
                       {aiEvaluation.modelAnswer}
                     </p>
@@ -1130,7 +1130,7 @@ export const QuizPractice: React.FC = () => {
                       disabled={!writtenAnswer.trim() || evalLoading}
                       style={{ padding: '10px 24px', borderRadius: 'var(--radius-md)' }}
                     >
-                      {evalLoading ? 'Reviewing your answer…' : 'Submit answer for AI review'}
+                      {evalLoading ? 'Reviewing your answer…' : 'Submit answer for review'}
                     </Button>
                   </div>
                 </div>
@@ -1187,23 +1187,23 @@ export const QuizPractice: React.FC = () => {
                 const scorePassed = hasAssessment && (isDsa ? qEval.passed : qEval.overallScore >= 7);
 
                 return (
-                  <Card key={q.id} hoverable={false} style={{ display: 'flex', flexDirection: 'column', gap: '16px', borderColor: !hasAssessment ? 'var(--border-subtle)' : scorePassed ? 'var(--accent-primary)' : 'var(--accent-danger)' }}>
+                  <Card key={q.id} hoverable={false} className="desk-enter" style={{ '--i': Math.min(idx, 5), display: 'flex', flexDirection: 'column', gap: '16px', borderColor: !hasAssessment ? 'var(--border-subtle)' : scorePassed ? 'var(--accent-primary)' : 'var(--accent-danger)' } as React.CSSProperties}>
                     
                     {/* Item header info */}
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <span style={{ fontSize: 'var(--text-xs)', fontWeight: 700, color: 'var(--text-primary)' }}>
-                        Question {idx + 1}. {q.title || q.category.toUpperCase()}
+                      <span style={{ fontSize: 'var(--text-xs)', fontWeight: 700, color: 'var(--text-primary)', textTransform: 'capitalize' }}>
+                        Question {idx + 1}. {q.title || q.category}
                       </span>
 
                       {!hasAssessment ? (
                         <span style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-xs)', fontWeight: 700 }}>NOT ASSESSED</span>
                       ) : scorePassed ? (
                         <span style={{ color: 'var(--accent-primary)', fontSize: 'var(--text-xs)', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '4px' }}>
-                          <CheckCircle2 style={{ width: '14px' }} /> {isDsa ? 'ALL TESTS PASSED' : `EXCELLENT (${qEval?.overallScore}/10)`}
+                          <CheckCircle2 style={{ width: '14px' }} /> {isDsa ? 'All tests passed' : `Excellent (${qEval?.overallScore}/10)`}
                         </span>
                       ) : (
                         <span style={{ color: 'var(--accent-danger)', fontSize: 'var(--text-xs)', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '4px' }}>
-                          <XCircle style={{ width: '14px' }} /> {isDsa ? `TESTS FAILED (${Math.round((qEval?.passRate || 0)*100)}% Pass)` : `NEEDS REVIEW (${qEval?.overallScore || 0}/10)`}
+                          <XCircle style={{ width: '14px' }} /> {isDsa ? `Tests failed (${Math.round((qEval?.passRate || 0)*100)}% passed)` : `Needs review (${qEval?.overallScore || 0}/10)`}
                         </span>
                       )}
                     </div>
@@ -1239,7 +1239,7 @@ export const QuizPractice: React.FC = () => {
                     ) : (
                       qEval && (
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: 'var(--text-xs)' }}>
-                          <div><strong>Model Ideal Answer:</strong> <p style={{ color: 'var(--text-secondary)', marginTop: '2px' }}>{qEval.modelAnswer}</p></div>
+                          <div><strong>Example answer:</strong> <p style={{ color: 'var(--text-secondary)', marginTop: '2px' }}>{qEval.modelAnswer}</p></div>
                           {qEval.improvements && qEval.improvements.length > 0 && (
                             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 12px', borderRadius: 'var(--radius-md)', backgroundColor: 'color-mix(in srgb, var(--accent-danger) 2%, transparent)', border: '1px solid var(--border-danger)', color: 'var(--accent-danger)' }}>
                               <AlertTriangle style={{ width: '12px' }} />

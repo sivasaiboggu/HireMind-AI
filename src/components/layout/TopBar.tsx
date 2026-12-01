@@ -71,10 +71,10 @@ export function TopBar() {
             {role && <p className="muted">{role}</p>}
           </div>
           <div className="credit-ledger">
-            <span className="meta-label">AI credits</span>
+            <span className="meta-label">Credits</span>
             <div className="credit-total">
-              <strong className="numeric" aria-label={`${credits} AI credits`}>{credits}</strong>
-              <button type="button" className="icon-control" aria-label={user ? 'Sync AI credits' : 'Refill AI credits'} onClick={resetCredits}>
+              <strong className="numeric" aria-label={`${credits} credits`}>{credits}</strong>
+              <button type="button" className="icon-control" aria-label={user ? 'Sync credits' : 'Refill credits'} onClick={resetCredits}>
                 <RefreshCw size={16} aria-hidden="true" />
               </button>
             </div>

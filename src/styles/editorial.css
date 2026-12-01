@@ -1,10 +1,17 @@
-/* Hallmark · shape: app screen · genre: editorial · theme: warm paper journal (by request) · nav: masthead + bottom tabs · signature: readiness sheet and story cards · states: loading, empty, error, filled
- * axes: type, rules, space · contrast: pass · v2.0.0 */
+/* Hallmark · shape: app screen · genre: desk · theme: hiring manager's desk (by request) · nav: masthead + bottom tabs · signature: readiness sheet and index cards · states: loading, empty, error, filled
+ * axes: type, rules, space · contrast: pass · v3.0.0 */
 @font-face {
-  font-family: "Newsreader";
-  src: url("../assets/fonts/newsreader.woff2") format("woff2");
+  font-family: "Fraunces";
+  src: url("../assets/fonts/fraunces-latin.woff2") format("woff2");
   font-style: normal;
-  font-weight: 400 600;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("../assets/fonts/fraunces-italic-latin.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 100 900;
   font-display: swap;
 }
 
@@ -41,7 +48,7 @@
   background: transparent;
   border: 0;
   border-block-start: 2px solid var(--accent-primary);
-  border-radius: 0;
+  border-radius: var(--radius-sm);
   padding: var(--space-4) 0;
 }
 

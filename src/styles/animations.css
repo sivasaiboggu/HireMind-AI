@@ -1,8 +1,10 @@
-/* Hallmark · shape: app screen · genre: editorial · theme: warm paper journal (by request) · nav: masthead + bottom tabs · signature: readiness sheet and story cards · states: loading, empty, error, filled
- * axes: type, rules, space · contrast: pass · v2.0.0 */
-/* Page Transitions */
+/* Hallmark · shape: app screen · genre: desk · theme: hiring manager's desk (by request) · nav: masthead + bottom tabs · signature: readiness sheet and index cards · states: loading, empty, error, filled
+ * axes: type, rules, space · contrast: pass · v3.0.0 */
+/* Page Transitions: one short fade and rise on route change. The app
+   remounts each route (keyed by path), so the entrance plays once per
+   route, the page-transition-animation pattern for a router app. */
 .page-enter {
-  animation: pageFadeUp 240ms var(--ease-out) backwards;
+  animation: pageFadeUp var(--duration-standard) var(--ease-out) backwards;
 }
 
 @keyframes pageFadeUp {
@@ -81,13 +83,46 @@
   to { opacity: 1; }
 }
 
+/* List entrances: one short fade and rise per row, each row 70ms after the
+   one before it, so a list lands in order instead of all at once. The delay
+   comes from --i, set inline per row. This is the framer-motion variants
+   pattern (container hidden/visible with a per-item delay) written in CSS:
+   one delay per item, capped at 5 items, so the whole cascade stays inside
+   motion-design's standard budget of under 400ms. Runs once, on first load
+   only; tabs and filters do not replay it. Transform and opacity only. */
+.desk-enter {
+  animation: deskEnter var(--duration-standard) var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+@keyframes deskEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* Motion should clarify an action, not become a condition of using it. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  /* Tiered fallback: list rows keep a short opacity fade and lose the rise,
+     so nothing teleports and nothing slides. */
+  .desk-enter {
+    animation-name: fadeIn;
+    animation-duration: 150ms !important;
+    transform: none;
   }
 }
 

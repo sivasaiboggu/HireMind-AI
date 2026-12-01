@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from 're
 import { ArrowUpRight, CalendarDays, Plus, Search, UsersRound } from 'lucide-react';
 import { AddCandidate, CandidateRecord, interviewTime } from '../components/hiring/CandidateRecord';
 import { Button } from '../components/ui/Button';
+import { Skeleton } from '../components/ui/Skeleton';
 import { useAppStore } from '../store/appStore';
 import { findCandidates, scheduledCandidates, stages, type Candidate, type HiringAction, type Stage } from '../services/hiring';
 import { rankRegisterCandidates, registerSignature } from '../services/hiring-ranking';
@@ -118,7 +119,7 @@ function HiringRegister({ workspace }: { workspace: string }) {
   }
 
   return (
-    <div className="container hiring-page">
+    <div className="container hiring-page page-enter">
       <header className="hiring-lede">
         <div>
           <h1>Hiring pipeline</h1>
@@ -160,13 +161,18 @@ function HiringRegister({ workspace }: { workspace: string }) {
           {loadError ? <div className="register-empty">
             <p className="error-text" role="alert">{loadError}</p>
             <Button variant="ghost" onClick={() => void reload()}>Try again</Button>
-          </div> : candidates === null ? <p className="register-empty muted" role="status">Opening the candidate register…</p> : (
+          </div> : candidates === null ? <div className="register-empty" role="status">
+            <p className="muted">Opening the candidate register…</p>
+            <Skeleton height={56} />
+            <Skeleton height={56} />
+            <Skeleton height={56} />
+          </div> : (
             <table className="candidate-table" aria-labelledby="register-title">
               <thead>
                 <tr><th scope="col">Candidate</th><th scope="col">Stage</th><th scope="col" className="updated-column">Last activity</th></tr>
               </thead>
               <tbody>
-                {visible.map((candidate) => <tr key={candidate.id}>
+                {visible.map((candidate, index) => <tr key={candidate.id} className="desk-enter" style={{ '--i': Math.min(index, 5) } as CSSProperties}>
                   <th scope="row">
                     <button type="button" className="record-link" onClick={() => open({ id: candidate.id })}>
                       <span className="candidate-initials" aria-hidden="true">{candidate.name.split(/\s+/).slice(0, 2).map((word) => Array.from(word)[0]).join('')}</span>
@@ -231,12 +237,12 @@ function HiringRegister({ workspace }: { workspace: string }) {
         )}
         {ranked !== null && ranked.length > 0 && (
           <ol className="rank-list">
-            {ranked.map((entry) => {
+            {ranked.map((entry, index) => {
               const record = byId.get(entry.id);
               const matched = entry.matchedKeywords.slice(0, 6);
               const missing = entry.missingKeywords.slice(0, 6);
               return (
-                <li key={entry.id} className="rank-row">
+                <li key={entry.id} className="rank-row desk-enter" style={{ '--i': Math.min(index, 5) } as CSSProperties}>
                   <span className="rank-position numeric" aria-label={`Rank ${entry.rank}`}>{entry.rank}</span>
                   <span className="rank-main">
                     <button type="button" className="record-link" onClick={() => open({ id: entry.id })}>
@@ -257,7 +263,7 @@ function HiringRegister({ workspace }: { workspace: string }) {
                   </span>
                   <span className="rank-scores">
                     <span><strong className="numeric">{entry.overallScore}</strong><small>overall</small></span>
-                    <span><strong className="numeric">{entry.atsScore}</strong><small>ATS</small></span>
+                    <span><strong className="numeric">{entry.atsScore}</strong><small>Resume</small></span>
                   </span>
                 </li>
               );

@@ -1,5 +1,5 @@
-/* Hallmark · shape: app screen · genre: editorial · theme: warm paper journal (by request) · nav: masthead + bottom tabs · signature: readiness sheet and story cards · states: loading, empty, error, filled
- * axes: type, rules, space · contrast: pass · v2.0.0 */
+/* Hallmark · shape: app screen · genre: desk · theme: hiring manager's desk (by request) · nav: masthead + bottom tabs · signature: readiness sheet and index cards · states: loading, empty, error, filled
+ * axes: type, rules, space · contrast: pass · v3.0.0 */
 .hiring-page {
   --folio-inset: var(--space-4);
   display: grid;
@@ -30,7 +30,7 @@
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   border: 1px solid var(--border-subtle);
-  border-radius: 0;
+  border-radius: var(--radius-sm);
   background: var(--bg-surface);
 }
 .pipeline-stage {

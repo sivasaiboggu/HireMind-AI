@@ -68,7 +68,7 @@ export const LearningRoadmap: React.FC = () => {
   const velocity = displayRoadmap ? getVelocityHrs(currentTimeline || '6 months') : 10;
 
   return (
-    <div className="container tool-page study-page">
+    <div className="container tool-page study-page page-enter">
       <PageHeading
         title={displayRoadmap ? displayRoadmap.role : 'Study plan'}
         action={displayRoadmap && !loading && <Button variant="ghost" onClick={handleReset}><ArrowLeft size={16} aria-hidden="true" /> New plan</Button>}

@@ -82,10 +82,10 @@ export const ResumeAnalysis: React.FC<ResumeAnalysisProps> = ({
   // next to a failing score.
   const signal =
     analysis.overallScore >= 80
-      ? { label: 'Strong ATS signal', color: 'var(--accent-primary)' }
+      ? { label: 'Strong match', color: 'var(--accent-primary)' }
       : analysis.overallScore >= 60
-        ? { label: 'ATS signal on track', color: 'var(--accent-secondary)' }
-        : { label: 'ATS signal needs work', color: 'var(--accent-danger)' };
+        ? { label: 'Match on track', color: 'var(--accent-secondary)' }
+        : { label: 'Match needs work', color: 'var(--accent-danger)' };
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '32px', width: '100%' }}>
@@ -115,7 +115,7 @@ export const ResumeAnalysis: React.FC<ResumeAnalysisProps> = ({
             missingKeywords={analysis.missingKeywords} 
           />
 
-          {/* AI Rewrite Suggestions - before / after comparison */}
+          {/* Rewrite suggestions - before / after comparison */}
           <Card hoverable={false} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -229,11 +229,11 @@ export const ResumeAnalysis: React.FC<ResumeAnalysisProps> = ({
             </div>
           </Card>
 
-          {/* 2. ATS Compatibility Checklist */}
+          {/* 2. Resume checklist */}
           <Card hoverable={false} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
               <CheckSquare style={{ width: '18px', height: '18px', color: 'var(--accent-primary)' }} />
-              <h3 style={{ fontSize: 'var(--text-md)', fontWeight: 600 }}>ATS checklist</h3>
+              <h3 style={{ fontSize: 'var(--text-md)', fontWeight: 600 }}>Resume checklist</h3>
             </div>
             
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>

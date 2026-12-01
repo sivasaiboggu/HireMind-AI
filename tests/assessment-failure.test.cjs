@@ -29,7 +29,7 @@ for(const result of [null,{compiled:true,testCaseResults:[{passed:true}]}])test(
  let output,results;const run=handler('src/pages/QuizPractice.tsx','runDsaCodeViaAi',{
   activeCode:'x'.repeat(100),selectedLanguage:'cpp',getCompilerRun:async()=>result,
   setConsoleOutput:v=>output=v,setCompilerTab:()=>{},setTestCaseResults:v=>results=v,
- });assert.equal(await run([{expected:1}]),null);assert.equal(results.length,0);assert.match(output,result?/unverified/:/No code was executed/);
+ });assert.equal(await run([{expected:1}]),null);assert.equal(results.length,0);assert.match(output,result?/unverified/:/No code was run/);
 });
 for(const results of [null,[]])test(`missing executed tests ${results?'empty':'unavailable'} cannot submit or advance`,async()=>{
  let writes=0,notice;const run=handler('src/pages/QuizPractice.tsx','handleNextDsaQuestion',{

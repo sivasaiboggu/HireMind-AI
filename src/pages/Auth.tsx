@@ -123,7 +123,7 @@ export const Auth: React.FC = () => {
     setLoading(true);
 
     if (!supabase) {
-      addToast('error', 'Supabase configuration is missing.');
+      addToast('error', 'Account sign-in is unavailable. Continue as a guest.');
       setLoading(false);
       return;
     }
@@ -235,7 +235,7 @@ export const Auth: React.FC = () => {
   const handleSocialLogin = async (provider: 'google' | 'github') => {
     setErrorMsg(null);
     if (!supabase) {
-      addToast('error', 'Supabase config is offline. Social login requires database setup.');
+      addToast('error', 'Social sign-in is unavailable here.');
       return;
     }
 

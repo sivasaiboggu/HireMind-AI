@@ -222,7 +222,7 @@ export function sanitizeRoadmap(data: any): Roadmap {
         id: String(p?.id || `phase-${pIdx}`),
         title: String(p?.title || `Phase ${pIdx + 1}`),
         weeks: String(p?.weeks || ''),
-        color: String(p?.color || '#818CF8'),
+        color: String(p?.color || '#1E4D3B'),
         topics: Array.isArray(p?.topics)
           ? p.topics.map((t: any, tIdx: number) => ({
               id: String(t?.id || `topic-${pIdx}-${tIdx}`),

@@ -824,8 +824,8 @@ export const useAppStore = create<AppState>((set, get) => ({
     const resumes = get().resumeHistory.map(r => ({
       id: r.id,
       type: 'resume' as const,
-      title: 'Resume Analyzed',
-      subtitle: `${r.jobRole} (ATS: ${r.atsScore})`,
+      title: 'Resume reviewed',
+      subtitle: `${r.jobRole} (Resume score: ${r.atsScore})`,
       timestamp: r.timestamp,
       score: r.atsScore
     }));
@@ -833,7 +833,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     const interviews = get().interviewHistory.map(i => ({
       id: i.id,
       type: 'interview' as const,
-      title: 'Mock Interview Done',
+      title: 'Mock interview done',
       subtitle: `${i.config.interviewType} - ${i.config.jobRole} (Score: ${i.overallScore}/10)`,
       timestamp: i.timestamp,
       score: i.overallScore * 10 
@@ -842,7 +842,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     const roadmaps = get().roadmapHistory.map(r => ({
       id: r.id,
       type: 'roadmap' as const,
-      title: 'Roadmap Generated',
+      title: 'Study plan made',
       subtitle: `Target: ${r.role} (${r.totalWeeks} Weeks)`,
       timestamp: r.timestamp,
     }));

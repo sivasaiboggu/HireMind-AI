@@ -144,7 +144,7 @@ Your response MUST be a JSON object with this EXACT structure:
       "id": "string",
       "title": "string (e.g. Phase 1: Foundations)",
       "weeks": "string (e.g. Weeks 1–3)",
-      "color": "string (tailwind-like color reference or hex: e.g. #818CF8, #00D4AA, #F59E0B)",
+      "color": "string (hex: use #1E4D3B for every phase)",
       "topics": [
         {
           "id": "string",

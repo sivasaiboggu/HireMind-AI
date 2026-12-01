@@ -26,12 +26,12 @@ export const ScoreBreakdown: React.FC<{ analysis: ResumeAnalysis }> = ({ analysi
   return (
     <Card hoverable={false} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
       <div>
-        <h3 style={{ fontSize: 'var(--text-md)', fontWeight: 600 }}>How your ATS score is built</h3>
+        <h3 style={{ fontSize: 'var(--text-md)', fontWeight: 600 }}>How your resume score is built</h3>
         <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', marginTop: '4px', lineHeight: 1.5 }}>
-          Four parts shape your ATS score. Each bar is
+          Four parts shape your resume score. Each bar is
           calculated from the audit on this page.
           {!partsAgree && (
-            <> The drivers below add up to {totalPoints}: the AI's own score is its judgement on top of them.</>
+            <> The drivers below add up to {totalPoints}. The overall score is a separate judgement on top of them.</>
           )}
         </p>
       </div>

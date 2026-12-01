@@ -465,7 +465,7 @@ export const InterviewPractice: React.FC = () => {
       
     } catch (err) {
       // Keep the candidate's words intact when the provider is unavailable.
-      const message = err instanceof Error ? err.message : 'The AI follow-up is unavailable. Please try again.';
+      const message = err instanceof Error ? err.message : 'The follow-up question is unavailable. Please try again.';
       useAppStore.getState().addToast('error', message);
       setIsSpeaking(false);
       setIsAiResponding(false);
@@ -687,7 +687,7 @@ export const InterviewPractice: React.FC = () => {
         const t1 = performance.now();
         const execTime = (t1 - t0).toFixed(2);
         
-        const finalLogs = logs.join('\n') || 'Execution complete: Code ran successfully but yielded no stdout logs.\nUse console.log() to output results.';
+        const finalLogs = logs.join('\n') || 'Code ran but produced no output.\nUse console.log() to output results.';
         setConsoleOutput(`${finalLogs}\n\n[System Info: Completed execution in ${execTime}ms]`);
       } catch (err: any) {
         setConsoleOutput(`Syntax/Compile Error: ${err.message}`);
@@ -1118,7 +1118,7 @@ export const InterviewPractice: React.FC = () => {
               width: '100%', 
               maxWidth: '1200px', 
               margin: '0 auto', 
-              height: 'calc(100vh - 144px)',
+              height: 'calc(100dvh - 144px)',
               overflowY: 'auto'
             }}
           >
@@ -1364,7 +1364,7 @@ export const InterviewPractice: React.FC = () => {
                   }}
                   className="video-feeds-grid"
                 >
-                  {/* Left Tile: AI Recruiter Sophia */}
+                  {/* Left tile: interviewer Sophia */}
                   <div 
                     className="call-panel"
                     style={{
@@ -1381,7 +1381,7 @@ export const InterviewPractice: React.FC = () => {
                   >
                     <div style={{ position: 'absolute', top: '16px', left: '16px', display: 'flex', alignItems: 'center', gap: '8px', backgroundColor: 'var(--bg-elevated)', padding: '6px 12px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-subtle)', zIndex: 5 }}>
                       <span style={{ fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--text-primary)' }}>
-                        {currentInterviewer.name} (AI Interviewer)
+                        {currentInterviewer.name} (Interviewer)
                       </span>
                     </div>
 
@@ -1780,7 +1780,7 @@ export const InterviewPractice: React.FC = () => {
 
             <button
               onClick={handleSpeechToggle}
-              title={isMuted ? "Unmute AI Voice" : "Mute AI Voice"}
+              title={isMuted ? "Unmute voice" : "Mute voice"}
               style={{
                 width: '44px',
                 height: '44px',
@@ -1904,7 +1904,7 @@ export const InterviewPractice: React.FC = () => {
 
   // STANDARD PLATFORM VIEW (Setup & Summary - Out of call)
   return (
-    <div className="container tool-page interview-page">
+    <div className="container tool-page interview-page page-enter">
       <PageHeading title={sessionState === 'summary' ? 'Interview review' : 'Mock interview'}>
         {sessionState === 'setup' && 'Rehearse an interview for the role you want. Get feedback after each answer.'}
       </PageHeading>

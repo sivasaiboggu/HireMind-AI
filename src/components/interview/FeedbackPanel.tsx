@@ -96,7 +96,7 @@ export const FeedbackPanel: React.FC<FeedbackPanelProps> = ({
             </div>
           </Card>
 
-          {/* Model Answer Accordion */}
+          {/* Example answer accordion */}
           <div 
             style={{ 
               backgroundColor: 'var(--bg-surface)', 
@@ -125,7 +125,7 @@ export const FeedbackPanel: React.FC<FeedbackPanelProps> = ({
             >
               <span style={{ fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <Lightbulb style={{ width: '14px', height: '14px', color: 'var(--accent-primary)' }} />
-                View Model Reference Answer
+                View example answer
               </span>
               {modelOpen ? (
                 <ChevronUp style={{ width: '16px', height: '16px', color: 'var(--text-secondary)' }} />

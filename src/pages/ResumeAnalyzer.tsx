@@ -22,19 +22,19 @@ import '../styles/animations.css';
 function toMarkdownReport(analysis: SavedResumeAnalysis): string {
   const breakdown = buildScoreBreakdown(analysis);
   const lines = [
-    `# HireMind AI resume ATS report`,
+    `# HireMind resume report`,
     ``,
     `Role: ${analysis.jobRole}\nExperience: ${analysis.experienceLevel}\nDate: ${new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(analysis.timestamp)}`,
-    analysis.isLocalAudit ? `Method: local deterministic audit (AI was unavailable)` : `Method: AI analysis`,
+    analysis.isLocalAudit ? `Method: local check in your browser (full review unavailable)` : `Method: full review`,
     ``,
     `| Metric | Score |`,
     `| --- | ---: |`,
-    `| ATS | ${analysis.atsScore}/100 |`,
+    `| Resume | ${analysis.atsScore}/100 |`,
     `| Content | ${analysis.contentScore}/100 |`,
     `| Format | ${analysis.formatScore}/100 |`,
     `| Overall | ${analysis.overallScore}/100 |`,
     ``,
-    `## How the ATS score is built`,
+    `## How the resume score is built`,
     ...breakdown.parts.map((p) => `- ${p.label}: ${p.points}/${p.weight} pts; ${p.detail}`),
     ...(breakdown.nextFix ? [``, `What to fix next: ${breakdown.nextFix.title}; ${breakdown.nextFix.description}`] : []),
     ``,
@@ -47,7 +47,7 @@ function toMarkdownReport(analysis: SavedResumeAnalysis): string {
     `## Recommendations`,
     ...analysis.recommendations.map((r) => `- [${r.priority}] ${r.title}; ${r.description}`),
     ``,
-    `## ATS checklist`,
+    `## Resume checklist`,
     ...analysis.atsChecklist.map((c) => `- [${c.checked ? 'x' : ' '}] ${c.label}`),
     ``,
   ];
@@ -171,7 +171,7 @@ export const ResumeAnalyzer: React.FC = () => {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `hiremind-ats-report-${displayAnalysis.jobRole.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'resume'}.md`;
+    link.download = `hiremind-resume-report-${displayAnalysis.jobRole.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'resume'}.md`;
     link.click();
     // Revoking synchronously can cancel the download in some browsers
     // (notably Firefox); give the navigation a moment to start first.
@@ -188,7 +188,7 @@ export const ResumeAnalyzer: React.FC = () => {
   const displayAnalysis = activeResume;
 
   return (
-    <div className="container tool-page resume-page">
+    <div className="container tool-page resume-page page-enter">
       <PageHeading
         title={displayAnalysis ? 'Resume results' : 'Resume review'}
         action={displayAnalysis && !loading && (
@@ -222,9 +222,9 @@ export const ResumeAnalyzer: React.FC = () => {
             <>
               <h2>What you’ll get</h2>
               <ul>
-                <li>An ATS score and missing keywords.</li>
+                <li>A resume score and missing keywords.</li>
                 <li>Checks for section structure and formatting.</li>
-                <li>Bullet rewrites when AI review is available.</li>
+                <li>Bullet rewrites when a full review is available.</li>
               </ul>
               <p>Add a job description for a closer keyword match.</p>
             </>
@@ -246,9 +246,9 @@ export const ResumeAnalyzer: React.FC = () => {
             <Card role="status" hoverable={false} className="local-audit-note">
               <Info style={{ width: '20px', height: '20px', color: 'var(--accent-warning)', flexShrink: 0, marginTop: '2px' }} />
               <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-                <strong style={{ color: 'var(--text-primary)' }}>Local ATS audit.</strong>{' '}
+                <strong style={{ color: 'var(--text-primary)' }}>Local resume check.</strong>{' '}
                 {auditReason === 'credits'
-                  ? 'You’re out of AI credits. This review checked keywords, sections, numbers, and formatting in your browser. To get rewrites and section feedback, open Account and refill your credits.'
+                  ? 'You’re out of credits. This review checked keywords, sections, numbers, and formatting in your browser. To get rewrites and section feedback, open Account and refill your credits.'
                   : 'This review checked keywords, sections, numbers, and formatting in your browser. Connect a Google AI key for rewrites and section feedback.'}
               </p>
             </Card>
@@ -270,6 +270,13 @@ export const ResumeAnalyzer: React.FC = () => {
                 {rolesLoading ? <span role="status">Searching sample postings…</span> : rolesError ? 'Retry role search' : 'Find matching roles'}
               </Button>
             )}
+            {rolesLoading && (
+              <div role="status" aria-label="Searching sample postings" style={{ display: 'grid', gap: '12px' }}>
+                <Skeleton height={64} />
+                <Skeleton height={64} />
+                <Skeleton height={64} />
+              </div>
+            )}
             {rolesError && (
               <p role="alert" style={{ fontSize: 'var(--text-xs)', color: 'var(--accent-danger)', lineHeight: 1.5, margin: 0 }}>
                 {rolesError}
@@ -287,8 +294,8 @@ export const ResumeAnalyzer: React.FC = () => {
             )}
             {roleMatches && roleMatches.length > 0 && (
               <ol className="matched-role-list">
-                {roleMatches.map(({ job, similarity }) => (
-                  <li key={job.id}>
+                {roleMatches.map(({ job, similarity }, index) => (
+                  <li key={job.id} className="desk-enter" style={{ '--i': Math.min(index, 5) } as React.CSSProperties}>
                     <div>
                       <h3>{job.title}</h3>
                       <p>{job.company}, {job.location} ({job.source} posting)</p>

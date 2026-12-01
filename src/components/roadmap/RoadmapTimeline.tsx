@@ -1,4 +1,5 @@
 import { PhaseCard } from './PhaseCard';
+import type { CSSProperties } from 'react';
 import type { Phase } from '../../types';
 
 interface RoadmapTimelineProps {
@@ -12,10 +13,10 @@ export function RoadmapTimeline({ phases = [], completedPhases = [], onToggleCom
 
   return (
     <ol className="study-timeline" aria-label="Study phases">
-      {phases.map((phase) => {
+      {phases.map((phase, index) => {
         const completed = completedPhases.includes(phase.id);
         return (
-          <li key={phase.id} aria-current={phase.id === nextPhase?.id ? 'step' : undefined}>
+          <li key={phase.id} className="desk-enter" style={{ '--i': Math.min(index, 5) } as CSSProperties} aria-current={phase.id === nextPhase?.id ? 'step' : undefined}>
             <PhaseCard phase={phase} completed={completed} onToggleComplete={() => onToggleComplete(phase.id)} />
           </li>
         );

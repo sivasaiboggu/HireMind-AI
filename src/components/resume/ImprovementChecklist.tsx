@@ -43,7 +43,7 @@ export const ImprovementChecklist: React.FC<ImprovementChecklistProps> = ({
       .map((c) => ({
         id: `checklist:${c.label}`,
         title: c.label,
-        description: 'This ATS check failed on the current resume. Fix it, then re-run the audit to confirm.',
+        description: 'This resume check failed. Fix it, then review the resume again to confirm.',
         priority: 'HIGH' as const,
       }));
     // Recommendations first (they carry the explanations), then checklist gaps.
