@@ -491,31 +491,31 @@ pre { overflow: auto; }
 .overview-intro h1, .auth-intro h1 { font-size: var(--text-5xl); font-weight: 500; line-height: 1.02; letter-spacing: -.03em; margin-block: var(--space-4); }
 /* The one italic accent word in a headline, in the forest accent. */
 .overview-intro h1 em, .auth-intro h1 em { font-style: italic; color: var(--accent-primary); }
-/* The arched window on the sign-in page: one framed illustration in code,
-   grown from the wave-5 sprig. A tall arch holds a lamplit room at dusk:
-   a sky band with two small stars, two windows with mullions, a desk with
-   a lamp, papers and a pencil, and the wave-5 sprig redrawn as the desk
+/* The dusk wall on the sign-in page and behind the lamp story: one
+   wide band holding a lamplit room at dusk, drawn in code. A sky band
+   with stars and a moon edge, three arched windows with mullions, a
+   desk with a lamp, papers and a pencil, and the sprig as the desk
    plant. The windows flicker softly and then stay lit, the lamp glow
-   fades in once, and the whole arch settles after one gentle rise. The
-   drama is slow staging on one curve, not speed. */
-.auth-arch { display: block; margin-block-start: var(--space-8); inline-size: 264px; max-inline-size: 100%; block-size: auto; color: var(--accent-primary); animation: archSettle 2800ms var(--ease-out) both; }
-.auth-arch-caption { margin-block-start: var(--space-3); color: var(--text-secondary); font-size: var(--text-sm); }
-.auth-arch .arch-room { fill: var(--accent-wash); }
-.auth-arch .arch-sky { fill: var(--sepia-wash); }
-.auth-arch .arch-star { fill: var(--accent-primary); opacity: .8; }
-.auth-arch .arch-glow { fill: var(--sepia-wash); }
-.auth-arch .arch-lamp-glow { fill: var(--accent-warning); opacity: .2; animation: lampGlowIn 2000ms var(--ease-out) 400ms both; }
-.auth-arch .arch-window { fill: var(--accent-warning); opacity: .92; animation: windowFlicker 2000ms var(--ease-out) both; }
-.auth-arch .arch-window-late { animation-delay: 500ms; }
-.auth-arch .arch-mullion { stroke: var(--accent-wash); stroke-width: 2; fill: none; }
-.auth-arch .arch-frame { fill: none; stroke: var(--accent-primary); stroke-width: 2; }
-.auth-arch .arch-frame-inner { stroke-width: 1.5; }
-.auth-arch .arch-line { stroke: var(--accent-primary); fill: none; stroke-width: 1.5; }
-.auth-arch .arch-pencil { stroke: var(--accent-primary); stroke-width: 2.5; stroke-linecap: round; fill: none; }
-.auth-arch .arch-plant { fill: var(--accent-primary); }
-.auth-arch .arch-lamp { fill: var(--accent-primary); }
-.auth-arch .arch-paper { fill: var(--bg-surface); stroke: var(--accent-primary); stroke-width: 1; }
-@keyframes archSettle {
+   fades in once, and the whole band settles after one gentle rise.
+   The drama is slow staging on one curve, not speed. */
+.auth-dusk { display: block; inline-size: 100%; block-size: auto; animation: duskSettle 2800ms var(--ease-out) both; }
+.dusk-room { fill: var(--accent-wash); }
+.dusk-sky { fill: var(--sepia-wash); }
+.dusk-star { fill: var(--accent-primary); opacity: .8; }
+.dusk-moon { fill: #F4EEE3; }
+.dusk-moon-cut { fill: var(--sepia-wash); }
+.dusk-window { fill: #D9B36A; opacity: .95; animation: windowFlicker 2000ms var(--ease-out) both; }
+.dusk-window-late { animation-delay: 500ms; }
+.dusk-mullion { stroke: var(--accent-primary); stroke-width: 2.5; fill: none; }
+.dusk-frame { fill: none; stroke: var(--accent-primary); stroke-width: 2; }
+.dusk-spill { fill: var(--accent-warning); opacity: .14; }
+.dusk-lamp-glow { fill: var(--accent-warning); opacity: .2; animation: lampGlowIn 2000ms var(--ease-out) 400ms both; }
+.dusk-lamp { fill: var(--accent-primary); }
+.dusk-line { stroke: var(--accent-primary); fill: none; stroke-width: 1.5; }
+.dusk-pencil { stroke: var(--accent-primary); stroke-width: 2.5; stroke-linecap: round; fill: none; }
+.dusk-plant { fill: var(--accent-primary); }
+.dusk-paper { fill: var(--bg-surface); stroke: var(--accent-primary); stroke-width: 1; }
+@keyframes duskSettle {
   0% { transform: translateY(10px); }
   40% { transform: translateY(-3px); }
   100% { transform: translateY(0); }
@@ -541,8 +541,8 @@ pre { overflow: auto; }
   to { transform: translateY(0); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .auth-arch, .auth-arch .arch-window, .auth-arch .arch-lamp-glow, .auth-intro h1 .rise-word { animation: none; }
-  .auth-arch .arch-lamp-glow { opacity: .2; }
+  .auth-dusk, .auth-dusk .dusk-window, .auth-dusk .dusk-lamp-glow, .auth-intro h1 .rise-word { animation: none; }
+  .auth-dusk .dusk-lamp-glow { opacity: .2; }
   .auth-intro h1 .rise-word { transform: none; }
 }
 .overview-intro > p:not(.meta-label), .auth-intro p:not(.meta-label) { max-inline-size: 40ch; color: var(--text-secondary); }
@@ -651,13 +651,26 @@ pre { overflow: auto; }
 @media (min-width: 768px) { .toast-stack { inset-block-end: var(--space-6); } }
 
 .auth-page { min-block-size: 100dvh; }
-.auth-header, .auth-footer, .auth-layout { inline-size: min(100%, 1200px); margin-inline: auto; padding-inline: var(--space-4); }
+.auth-header, .auth-footer, .auth-hero { inline-size: min(100%, 1200px); margin-inline: auto; padding-inline: var(--space-4); }
 .auth-header { min-block-size: var(--topbar-height); display: flex; align-items: center; justify-content: space-between; border-block-end: 1px solid var(--border-subtle); }
-.auth-layout { display: grid; gap: var(--space-8); padding-block: var(--space-8) var(--space-12); }
-.auth-intro ul { display: grid; list-style: none; padding: 0; margin-block-start: var(--space-6); }
-.auth-intro li { display: grid; gap: var(--space-1); border-block-start: 1px solid var(--border-subtle); padding-block: var(--space-2); }
-.auth-intro li span, .auth-form p { color: var(--text-secondary); }
-.auth-form { display: grid; gap: var(--space-4); align-content: start; align-self: start; min-inline-size: 0; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); background: var(--bg-surface); padding: var(--space-6); }
+/* The sign-in hero: a full-width dusk wall on top, then the headline
+   and the sign-in sheet on the paper below it, then the four jobs as
+   a numbered ledger. One screen holds the wall, the headline and the
+   top of the sheet; the ledger follows. */
+.auth-hero { position: relative; display: grid; gap: var(--space-8); padding-block: 0 var(--space-12); }
+.auth-hero-body { display: grid; gap: var(--space-8); padding-block-start: var(--space-8); }
+.auth-intro { display: grid; align-content: center; gap: var(--space-4); }
+.auth-caption { color: var(--accent-primary); font-size: var(--text-sm); font-weight: 500; margin-block-start: var(--space-2); }
+.auth-ledger { display: grid; list-style: none; padding: 0; margin: 0; border-block-start: 1px solid var(--border-subtle); }
+.auth-ledger li { display: grid; gap: var(--space-1); border-block-start: 1px solid var(--border-subtle); padding-block: var(--space-4); }
+.auth-ledger li:first-child { border-block-start: 0; }
+.auth-ledger-num { font-size: var(--text-2xl); font-weight: 600; color: var(--accent-primary); font-variant-numeric: tabular-nums; line-height: 1; }
+.auth-ledger strong { font-size: var(--text-md); font-weight: 600; }
+.auth-ledger li span:last-child { color: var(--text-secondary); }
+.auth-form p { color: var(--text-secondary); }
+/* The sign-in sheet: a sheet of paper on the desk, with a double rule
+   at its top edge and a soft shadow lifting it off the paper. */
+.auth-form { display: grid; gap: var(--space-4); align-content: start; align-self: start; min-inline-size: 0; border: 1px solid var(--border-subtle); border-block-start: 3px double var(--accent-primary); border-radius: var(--radius-xl); background: var(--bg-surface); padding: var(--space-6); box-shadow: var(--shadow-depth-2); }
 .auth-form h2 { font-size: var(--text-3xl); font-weight: 500; margin-block-end: var(--space-2); }
 .auth-form p { overflow-wrap: anywhere; }
 .auth-form .error-text { color: var(--accent-danger); }
@@ -676,12 +689,17 @@ pre { overflow: auto; }
 .auth-footer { padding-block: var(--space-4) var(--space-8); font-size: var(--text-sm); background: var(--sepia-wash); border-block-start: 3px double var(--sepia-ink); color: var(--sepia-ink); }
 .auth-footer a { color: var(--sepia-ink); }
 @media (min-width: 768px) {
-  .auth-header, .auth-footer, .auth-layout { padding-inline: var(--space-8); }
-  .auth-layout { grid-template-columns: minmax(0, 13fr) minmax(0, 9fr); padding-block: var(--space-16); gap: var(--space-12); }
+  .auth-header, .auth-footer, .auth-hero { padding-inline: var(--space-8); }
+  .auth-hero-body { grid-template-columns: minmax(0, 13fr) minmax(0, 9fr); gap: var(--space-12); }
+  .auth-ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-8); }
+  .auth-ledger li:nth-child(2) { border-block-start: 0; }
   .auth-form { padding: var(--space-6); }
 }
 @media (min-width: 1100px) {
-  .auth-layout { gap: 80px; }
+  .auth-hero-body { gap: 80px; }
+  .auth-ledger { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .auth-ledger li { border-block-start: 0; }
+  .auth-ledger li + li { border-inline-start: 1px solid var(--border-subtle); padding-inline-start: var(--space-6); }
   .auth-form { padding: var(--space-8); }
 }
 
@@ -909,3 +927,140 @@ svg.lucide { stroke-width: 1.5; }
   .resume-page .accordion-header > div:last-child { gap: var(--space-1) !important; }
 }
 .local-audit-note { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-4); }
+
+/* Wave 8 rework, video method. The sign-in page is the landing, so the
+   three skills land here: the art-directed hero, the generative paper
+   lines, and the scroll-driven lamp story. App screens stay quiet. */
+
+/* Generative paper lines behind the hero. The canvas sits inside the
+   hero, behind the dusk wall, the words and the sheet, and never takes
+   the pointer. */
+.desk-lines { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; pointer-events: none; z-index: 0; }
+.auth-hero > :not(.desk-lines) { position: relative; z-index: 1; }
+
+/* Paper-lines controls: a small quiet panel under the ledger, closed
+   until asked for. */
+.lines-control { margin-block-start: var(--space-6); color: var(--text-secondary); font-size: var(--text-sm); }
+.lines-control summary { min-block-size: 44px; display: flex; align-items: center; cursor: pointer; color: var(--accent-primary); font-weight: 500; }
+.lines-control-body { display: grid; gap: var(--space-3); padding-block-start: var(--space-2); }
+.lines-control-body label { display: grid; gap: var(--space-1); }
+.lines-seed-row { display: flex; gap: var(--space-2); align-items: center; }
+.lines-seed-row input { max-inline-size: 120px; }
+.lines-seed-row .button { flex: none; }
+
+/* The lamp story: one scroll moment, in three beats. The camera moves
+   (the orb dollies closer as you scroll), the scene parts (the dusk
+   wall behind the orb splits: sky lifts, desk drops), and a route
+   draws itself down the chapters, a lamp dot riding its tip. The orb
+   still takes the shape of each job, and the words still come in with
+   the scroll. Desktop: the canvas stays put on the left while the four
+   chapters pass on the right. Phones: the orb sits on top, the route
+   stands drawn in full, the chapters stack below it, no choreography.
+   The section ends on a double sepia rule, the same rule the footer
+   opens with, so the handoff has no seam. */
+.lamp-story {
+  inline-size: min(100%, 1200px);
+  margin-inline: auto;
+  padding: var(--space-8) var(--space-4) var(--space-16);
+  border-block-start: 1px solid var(--border-subtle);
+  border-block-end: 3px double var(--sepia-ink);
+  display: grid;
+  gap: var(--space-8);
+}
+.lamp-story > h2 { font-size: var(--text-3xl); font-weight: 500; }
+.lamp-story-stage { display: grid; gap: var(--space-8); }
+.lamp-story-canvas-wrap { position: relative; overflow: hidden; border-radius: var(--radius-xl); }
+.lamp-story-backdrop { position: relative; display: block; inline-size: 100%; block-size: auto; }
+.lamp-story-backdrop [data-layer="sky"] { transform: translateY(calc(var(--part, 0) * -48px)); opacity: calc(1 - var(--part, 0) * 0.45); }
+.lamp-story-backdrop [data-layer="windows"] { transform: translateY(calc(var(--part, 0) * -16px)); }
+.lamp-story-backdrop [data-layer="desk"] { transform: translateY(calc(var(--part, 0) * 36px)); }
+.lamp-story-canvas { position: relative; display: block; inline-size: 100%; block-size: 320px; }
+.lamp-story-caption { position: relative; text-align: center; color: var(--text-secondary); font-size: var(--text-sm); margin-block-start: var(--space-2); }
+.lamp-story-chapters { position: relative; display: grid; gap: var(--space-8); align-content: start; padding-inline-start: var(--space-8); }
+.lamp-route { position: absolute; inset-block: 0; inset-inline-start: 5px; inline-size: 2px; background: var(--border-subtle); }
+.lamp-route-fill { position: absolute; inset: 0; background: var(--accent-primary); transform: scaleY(0); transform-origin: top; }
+.lamp-route-dot { position: absolute; inset-inline-start: 50%; top: 0; inline-size: 12px; block-size: 12px; margin-inline-start: -5px; border-radius: var(--radius-pill); background: var(--accent-warning); border: 2px solid var(--bg-base); transform: translateY(-6px); }
+.lamp-chapter { position: relative; display: grid; gap: var(--space-2); align-content: center; }
+.lamp-chapter h3 { font-size: var(--text-2xl); font-weight: 500; }
+.lamp-chapter p:last-child { color: var(--text-secondary); }
+.lamp-node { position: absolute; inset-inline-start: -32px; top: 6px; inline-size: 12px; block-size: 12px; border-radius: var(--radius-pill); border: 2px solid var(--accent-primary); background: var(--bg-base); }
+.lamp-chapter[data-active="true"] .lamp-node { background: var(--accent-primary); }
+@media (min-width: 768px) {
+  .lamp-story { padding: var(--space-16) var(--space-8) var(--space-16); }
+  .lamp-story-stage { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-12); }
+  .lamp-story-canvas-wrap { position: sticky; inset-block-start: 0; block-size: 100vh; display: grid; align-content: center; }
+  .lamp-story-canvas { block-size: min(480px, 60vh); }
+  .lamp-chapter { min-block-size: 82vh; }
+}
+@media (max-width: 767px) {
+  /* Phones: no choreography. The route stands drawn in full and every
+     node is lit; the orb breathes slowly above the stacked chapters. */
+  .lamp-story-backdrop [data-layer="sky"], .lamp-story-backdrop [data-layer="windows"], .lamp-story-backdrop [data-layer="desk"] { transform: none; opacity: 1; }
+  .lamp-route-fill { transform: scaleY(1); }
+  .lamp-route-dot { display: none; }
+  .lamp-node { background: var(--accent-primary); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lamp-story-canvas { animation: none; }
+  .lamp-story-backdrop [data-layer="sky"], .lamp-story-backdrop [data-layer="windows"], .lamp-story-backdrop [data-layer="desk"] { transform: none; opacity: 1; }
+  .lamp-route-fill { transform: scaleY(1); }
+  .lamp-route-dot { display: none; }
+  .lamp-node { background: var(--accent-primary); }
+}
+
+/* Wave 8 rework: the app screens, rebuilt around the desk. The
+   overview lead is one wide sheet: the headline and its action sit in
+   a row, the readiness number stands beside its note, and the three
+   ledger figures close the sheet with a double rule. Rows carry a
+   circled mark, the saved-work rows breathe, and the role setup is a
+   sheet of its own. */
+.overview-lead { grid-template-columns: minmax(0, 1fr); }
+.overview-intro { gap: var(--space-3); }
+@media (min-width: 900px) {
+  .overview-intro { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-12); }
+  .overview-intro h1 { grid-column: 1; }
+  .overview-intro > p { grid-column: 1; }
+  .overview-intro > .button { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0; }
+  .readiness-sheet { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--space-8); }
+  .readiness-sheet .sheet-top { grid-column: 2; }
+  .readiness-sheet .readiness-number { grid-column: 1; grid-row: 1 / span 3; font-size: clamp(4rem, 3rem + 3vw, 5.5rem); }
+  .readiness-sheet .readiness-track { grid-column: 2; }
+  .readiness-sheet > p:last-child { grid-column: 2; }
+}
+.score-ledger { border-block-end: 3px double var(--border-active); }
+.score-ledger dt { font-size: var(--text-xs); letter-spacing: .05em; text-transform: uppercase; }
+.score-ledger dd { font-size: 2rem; }
+.action-list li > :is(a, button) { padding-block: var(--space-4); }
+.action-list li > :is(a, button) > svg:first-child { inline-size: 36px; block-size: 36px; padding: 8px; border: 1px solid var(--border-subtle); border-radius: var(--radius-pill); }
+.history-list .record-link { padding-block: var(--space-4); }
+.role-setup { background: var(--accent-wash); border: 0; border-block-start: 3px double var(--accent-primary); border-radius: var(--radius-xl); padding: var(--space-6); }
+
+/* Wave 8 rework: the resume score sheet. The three scores sit on one
+   mint sheet under a double rule, the resume score standing large
+   beside the other two, each with a thin ruled track. The overall
+   review carries the same double rule, and the margin note on the
+   input screen is a ruled note instead of a filled card. */
+.review-scores { background: var(--accent-wash); border-block-start: 3px double var(--accent-primary); border-radius: var(--radius-xl); padding: var(--space-6); }
+.resume-page .review-score { background: transparent; padding: 0; border: 0; border-radius: 0; }
+.resume-page .review-score:first-child { background: transparent; color: var(--accent-primary); }
+.review-score:first-child dd > strong { font-size: clamp(3.5rem, 2.5rem + 3vw, 4.75rem); }
+.review-score meter { block-size: 6px; }
+.review-score meter::-webkit-meter-bar { border-radius: var(--radius-pill); }
+@media (min-width: 650px) {
+  .review-score + .review-score { border-inline-start: 1px solid var(--border-subtle); padding-inline-start: var(--space-6); }
+}
+@media (max-width: 649px) {
+  .review-score + .review-score { border-block-start: 1px solid var(--border-subtle); padding-block-start: var(--space-4); }
+}
+.analysis-summary { border-block-start: 3px double var(--accent-primary); }
+.summary-verdict strong { font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem); }
+.matching-roles { display: grid; gap: var(--space-3); border-block-start: 3px double var(--border-active); padding-block-start: var(--space-4); }
+.resume-page .worksheet-note { background: transparent; border: 0; border-inline-start: 2px solid var(--accent-primary); border-radius: 0; padding: var(--space-2) 0 var(--space-2) var(--space-4); }
+
+/* The About page carries the same dusk wall as the sign-in hero, with
+   the four jobs as a numbered ledger under it. */
+.about-hero { inline-size: min(100%, 1200px); margin-inline: auto; padding-inline: var(--space-4); }
+.about-hero > .container { padding-inline: 0; padding-block-start: var(--space-8); }
+@media (min-width: 768px) {
+  .about-hero { padding-inline: var(--space-8); }
+}

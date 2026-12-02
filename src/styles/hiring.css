@@ -286,3 +286,24 @@
   .hiring-columns { grid-template-columns: minmax(0, 2.65fr) minmax(220px, 1fr); gap: var(--space-8); }
   .pipeline-stage { padding-inline: var(--space-6); }
 }
+
+/* Wave 8 rework: the hiring pipeline as a route. The five stages sit
+   on one drawn line, each a node on it, the selected stage lit. The
+   register is a ledger, not a box: a double rule on top, no frame,
+   forest circled initials. The agenda is a diary page in sepia, and
+   the ranking panel is a shortlist sheet in mint. */
+.pipeline-stages { position: relative; background: transparent; border: 0; border-radius: 0; }
+.pipeline-stages::before { content: ""; position: absolute; inset-inline: 0; inset-block-start: 9px; block-size: 2px; background: var(--border-subtle); }
+.pipeline-stage + .pipeline-stage { border-inline-start: 0; }
+.pipeline-stage { padding: var(--space-6) var(--space-2) var(--space-2); }
+.pipeline-stage::before { content: ""; position: absolute; inset-block-start: 4px; inset-inline-start: var(--space-2); inline-size: 12px; block-size: 12px; border-radius: var(--radius-pill); border: 2px solid var(--accent-primary); background: var(--bg-base); }
+.pipeline-stage strong { font-size: clamp(2rem, 1.5rem + 2vw, 3rem); }
+.pipeline-stage[aria-pressed="true"] { background: transparent; box-shadow: none; }
+.pipeline-stage[aria-pressed="true"]::before { background: var(--accent-primary); }
+.candidate-register { --folio-inset: 0; background: transparent; border: 0; border-block-start: 3px double var(--border-active); border-radius: 0; }
+.candidate-table th, .candidate-table td { padding-block: var(--space-3); }
+.candidate-initials { inline-size: 36px; block-size: 36px; border: 0; border-radius: var(--radius-pill); background: var(--accent-wash); color: var(--accent-primary); font-size: .75rem; }
+.interview-agenda { background: var(--sepia-wash); border-radius: var(--radius-xl); padding: var(--space-4) var(--space-6); }
+.rank-panel { background: var(--accent-wash); border: 0; border-block-start: 3px double var(--accent-primary); border-radius: var(--radius-xl); padding: var(--space-6); }
+.rank-panel textarea { background: var(--bg-surface); }
+.rank-position { font-size: 2rem; }

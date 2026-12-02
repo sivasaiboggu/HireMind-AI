@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { useAppStore } from '../store/appStore';
 import { supabase, hasSupabaseConfig } from '../services/supabase';
 import { ArrowRight, Eye, EyeOff } from 'lucide-react';
@@ -6,6 +6,10 @@ import { z } from 'zod/mini';
 import { Brand } from '../components/layout/Brand';
 import { ThemeControl } from '../components/layout/TopBar';
 import { Button } from '../components/ui/Button';
+import { DeskLinesCanvas, DeskLinesControls, loadLineSettings, type DeskLinesSettings } from '../components/landing/DeskLines';
+import { DuskArch } from '../components/landing/DuskArch';
+
+const LampStory = lazy(() => import('../components/landing/LampStory').then(({ LampStory }) => ({ default: LampStory })));
 import { useLocation, useNavigate } from 'react-router-dom';
 import { navigation } from '../components/layout/navigation';
 
@@ -36,6 +40,7 @@ export const Auth: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [countdown, setCountdown] = useState(0);
+  const [lineSettings, setLineSettings] = useState<DeskLinesSettings>(() => loadLineSettings());
 
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
@@ -275,63 +280,18 @@ export const Auth: React.FC = () => {
         <Brand />
         <ThemeControl />
       </header>
-      <main className="auth-layout page-enter">
-        <section className="auth-intro">
-          <div>
-            <h1><span className="rise-mask"><span className="rise-word">Hire</span></span>{' '}<span className="rise-mask"><span className="rise-word">and</span></span>{' '}<span className="rise-mask"><span className="rise-word"><em>prepare</em></span></span></h1>
-            <p>Track candidates and schedule interviews. When you’re applying for a role yourself, review your resume and practise your answers.</p>
-          </div>
-          <ul>
-            <li><strong>Hiring pipeline</strong><span>Review applications and record interview outcomes.</span></li>
-            <li><strong>Resume review</strong><span>Find missing keywords and bullets to rewrite.</span></li>
-            <li><strong>Mock interviews</strong><span>Answer by voice or text and review your feedback.</span></li>
-            <li><strong>Coding practice</strong><span>Run JavaScript or Python against test cases.</span></li>
-          </ul>
-          <svg className="auth-arch" viewBox="0 0 264 380" width="264" height="380" aria-hidden="true">
-            <defs>
-              <clipPath id="auth-arch-clip">
-                <path d="M36 372 L36 140 A96 96 0 0 1 228 140 L228 372 Z" />
-              </clipPath>
-            </defs>
-            <path className="arch-room" d="M36 372 L36 140 A96 96 0 0 1 228 140 L228 372 Z" />
-            <g clipPath="url(#auth-arch-clip)">
-              <rect className="arch-sky" x="36" y="56" width="192" height="48" />
-              <circle className="arch-star" cx="92" cy="80" r="2.2" />
-              <circle className="arch-star" cx="196" cy="72" r="2.2" />
-              <circle className="arch-star" cx="150" cy="92" r="1.6" />
-              <rect className="arch-glow" x="52" y="96" width="160" height="92" rx="4" />
-            </g>
-            <circle className="arch-lamp-glow" cx="168" cy="238" r="22" />
-            <g className="arch-window">
-              <rect x="64" y="104" width="40" height="68" />
-              <path className="arch-mullion" d="M84 104 V172 M64 138 H104" />
-            </g>
-            <g className="arch-window arch-window-late">
-              <rect x="160" y="104" width="40" height="68" />
-              <path className="arch-mullion" d="M180 104 V172 M160 138 H200" />
-            </g>
-            <path className="arch-line" d="M52 272 H212 M64 272 V300 M200 272 V300" />
-            <path className="arch-lamp" d="M158 230 L178 230 L172 212 L164 212 Z" />
-            <path className="arch-line" d="M168 230 V272" />
-            <rect className="arch-paper" x="186" y="258" width="22" height="5" />
-            <rect className="arch-paper" x="188" y="264" width="20" height="5" />
-            <path className="arch-pencil" d="M182 254 L206 246" />
-            <rect className="arch-paper" x="56" y="260" width="20" height="5" />
-            <rect className="arch-paper" x="58" y="266" width="18" height="5" />
-            <g className="arch-plant" transform="translate(76,216) scale(0.6)">
-              <path d="M24 92 C 24 64, 24 40, 24 10" fill="none" stroke="currentColor" strokeWidth="1.5" />
-              <path d="M24 64 C 15 60, 9 52, 9 43 C 17 45, 22 51, 24 58 Z" fill="currentColor" />
-              <path d="M24 50 C 33 46, 39 38, 39 29 C 31 31, 26 37, 24 44 Z" fill="currentColor" />
-              <path d="M24 34 C 16 30, 12 24, 12 18 C 19 20, 22 25, 24 30 Z" fill="currentColor" />
-              <circle cx="24" cy="8" r="3" fill="currentColor" />
-            </g>
-            <path className="arch-frame" d="M20 372 L20 132 A112 112 0 0 1 244 132 L244 372 Z" />
-            <path className="arch-frame arch-frame-inner" d="M36 372 L36 140 A96 96 0 0 1 228 140 L228 372 Z" />
-            <path className="arch-line" d="M12 372 H252" />
-          </svg>
-          <p className="auth-arch-caption">The office at the end of the day</p>
-        </section>
-        <section className="auth-form" aria-labelledby="auth-title">
+      <main className="auth-hero page-enter">
+        <DeskLinesCanvas settings={lineSettings} />
+        <DuskArch className="auth-dusk" />
+        <div className="auth-hero-body">
+          <section className="auth-intro">
+            <div>
+              <h1><span className="rise-mask"><span className="rise-word">Hire</span></span>{' '}<span className="rise-mask"><span className="rise-word">and</span></span>{' '}<span className="rise-mask"><span className="rise-word"><em>prepare</em></span></span></h1>
+              <p>Track candidates and schedule interviews. When you’re applying for a role yourself, review your resume and practise your answers.</p>
+              <p className="auth-caption">The office at the end of the day</p>
+            </div>
+          </section>
+          <section className="auth-form" aria-labelledby="auth-title">
           <header><h2 id="auth-title">{title}</h2><p>{description}</p></header>
           {errorMsg && <p role="alert" className="error-text">{errorMsg}</p>}
           {hasSupabaseConfig && !otpSent && (
@@ -413,8 +373,17 @@ export const Auth: React.FC = () => {
             </div>
           )}
         </section>
+        </div>
+        <ol className="auth-ledger">
+          <li><span className="auth-ledger-num" aria-hidden="true">01</span><strong>Hiring pipeline</strong><span>Review applications and record interview outcomes.</span></li>
+          <li><span className="auth-ledger-num" aria-hidden="true">02</span><strong>Resume review</strong><span>Find missing keywords and bullets to rewrite.</span></li>
+          <li><span className="auth-ledger-num" aria-hidden="true">03</span><strong>Mock interviews</strong><span>Answer by voice or text and review your feedback.</span></li>
+          <li><span className="auth-ledger-num" aria-hidden="true">04</span><strong>Coding practice</strong><span>Run JavaScript or Python against test cases.</span></li>
+        </ol>
+        <DeskLinesControls settings={lineSettings} onChange={setLineSettings} />
       </main>
-      <footer className="auth-footer"><a href="#/privacy">Privacy and data</a></footer>
+      <Suspense fallback={null}><LampStory /></Suspense>
+      <footer className="auth-footer"><a href="#/privacy">Privacy and data</a><span aria-hidden="true"> · </span><a href="#/about">About HireMind</a></footer>
     </div>
   );
 };

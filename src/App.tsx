@@ -9,6 +9,7 @@ import { useAppStore } from './store/appStore';
 import { hasSupabaseConfig } from './services/supabase';
 
 const Auth = lazy(() => import('./pages/Auth').then(({ Auth }) => ({ default: Auth })));
+const About = lazy(() => import('./pages/About').then(({ About }) => ({ default: About })));
 const Dashboard = lazy(() => import('./pages/Dashboard').then(({ Dashboard }) => ({ default: Dashboard })));
 const ResumeAnalyzer = lazy(() => import('./pages/ResumeAnalyzer'));
 const InterviewPractice = lazy(() => import('./pages/InterviewPractice'));
@@ -90,7 +91,7 @@ function AppRoutes() {
     const titles: Record<string, string> = {
       '/': 'Hiring pipeline', '/hiring': 'Hiring pipeline', '/dashboard': 'Career overview', '/resume': 'Resume review',
       '/interview': 'Mock interview', '/roadmap': 'Study plan', '/quiz': 'Practice lab',
-      '/auth': 'Sign in', '/privacy': 'Privacy and data',
+      '/auth': 'Sign in', '/about': 'About HireMind', '/privacy': 'Privacy and data',
     };
     document.title = `${titles[pathname] || 'Page not found'} | HireMind`;
   }, [pathname]);
@@ -98,6 +99,7 @@ function AppRoutes() {
   return (
     <Routes>
       <Route path="/auth" element={<Suspense fallback={<PageFallback />}><Auth /></Suspense>} />
+      <Route path="/about" element={<Suspense fallback={<PageFallback />}><About /></Suspense>} />
       <Route path="/privacy" element={<Privacy />} />
       <Route path="/*" element={
         <AuthGuard>
