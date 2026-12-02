@@ -355,11 +355,14 @@ pre { overflow: auto; }
   justify-content: center;
   gap: var(--space-2);
   border: 1px solid transparent;
-  border-radius: var(--radius-md);
+  /* Pill buttons, 36px radius, per the look sheet. Icon controls and
+     search controls keep the 8px control radius. */
+  border-radius: 36px;
   color: var(--text-primary);
   text-decoration: none;
   transition: transform 180ms var(--spring);
 }
+.icon-control, .search-control { border-radius: var(--radius-md); }
 .button { padding: var(--space-2) var(--space-4); font-size: var(--text-sm); font-weight: 500; }
 .button:active, .button:hover:active, .icon-control:active, .search-control:active { transform: scale(.97); }
 .button svg, .icon-control svg { flex: none; }
@@ -489,24 +492,31 @@ pre { overflow: auto; }
 /* The one italic accent word in a headline, in the forest accent. */
 .overview-intro h1 em, .auth-intro h1 em { font-style: italic; color: var(--accent-primary); }
 /* The arched window on the sign-in page: one framed illustration in code,
-   grown from the wave-5 sprig. A tall arch holds a lamplit room with a
-   desk and the desk plant; the windows flicker softly and then stay lit,
-   and the whole arch settles after one gentle rise. */
-.auth-arch { display: block; margin-block-start: var(--space-8); inline-size: 200px; max-inline-size: 100%; block-size: auto; color: var(--accent-primary); animation: archSettle 2400ms var(--ease-out) both; }
+   grown from the wave-5 sprig. A tall arch holds a lamplit room at dusk:
+   a sky band with two small stars, two windows with mullions, a desk with
+   a lamp, papers and a pencil, and the wave-5 sprig redrawn as the desk
+   plant. The windows flicker softly and then stay lit, the lamp glow
+   fades in once, and the whole arch settles after one gentle rise. The
+   drama is slow staging on one curve, not speed. */
+.auth-arch { display: block; margin-block-start: var(--space-8); inline-size: 264px; max-inline-size: 100%; block-size: auto; color: var(--accent-primary); animation: archSettle 2800ms var(--ease-out) both; }
+.auth-arch-caption { margin-block-start: var(--space-3); color: var(--text-secondary); font-size: var(--text-sm); }
 .auth-arch .arch-room { fill: var(--accent-wash); }
+.auth-arch .arch-sky { fill: var(--sepia-wash); }
+.auth-arch .arch-star { fill: var(--accent-primary); opacity: .8; }
 .auth-arch .arch-glow { fill: var(--sepia-wash); }
-.auth-arch .arch-lamp-glow { fill: var(--accent-warning); opacity: .2; }
-.auth-arch .arch-window { fill: var(--accent-warning); opacity: .92; animation: windowFlicker 1800ms var(--ease-out) both; }
+.auth-arch .arch-lamp-glow { fill: var(--accent-warning); opacity: .2; animation: lampGlowIn 2000ms var(--ease-out) 400ms both; }
+.auth-arch .arch-window { fill: var(--accent-warning); opacity: .92; animation: windowFlicker 2000ms var(--ease-out) both; }
 .auth-arch .arch-window-late { animation-delay: 500ms; }
 .auth-arch .arch-mullion { stroke: var(--accent-wash); stroke-width: 2; fill: none; }
 .auth-arch .arch-frame { fill: none; stroke: var(--accent-primary); stroke-width: 2; }
 .auth-arch .arch-frame-inner { stroke-width: 1.5; }
 .auth-arch .arch-line { stroke: var(--accent-primary); fill: none; stroke-width: 1.5; }
+.auth-arch .arch-pencil { stroke: var(--accent-primary); stroke-width: 2.5; stroke-linecap: round; fill: none; }
 .auth-arch .arch-plant { fill: var(--accent-primary); }
 .auth-arch .arch-lamp { fill: var(--accent-primary); }
 .auth-arch .arch-paper { fill: var(--bg-surface); stroke: var(--accent-primary); stroke-width: 1; }
 @keyframes archSettle {
-  0% { transform: translateY(8px); }
+  0% { transform: translateY(10px); }
   40% { transform: translateY(-3px); }
   100% { transform: translateY(0); }
 }
@@ -516,17 +526,23 @@ pre { overflow: auto; }
   55% { opacity: .55; }
   100% { opacity: .92; }
 }
-/* Headline words rise out of a mask, one at a time, on the sign-in page. */
+@keyframes lampGlowIn {
+  from { opacity: 0; }
+  to { opacity: .2; }
+}
+/* Headline words rise out of a mask, one at a time, on the sign-in page.
+   Cinematic staging: a slow 600ms rise with a 90ms gap between words. */
 .auth-intro h1 .rise-mask { display: inline-block; overflow: hidden; vertical-align: bottom; padding-block-end: .08em; margin-block-end: -.08em; padding-inline-end: .06em; margin-inline-end: -.06em; }
-.auth-intro h1 .rise-word { display: inline-block; transform: translateY(110%); animation: wordRise 400ms var(--ease-out) both; }
-.auth-intro h1 .rise-mask:nth-of-type(2) .rise-word { animation-delay: 50ms; }
-.auth-intro h1 .rise-mask:nth-of-type(3) .rise-word { animation-delay: 100ms; }
+.auth-intro h1 .rise-word { display: inline-block; transform: translateY(110%); animation: wordRise 600ms var(--ease-out) both; }
+.auth-intro h1 .rise-mask:nth-of-type(2) .rise-word { animation-delay: 90ms; }
+.auth-intro h1 .rise-mask:nth-of-type(3) .rise-word { animation-delay: 180ms; }
 @keyframes wordRise {
   from { transform: translateY(110%); }
   to { transform: translateY(0); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .auth-arch, .auth-arch .arch-window, .auth-intro h1 .rise-word { animation: none; }
+  .auth-arch, .auth-arch .arch-window, .auth-arch .arch-lamp-glow, .auth-intro h1 .rise-word { animation: none; }
+  .auth-arch .arch-lamp-glow { opacity: .2; }
   .auth-intro h1 .rise-word { transform: none; }
 }
 .overview-intro > p:not(.meta-label), .auth-intro p:not(.meta-label) { max-inline-size: 40ch; color: var(--text-secondary); }
@@ -857,13 +873,13 @@ svg.lucide { stroke-width: 1.5; }
 .readiness-sheet {
   background: var(--accent-wash);
   border: 0;
+  border-block-start: 3px double var(--accent-primary);
   border-radius: var(--radius-xl);
   box-shadow: none;
   align-content: center;
 }
 .readiness-sheet h2 { color: var(--text-primary); font-size: var(--text-md); }
 .readiness-number { color: var(--accent-primary); font-weight: 500; font-size: var(--text-4xl); }
-.score-ledger dd { font-size: var(--text-xl); }
 .history-list small { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
 .resume-page .worksheet-note {
   background: var(--accent-wash);

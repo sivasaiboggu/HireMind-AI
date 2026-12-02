@@ -9,7 +9,7 @@ interface Props {
   onOpen?: () => void;
 }
 
-/** Connect-Google-AI-key control: icon button for the desktop top bar,
+/** Connect-key control: icon button for the desktop top bar,
  *  menu row for the mobile menu. The modal portals to document.body. */
 export const GoogleAIKeyConnect: React.FC<Props> = ({ variant = 'icon', onOpen }) => {
   const [open, setOpen] = useState(false);
@@ -29,8 +29,8 @@ export const GoogleAIKeyConnect: React.FC<Props> = ({ variant = 'icon', onOpen }
           onClick={openModal}
           type="button"
           className="icon-control"
-          aria-label={connected ? 'Google AI key connected' : 'Connect Google AI key'}
-          title={connected ? 'Google AI key connected' : 'Connect Google AI key'}
+          aria-label={connected ? 'Your key is connected' : 'Connect your key'}
+          title={connected ? 'Your key is connected' : 'Connect your key'}
         >
           <KeyRound style={{ width: '18px', height: '18px' }} />
         </button>
@@ -50,15 +50,15 @@ export const GoogleAIKeyConnect: React.FC<Props> = ({ variant = 'icon', onOpen }
           }}
         >
           <KeyRound style={{ width: '24px', height: '24px' }} />
-          {connected ? 'Google AI key connected' : 'Connect Google AI key'}
+          {connected ? 'Your key is connected' : 'Connect your key'}
         </button>
       )}
 
-      <Modal isOpen={open} onClose={() => setOpen(false)} title="Connect Google AI">
+      <Modal isOpen={open} onClose={() => setOpen(false)} title="Connect your key">
         <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
           <p style={{ fontSize: 'var(--text-sm)', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-            HireMind's AI features (resume analysis, interview questions, roadmaps) run with your own free Google AI key.
-            The key is saved only in this browser and is sent only to Google when you use an AI feature.
+            Resume reviews, interview questions and study plans use your own free key from Google.
+            The key is saved only in this browser and is sent only to Google when you use one of these features.
           </p>
           <a
             href="https://aistudio.google.com/apikey"
@@ -69,7 +69,7 @@ export const GoogleAIKeyConnect: React.FC<Props> = ({ variant = 'icon', onOpen }
             Get a free key from Google AI Studio
           </a>
           <div>
-            <label htmlFor="gemini-key-input">Your Google AI key</label>
+            <label htmlFor="gemini-key-input">Your key</label>
             <input
               id="gemini-key-input"
               type="password"

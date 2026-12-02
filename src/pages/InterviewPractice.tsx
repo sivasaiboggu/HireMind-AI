@@ -1953,7 +1953,7 @@ export const InterviewPractice: React.FC = () => {
             <h4 style={{ fontSize: 'var(--text-md)', fontWeight: 600 }}>Couldn’t finish this interview</h4>
           </div>
           <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.5, whiteSpace: 'pre-line' }}>
-            {questionsError?.message || evalError?.message || 'Check your connection or Google AI key and try again.'}
+            {questionsError?.message || evalError?.message || 'Check your connection or your saved key and try again.'}
           </p>
           <Button variant="danger" onClick={handleRetry} style={{ width: 'fit-content' }}>
             Back to setup

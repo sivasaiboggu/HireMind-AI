@@ -30,7 +30,7 @@ class PageErrorBoundary extends Component<{ children: React.ReactNode }, { faile
     if (!this.state.failed) return this.props.children;
     return (
       <div className="container tool-page">
-        <PageHeading title="This page couldn’t load.">Reload HireMind to try again.</PageHeading>
+        <PageHeading title="This page couldn’t load">Reload HireMind to try again.</PageHeading>
         <div><Button onClick={() => window.location.reload()}>Reload</Button></div>
       </div>
     );
@@ -48,7 +48,7 @@ function AuthGuard({ children }: { children: React.ReactNode }) {
 function MissingPage() {
   return (
     <div className="container tool-page">
-      <PageHeading title="Page not found.">Check the address or return to your overview.</PageHeading>
+      <PageHeading title="Page not found">Check the address or return to your overview.</PageHeading>
       <div><Link to="/dashboard" className="button primary-button">Go to overview</Link></div>
     </div>
   );

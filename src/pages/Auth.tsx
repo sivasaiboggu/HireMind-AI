@@ -287,34 +287,49 @@ export const Auth: React.FC = () => {
             <li><strong>Mock interviews</strong><span>Answer by voice or text and review your feedback.</span></li>
             <li><strong>Coding practice</strong><span>Run JavaScript or Python against test cases.</span></li>
           </ul>
-          <svg className="auth-arch" viewBox="0 0 200 288" width="200" height="288" aria-hidden="true">
-            <path className="arch-room" d="M28 280 L28 104 A72 72 0 0 1 172 104 L172 280 Z" />
-            <rect className="arch-glow" x="44" y="64" width="112" height="96" rx="4" />
-            <circle className="arch-lamp-glow" cx="126" cy="168" r="16" />
+          <svg className="auth-arch" viewBox="0 0 264 380" width="264" height="380" aria-hidden="true">
+            <defs>
+              <clipPath id="auth-arch-clip">
+                <path d="M36 372 L36 140 A96 96 0 0 1 228 140 L228 372 Z" />
+              </clipPath>
+            </defs>
+            <path className="arch-room" d="M36 372 L36 140 A96 96 0 0 1 228 140 L228 372 Z" />
+            <g clipPath="url(#auth-arch-clip)">
+              <rect className="arch-sky" x="36" y="56" width="192" height="48" />
+              <circle className="arch-star" cx="92" cy="80" r="2.2" />
+              <circle className="arch-star" cx="196" cy="72" r="2.2" />
+              <circle className="arch-star" cx="150" cy="92" r="1.6" />
+              <rect className="arch-glow" x="52" y="96" width="160" height="92" rx="4" />
+            </g>
+            <circle className="arch-lamp-glow" cx="168" cy="238" r="22" />
             <g className="arch-window">
-              <rect x="56" y="80" width="36" height="56" />
-              <path className="arch-mullion" d="M74 80 V136 M56 108 H92" />
+              <rect x="64" y="104" width="40" height="68" />
+              <path className="arch-mullion" d="M84 104 V172 M64 138 H104" />
             </g>
             <g className="arch-window arch-window-late">
-              <rect x="108" y="80" width="36" height="56" />
-              <path className="arch-mullion" d="M126 80 V136 M108 108 H144" />
+              <rect x="160" y="104" width="40" height="68" />
+              <path className="arch-mullion" d="M180 104 V172 M160 138 H200" />
             </g>
-            <path className="arch-line" d="M44 200 H156 M52 200 V224 M148 200 V224" />
-            <path className="arch-lamp" d="M118 176 L134 176 L129 162 L123 162 Z" />
-            <path className="arch-line" d="M126 176 V200" />
-            <rect className="arch-paper" x="138" y="190" width="18" height="4" />
-            <rect className="arch-paper" x="140" y="195" width="16" height="4" />
-            <g className="arch-plant" transform="translate(56,152) scale(0.5)">
+            <path className="arch-line" d="M52 272 H212 M64 272 V300 M200 272 V300" />
+            <path className="arch-lamp" d="M158 230 L178 230 L172 212 L164 212 Z" />
+            <path className="arch-line" d="M168 230 V272" />
+            <rect className="arch-paper" x="186" y="258" width="22" height="5" />
+            <rect className="arch-paper" x="188" y="264" width="20" height="5" />
+            <path className="arch-pencil" d="M182 254 L206 246" />
+            <rect className="arch-paper" x="56" y="260" width="20" height="5" />
+            <rect className="arch-paper" x="58" y="266" width="18" height="5" />
+            <g className="arch-plant" transform="translate(76,216) scale(0.6)">
               <path d="M24 92 C 24 64, 24 40, 24 10" fill="none" stroke="currentColor" strokeWidth="1.5" />
               <path d="M24 64 C 15 60, 9 52, 9 43 C 17 45, 22 51, 24 58 Z" fill="currentColor" />
               <path d="M24 50 C 33 46, 39 38, 39 29 C 31 31, 26 37, 24 44 Z" fill="currentColor" />
               <path d="M24 34 C 16 30, 12 24, 12 18 C 19 20, 22 25, 24 30 Z" fill="currentColor" />
               <circle cx="24" cy="8" r="3" fill="currentColor" />
             </g>
-            <path className="arch-frame" d="M16 280 L16 100 A84 84 0 0 1 184 100 L184 280 Z" />
-            <path className="arch-frame arch-frame-inner" d="M28 280 L28 104 A72 72 0 0 1 172 104 L172 280 Z" />
-            <path className="arch-line" d="M8 280 H192" />
+            <path className="arch-frame" d="M20 372 L20 132 A112 112 0 0 1 244 132 L244 372 Z" />
+            <path className="arch-frame arch-frame-inner" d="M36 372 L36 140 A96 96 0 0 1 228 140 L228 372 Z" />
+            <path className="arch-line" d="M12 372 H252" />
           </svg>
+          <p className="auth-arch-caption">The office at the end of the day</p>
         </section>
         <section className="auth-form" aria-labelledby="auth-title">
           <header><h2 id="auth-title">{title}</h2><p>{description}</p></header>

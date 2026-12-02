@@ -109,7 +109,7 @@ export function SetupForm({ onGenerate, loading }: SetupFormProps) {
           </select>
         </label>
       </div>
-      <label className="check-line"><input type="checkbox" checked={videoMode} onChange={(event) => setVideoMode(event.target.checked)} /> Show and hear the simulated interviewer</label>
+      <label className="check-line"><input type="checkbox" checked={videoMode} onChange={(event) => setVideoMode(event.target.checked)} /> Show and hear the interviewer</label>
       <Button type="submit" loading={loading} disabled={!role.trim()}>Set up interview <ArrowRight size={16} aria-hidden="true" /></Button>
     </form>
   );

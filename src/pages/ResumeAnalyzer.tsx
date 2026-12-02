@@ -248,8 +248,8 @@ export const ResumeAnalyzer: React.FC = () => {
               <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
                 <strong style={{ color: 'var(--text-primary)' }}>Local resume check.</strong>{' '}
                 {auditReason === 'credits'
-                  ? 'You’re out of credits. This review checked keywords, sections, numbers, and formatting in your browser. To get rewrites and section feedback, open Account and refill your credits.'
-                  : 'This review checked keywords, sections, numbers, and formatting in your browser. Connect a Google AI key for rewrites and section feedback.'}
+                  ? 'You’re out of credits. This check ran on your own copy, looking at keywords, sections, numbers and formatting. To get rewritten lines and fuller notes, open Account and refill your credits.'
+                  : 'This check ran on your own copy, looking at keywords, sections, numbers and formatting. Connect a key if you want rewritten lines and fuller notes.'}
               </p>
             </Card>
           )}
