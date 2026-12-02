@@ -146,6 +146,7 @@ export const Auth: React.FC = () => {
 
       if (error) throw error;
 
+      setOtpType(otpSent && otpType === 'signup' ? 'signup' : 'email');
       setOtpSent(true);
       setCountdown(60);
       addToast('success', 'We sent a six-digit code to your email.');
@@ -161,6 +162,11 @@ export const Auth: React.FC = () => {
   const handleVerifyOtp = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
+    const token = otpCode.join('');
+    if (!/^\\d{6}$/.test(token)) {
+      setErrorMsg('Enter all six digits of your verification code.');
+      return;
+    }
     setLoading(true);
 
     if (!supabase) {
@@ -204,26 +210,35 @@ export const Auth: React.FC = () => {
     }
   };
 
+  // Keep the code in six predictable slots. A mobile keyboard can send
+  // multiple digits in one input event, so distribute them instead of
+  // silently dropping the paste or autofill.
   const handleOtpChange = (element: HTMLInputElement, index: number) => {
-    const val = element.value;
-    if (!/^\d?$/.test(val)) return; // only allow numbers
-
+    const digits = element.value.replace(/\D/g, '').slice(0, 6 - index);
+    if (!digits && element.value !== '') return;
     const nextCode = [...otpCode];
-    nextCode[index] = val.substring(val.length - 1); // Keep only the last character
-    setOtpCode(nextCode);
-
-    // Auto-focus next input
-    if (val && index < 5 && inputRefs.current[index + 1]) {
-      inputRefs.current[index + 1]?.focus();
+    if (!digits) {
+      nextCode[index] = '';
+    } else {
+      digits.split('').forEach((digit, offset) => { nextCode[index + offset] = digit; });
     }
+    setOtpCode(nextCode);
+    if (digits) inputRefs.current[Math.min(index + digits.length, 5)]?.focus();
   };
 
   const handleOtpKeyDown = (e: React.KeyboardEvent<HTMLInputElement>, index: number) => {
-    if (e.key === 'Backspace') {
-      if (!otpCode[index] && index > 0 && inputRefs.current[index - 1]) {
-        // Focus previous input on backspace if current field is empty
-        inputRefs.current[index - 1]?.focus();
-      }
+    if (e.key === 'Backspace' && !otpCode[index] && index > 0) {
+      e.preventDefault();
+      const nextCode = [...otpCode];
+      nextCode[index - 1] = '';
+      setOtpCode(nextCode);
+      inputRefs.current[index - 1]?.focus();
+    } else if (e.key === 'ArrowLeft' && index > 0) {
+      e.preventDefault();
+      inputRefs.current[index - 1]?.focus();
+    } else if (e.key === 'ArrowRight' && index < 5) {
+      e.preventDefault();
+      inputRefs.current[index + 1]?.focus();
     }
   };
 
@@ -231,7 +246,7 @@ export const Auth: React.FC = () => {
     e.preventDefault();
     const pastedData = e.clipboardData.getData('text');
     if (pastedData.length === 6 && /^\d+$/.test(pastedData)) {
-      const chars = pastedData.split('');
+      const chars = pastedData.trim().split('');
       setOtpCode(chars);
       inputRefs.current[5]?.focus();
     }
@@ -293,7 +308,7 @@ export const Auth: React.FC = () => {
           </section>
           <section className="auth-form" aria-labelledby="auth-title">
           <header><h2 id="auth-title">{title}</h2><p>{description}</p></header>
-          {errorMsg && <p role="alert" className="error-text">{errorMsg}</p>}
+          {errorMsg && <p id="auth-otp-error" role="alert" className="error-text">{errorMsg}</p>}
           {hasSupabaseConfig && !otpSent && (
             <div className="auth-options">
               <Button variant="ghost" onClick={() => handleSocialLogin('google')}>Google</Button>
@@ -302,7 +317,7 @@ export const Auth: React.FC = () => {
           )}
           {hasSupabaseConfig && (otpSent ? (
             <form className="form-stack" onSubmit={handleVerifyOtp}>
-              <fieldset className="otp-field">
+              <fieldset className="otp-field" aria-describedby={errorMsg ? 'auth-otp-error' : undefined}>
                 <legend>Verification code</legend>
                 <div className="otp-inputs">
                   {otpCode.map((digit, index) => (
@@ -310,13 +325,14 @@ export const Auth: React.FC = () => {
                       key={index}
                       type="text"
                       aria-label={`Digit ${index + 1}`}
-                      maxLength={1}
+                      maxLength={6}
                       value={digit}
                       ref={(element) => { inputRefs.current[index] = element; }}
                       onChange={(event) => handleOtpChange(event.currentTarget, index)}
                       onKeyDown={(event) => handleOtpKeyDown(event, index)}
                       onPaste={handleOtpPaste}
                       inputMode="numeric"
+                      pattern="[0-9]*"
                       autoComplete={index === 0 ? 'one-time-code' : 'off'}
                       autoFocus={index === 0}
                     />
