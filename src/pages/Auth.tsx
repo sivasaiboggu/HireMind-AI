@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useAppStore } from '../store/appStore';
 import { supabase, hasSupabaseConfig } from '../services/supabase';
 import { ArrowRight, Eye, EyeOff } from 'lucide-react';
@@ -6,10 +6,7 @@ import { z } from 'zod/mini';
 import { Brand } from '../components/layout/Brand';
 import { ThemeControl } from '../components/layout/TopBar';
 import { Button } from '../components/ui/Button';
-import { DeskLinesCanvas, DeskLinesControls, loadLineSettings, type DeskLinesSettings } from '../components/landing/DeskLines';
-import { DuskArch } from '../components/landing/DuskArch';
-
-const LampStory = lazy(() => import('../components/landing/LampStory').then(({ LampStory }) => ({ default: LampStory })));
+import { MarkedSheet } from '../components/landing/MarkedSheet';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { navigation } from '../components/layout/navigation';
 
@@ -40,7 +37,6 @@ export const Auth: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [countdown, setCountdown] = useState(0);
-  const [lineSettings, setLineSettings] = useState<DeskLinesSettings>(() => loadLineSettings());
 
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
@@ -281,14 +277,13 @@ export const Auth: React.FC = () => {
         <ThemeControl />
       </header>
       <main className="auth-hero page-enter">
-        <DeskLinesCanvas settings={lineSettings} />
-        <DuskArch className="auth-dusk" />
+        <MarkedSheet className="auth-marked" />
         <div className="auth-hero-body">
           <section className="auth-intro">
             <div>
               <h1><span className="rise-mask"><span className="rise-word">Hire</span></span>{' '}<span className="rise-mask"><span className="rise-word">and</span></span>{' '}<span className="rise-mask"><span className="rise-word"><em>prepare</em></span></span></h1>
               <p>Track candidates and schedule interviews. When you’re applying for a role yourself, review your resume and practise your answers.</p>
-              <p className="auth-caption">The office at the end of the day</p>
+              <p className="auth-caption">The resume, marked up and ready</p>
             </div>
           </section>
           <section className="auth-form" aria-labelledby="auth-title">
@@ -380,9 +375,7 @@ export const Auth: React.FC = () => {
           <li><span className="auth-ledger-num" aria-hidden="true">03</span><strong>Mock interviews</strong><span>Answer by voice or text and review your feedback.</span></li>
           <li><span className="auth-ledger-num" aria-hidden="true">04</span><strong>Coding practice</strong><span>Run JavaScript or Python against test cases.</span></li>
         </ol>
-        <DeskLinesControls settings={lineSettings} onChange={setLineSettings} />
       </main>
-      <Suspense fallback={null}><LampStory /></Suspense>
       <footer className="auth-footer"><a href="#/privacy">Privacy and data</a><span aria-hidden="true"> · </span><a href="#/about">About HireMind</a></footer>
     </div>
   );

@@ -89,3 +89,45 @@ never follows the light theme; unifying it is a separate job. The
 local audit still counts keywords as fully covered when no job
 description is given, and says so in the breakdown — the score is
 honest about what it did not check.
+
+## Wave 11 — the marked-up resume (5 Dec 2026)
+
+**Signature idea.** The resume marked up by hand: off-white paper,
+ink, and one pink marker line under the number that matters. The
+sign-in hero is a coded SVG sheet with ruled lines, three marker
+ticks down the margin, one circled line, and a margin note that reads
+"strong opening". The marker strokes draw once on load and then stay
+still. No photo in this wave; the sheet is the hero.
+
+**References.** getshipframe.com: plain direct copy, one accent,
+numbered steps, before/after compare, no decoration for its own sake.
+60fps.design: motion only on state change, quick settling card moves,
+nothing looping. godly.website and supply.madebyoversight.com:
+restraint and density, borrow the calm, not the chrome. scrolltide.co:
+the kept Scrolltide skill, used where its sections fit. The About
+page carries no scroll film in this wave.
+
+**What changed.** Wave 8's forest green and Fraunces are gone, and
+the coded dusk wall, DeskLines, DuskArch and LampStory are deleted.
+Mona Sans for words (variable woff2, latin + latin-ext + italic,
+embedded locally), IBM Plex Mono for figures and code (the
+plex-mono-latin.woff2 already in the repo, now actually loaded).
+Buttons 8px, panels 14px, tags pill. One curve,
+cubic-bezier(0.22, 1, 0.36, 1); marker strokes draw once, headline
+rises word at a time, feedback 120ms, nothing loops. Palette is
+one pink: marker #D0106F as decoration only, text accent #A30D57
+light / #F76FAE dark, wash #FBE9F1 light / #3A1E2B dark, paper
+#F7F7F5, ink #111111. All 47+2 contrast pairs per theme pass WCAG
+AA, enforced by tests/design-tokens.test.cjs. The readiness sheet is
+white with a pink number and a marker stroke under it; the score
+ledger and stage counts use the mono face so Mona Sans's slashed
+zero never reads as a mistake. The margin note hides below 640px,
+where it would be unreadable.
+
+**Contrast table** (WCAG, on --bg-base; AA bar 4.5:1). Light:
+accent-primary on bg-base 7.11:1, on-accent 7.63:1. Dark: accent on
+bg 6.79:1.
+
+**Deliberate non-changes.** Stack, backend logic and every flow
+untouched; UI polish only. The seeded resume scores (70 ATS, 67
+overall) are unchanged. Body stays 14px with 1.6 line height.

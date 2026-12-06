@@ -287,11 +287,11 @@
   .pipeline-stage { padding-inline: var(--space-6); }
 }
 
-/* Wave 8 rework: the hiring pipeline as a route. The five stages sit
+/* Wave 11 rework: the hiring pipeline as a route. The five stages sit
    on one drawn line, each a node on it, the selected stage lit. The
    register is a ledger, not a box: a double rule on top, no frame,
-   forest circled initials. The agenda is a diary page in sepia, and
-   the ranking panel is a shortlist sheet in mint. */
+   pink circled initials. The agenda is a diary page in pink wash, and
+   the ranking panel is a shortlist sheet in pink. */
 .pipeline-stages { position: relative; background: transparent; border: 0; border-radius: 0; }
 .pipeline-stages::before { content: ""; position: absolute; inset-inline: 0; inset-block-start: 9px; block-size: 2px; background: var(--border-subtle); }
 .pipeline-stage + .pipeline-stage { border-inline-start: 0; }

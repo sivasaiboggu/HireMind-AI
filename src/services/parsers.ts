@@ -76,7 +76,7 @@ export function sanitizeResumeAnalysis(data: any): ResumeAnalysis {
 
   // Normalize checklist guidelines and pass/warn/fail indicators. A single
   // section with a missing or out-of-range score degrades to unscored
-  // instead of discarding the whole AI analysis — the rest of the audit is
+  // instead of discarding the whole AI analysis, the rest of the audit is
   // still usable, and the gap is labelled rather than hidden.
   const sections = Array.isArray(data.sections)
     ? data.sections.map((s: any) => {
@@ -89,7 +89,7 @@ export function sanitizeResumeAnalysis(data: any): ResumeAnalysis {
             name,
             score: 0,
             status: 'warn' as const,
-            feedback: ['This section could not be scored — the AI response was incomplete.'],
+            feedback: ['This section could not be scored, the AI response was incomplete.'],
           };
         }
         return {
@@ -222,7 +222,7 @@ export function sanitizeRoadmap(data: any): Roadmap {
         id: String(p?.id || `phase-${pIdx}`),
         title: String(p?.title || `Phase ${pIdx + 1}`),
         weeks: String(p?.weeks || ''),
-        color: String(p?.color || '#1E4D3B'),
+        color: String(p?.color || '#A30D57'),
         topics: Array.isArray(p?.topics)
           ? p.topics.map((t: any, tIdx: number) => ({
               id: String(t?.id || `topic-${pIdx}-${tIdx}`),

@@ -1,4 +1,4 @@
-/* Hallmark · shape: app screen · genre: desk · theme: hiring manager's desk (by request) · nav: masthead + bottom tabs · signature: readiness sheet and index cards · states: loading, empty, error, filled
+/* Hallmark · shape: app screen · genre: marked sheet · theme: a resume marked up in pink (by request) · nav: masthead + bottom tabs · signature: readiness sheet and the marker stroke · states: loading, empty, error, filled
  * axes: type, rules, space · contrast: pass · v3.0.0 */
 @import "./tailwind-theme.css";
 
@@ -6,37 +6,37 @@
   --text-editorial: clamp(2.5rem, 1.9rem + 2.6vw, 4rem);
   --text-editorial-section: clamp(1.5rem, 1.3rem + .8vw, 1.875rem);
   --measure-editorial: 55ch;
-  --neutral-01: #1D1A17;
-  --neutral-01: oklch(0.220098 0.007422 67.427);
-  --neutral-02: #2A2620;
-  --neutral-02: oklch(0.270891 0.012303 78.076);
-  --neutral-03: #37322A;
-  --neutral-03: oklch(0.319716 0.015483 79.612);
-  --neutral-04: #453E33;
-  --neutral-04: oklch(0.367522 0.020572 79.119);
-  --neutral-05: #57503F;
-  --neutral-05: oklch(0.433030 0.028248 88.288);
-  --neutral-06: #6E675E;
-  --neutral-06: oklch(0.517481 0.016446 74.286);
-  --neutral-07: #857C6C;
-  --neutral-07: oklch(0.589747 0.026060 82.060);
-  --neutral-08: #A39A87;
-  --neutral-08: oklch(0.688619 0.028990 85.667);
-  --neutral-09: #C4BBA6;
-  --neutral-09: oklch(0.793768 0.030591 87.561);
-  --neutral-10: #D8D0BC;
-  --neutral-10: oklch(0.858631 0.028432 88.765);
-  --neutral-11: #EFEAE0;
-  --neutral-11: oklch(0.938200 0.014394 84.584);
-  --neutral-12: #FAF7F2;
-  --neutral-12: oklch(0.977060 0.007366 80.721);
+  --neutral-01: #111111;
+  --neutral-01: oklch(0.177638 0.000000 89.875563);
+  --neutral-02: #1E1E1C;
+  --neutral-02: oklch(0.234255 0.003760 106.686340);
+  --neutral-03: #2C2C29;
+  --neutral-03: oklch(0.292032 0.005334 106.725340);
+  --neutral-04: #3A3A36;
+  --neutral-04: oklch(0.347063 0.006808 106.749104);
+  --neutral-05: #555550;
+  --neutral-05: oklch(0.447890 0.007990 106.717833);
+  --neutral-06: #666662;
+  --neutral-06: oklch(0.508991 0.006202 106.617878);
+  --neutral-07: #7C7C76;
+  --neutral-07: oklch(0.584462 0.008978 106.674134);
+  --neutral-08: #9C9C94;
+  --neutral-08: oklch(0.690384 0.011478 106.696446);
+  --neutral-09: #BFBFB7;
+  --neutral-09: oklch(0.802367 0.011065 106.646337);
+  --neutral-10: #D8D8D0;
+  --neutral-10: oklch(0.879994 0.010818 106.619781);
+  --neutral-11: #EBEBE8;
+  --neutral-11: oklch(0.939229 0.004001 106.476237);
+  --neutral-12: #F7F7F5;
+  --neutral-12: oklch(0.975582 0.002643 106.448271);
   --overlay: rgb(29 26 23 / .68);
   --shadow-ink: rgb(29 26 23 / .16);
-  --font-body: "Fraunces", Georgia, serif;
-  --font-editorial: "Fraunces", Georgia, serif;
-  --font-display: "Fraunces", Georgia, serif;
-  --font-numeric: "Fraunces", Georgia, serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-body: "Mona Sans", system-ui, sans-serif;
+  --font-editorial: "Mona Sans", system-ui, sans-serif;
+  --font-display: "Mona Sans", system-ui, sans-serif;
+  --font-numeric: "IBM Plex Mono", ui-monospace, monospace;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --text-xs: 0.8125rem;
   --text-sm: 0.9375rem;
   --text-base: 1.0625rem;
@@ -57,7 +57,7 @@
   --space-16: 64px;
   --radius-sm: 4px;
   --radius-md: 8px;
-  --radius-lg: 12px;
+  --radius-lg: 14px;
   --radius-xl: 16px;
   --topbar-height: 64px;
   /* Motion identity: one easing curve for everything, three durations,
@@ -76,94 +76,98 @@
   --border-danger: var(--accent-danger);
 
   color-scheme: light;
-  --bg-base: #FAF7F2;
-  --bg-base: oklch(0.977060 0.007366 80.721);
+  --bg-base: #F7F7F5;
+  --bg-base: oklch(0.975582 0.002643 106.448271);
   --bg-surface: #FFFFFF;
-  --bg-surface: oklch(1.000000 0.000000 89.876);
-  --bg-elevated: #EFEAE0;
-  --bg-elevated: oklch(0.938200 0.014394 84.584);
-  --bg-hover: #EEE8DB;
-  --bg-hover: oklch(0.932153 0.018507 86.149);
-  --text-primary: #1D1A17;
-  --text-primary: oklch(0.220098 0.007422 67.427);
-  --text-secondary: #57503F;
-  --text-secondary: oklch(0.433030 0.028248 88.288);
-  --text-muted: #6E675E;
-  --text-muted: oklch(0.517481 0.016446 74.286);
-  --border-subtle: #E4DDD2;
-  --border-subtle: oklch(0.900053 0.016689 79.347);
-  --border-active: #8A8172;
-  --border-active: oklch(0.606895 0.024604 80.617);
-  --accent-primary: #1E4D3B;
-  --accent-primary: oklch(0.381809 0.060397 165.441);
-  --accent-strong: #153627;
-  --accent-strong: oklch(0.302950 0.047876 161.880);
-  --accent-wash: #E2ECE6;
-  --accent-wash: oklch(0.933862 0.013306 159.904);
-  --on-accent: #FAF7F2;
-  --on-accent: oklch(0.977060 0.007366 80.721);
+  --bg-surface: oklch(1.000000 0.000000 89.875563);
+  --bg-elevated: #EBEBE8;
+  --bg-elevated: oklch(0.939229 0.004001 106.476237);
+  --bg-hover: #E3E3DE;
+  --bg-hover: oklch(0.914429 0.006707 106.531407);
+  --text-primary: #111111;
+  --text-primary: oklch(0.177638 0.000000 89.875563);
+  --text-secondary: #555550;
+  --text-secondary: oklch(0.447890 0.007990 106.717833);
+  --text-muted: #5F5F5A;
+  --text-muted: oklch(0.483880 0.007841 106.689033);
+  --border-subtle: #DDDDD8;
+  --border-subtle: oklch(0.896138 0.006740 106.534756);
+  --border-active: #6E6E68;
+  --border-active: oklch(0.536349 0.009168 106.704691);
+  --accent-primary: #A30D57;
+  --accent-primary: oklch(0.468357 0.183244 359.529702);
+  --accent-strong: #7E0A44;
+  --accent-strong: oklch(0.390106 0.151255 358.441567);
+  --accent-mark: #D0106F;
+  --accent-mark: oklch(0.559613 0.220723 0.010134);
+  --accent-wash: #FBE9F1;
+  --accent-wash: oklch(0.950601 0.022111 348.747485);
+  --on-accent: #FFFFFF;
+  --on-accent: oklch(1.000000 0.000000 89.875563);
   --accent-danger: #9E2B1E;
-  --accent-danger: oklch(0.467530 0.153270 30.183);
-  --accent-secondary: #1D1A17;
-  --accent-secondary: oklch(0.220098 0.007422 67.427);
+  --accent-danger: oklch(0.467530 0.153270 30.183065);
+  --accent-secondary: #111111;
+  --accent-secondary: oklch(0.177638 0.000000 89.875563);
   --accent-warning: #7C4A12;
-  --accent-warning: oklch(0.458055 0.095171 63.157);
-  --accent-success: #1E4D3B;
-  --accent-success: oklch(0.381809 0.060397 165.441);
-  --sepia-wash: #F1E9D8;
-  --sepia-ink: #5C4A2E;
-  --header-bg: #FAF7F2;
-  --header-bg: oklch(0.977060 0.007366 80.721);
+  --accent-warning: oklch(0.458055 0.095171 63.156572);
+  --accent-success: #1F6B3A;
+  --accent-success: oklch(0.468853 0.107565 151.362255);
+  --sepia-wash: #FBE9F1;
+  --sepia-ink: #8F0B4C;
+  --header-bg: #F7F7F5;
+  --header-bg: oklch(0.975582 0.002643 106.448271);
   --panel-bg: #FFFFFF;
-  --panel-bg: oklch(1.000000 0.000000 89.876);
-  --collapse-bg: #EFEAE0;
-  --collapse-bg: oklch(0.938200 0.014394 84.584);
+  --panel-bg: oklch(1.000000 0.000000 89.875563);
+  --collapse-bg: #EBEBE8;
+  --collapse-bg: oklch(0.939229 0.004001 106.476237);
 }
 
 [data-theme='dark'] {
   color-scheme: dark;
-  --bg-base: #211D18;
-  --bg-base: oklch(0.233517 0.011190 73.376);
-  --bg-surface: #2B2620;
-  --bg-surface: oklch(0.272042 0.013100 72.277);
-  --bg-elevated: #372F26;
-  --bg-elevated: oklch(0.310934 0.019361 70.314);
-  --bg-hover: #453B2D;
-  --bg-hover: oklch(0.358565 0.026878 75.999);
-  --text-primary: #F4EEE3;
-  --text-primary: oklch(0.950787 0.015990 82.792);
-  --text-secondary: #CFC4B0;
-  --text-secondary: oklch(0.823903 0.029947 82.582);
-  --text-muted: #B3A78F;
-  --text-muted: oklch(0.732068 0.036210 84.564);
-  --border-subtle: #463D30;
-  --border-subtle: oklch(0.365345 0.024722 76.902);
-  --border-active: #9C9080;
-  --border-active: oklch(0.659318 0.027148 75.143);
-  --accent-primary: #8FBFA9;
-  --accent-primary: oklch(0.764288 0.059777 164.995);
-  --accent-strong: #A9D2BC;
-  --accent-strong: oklch(0.828168 0.053051 161.557);
-  --accent-wash: #26382E;
-  --accent-wash: oklch(0.321565 0.029440 159.855);
-  --on-accent: #1D1A17;
-  --on-accent: oklch(0.220098 0.007422 67.427);
+  --bg-base: #171514;
+  --bg-base: oklch(0.197671 0.003792 48.522985);
+  --bg-surface: #201D1B;
+  --bg-surface: oklch(0.233376 0.006006 56.079075);
+  --bg-elevated: #2B2724;
+  --bg-elevated: oklch(0.275998 0.008069 59.330357);
+  --bg-hover: #38332E;
+  --bg-hover: oklch(0.324596 0.011224 67.415491);
+  --text-primary: #F7F7F5;
+  --text-primary: oklch(0.975582 0.002643 106.448271);
+  --text-secondary: #CFCAC0;
+  --text-secondary: oklch(0.840217 0.014784 84.586877);
+  --text-muted: #A9A39A;
+  --text-muted: oklch(0.717892 0.014593 78.235367);
+  --border-subtle: #3A352F;
+  --border-subtle: oklch(0.332123 0.012500 72.399944);
+  --border-active: #8A8478;
+  --border-active: oklch(0.615063 0.019078 84.592718);
+  --accent-primary: #F76FAE;
+  --accent-primary: oklch(0.722671 0.178490 353.515984);
+  --accent-strong: #F77BB1;
+  --accent-strong: oklch(0.739749 0.161788 354.368151);
+  --accent-mark: #F2549B;
+  --accent-mark: oklch(0.677620 0.203024 356.237243);
+  --accent-wash: #3A1E2B;
+  --accent-wash: oklch(0.277753 0.047718 351.367983);
+  --on-accent: #171514;
+  --on-accent: oklch(0.197671 0.003792 48.522985);
   --accent-danger: #F0A297;
-  --accent-danger: oklch(0.785771 0.094907 28.245);
-  --accent-secondary: #F4EEE3;
-  --accent-secondary: oklch(0.950787 0.015990 82.792);
+  --accent-danger: oklch(0.785771 0.094907 28.244632);
+  --accent-secondary: #F7F7F5;
+  --accent-secondary: oklch(0.975582 0.002643 106.448271);
   --accent-warning: #D9B36A;
-  --accent-warning: oklch(0.784967 0.101744 82.633);
-  --accent-success: #8FBFA9;
-  --accent-success: oklch(0.764288 0.059777 164.995);
-  --sepia-wash: #2E2820;
-  --sepia-ink: #C9B48A;
-  --header-bg: #2B2620;
-  --header-bg: oklch(0.272042 0.013100 72.277);
-  --panel-bg: #2B2620;
-  --panel-bg: oklch(0.272042 0.013100 72.277);
-  --collapse-bg: #372F26;
-  --collapse-bg: oklch(0.310934 0.019361 70.314);
+  --accent-warning: oklch(0.784967 0.101744 82.633047);
+  --accent-success: #7CC79A;
+  --accent-success: oklch(0.768243 0.099460 156.768151);
+  --sepia-wash: #3A1E2B;
+  --sepia-ink: #F77BB1;
+  --header-bg: #201D1B;
+  --header-bg: oklch(0.233376 0.006006 56.079075);
+  --panel-bg: #201D1B;
+  --panel-bg: oklch(0.233376 0.006006 56.079075);
+  --collapse-bg: #2B2724;
+  --collapse-bg: oklch(0.275998 0.008069 59.330357);
 }
 
 /* Tailwind-style utilities used by QuizPractice. No Tailwind is configured,
@@ -331,7 +335,7 @@ pre, code, kbd { font-family: var(--font-mono); }
 pre { overflow: auto; }
 ::selection { background: var(--accent-primary); color: var(--on-accent); }
 :focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 3px; }
-.numeric { font-variant-numeric: tabular-nums; }
+.numeric { font-family: var(--font-numeric); font-variant-numeric: tabular-nums; }
 .error-text { color: var(--accent-danger); }
 .muted { color: var(--text-secondary); }
 .text-cyan { color: var(--accent-primary); }
@@ -355,9 +359,9 @@ pre { overflow: auto; }
   justify-content: center;
   gap: var(--space-2);
   border: 1px solid transparent;
-  /* Pill buttons, 36px radius, per the look sheet. Icon controls and
-     search controls keep the 8px control radius. */
-  border-radius: 36px;
+  /* Buttons are 8px blocks, per the look sheet. Icon controls and
+     search controls keep the same 8px control radius. */
+  border-radius: var(--radius-md);
   color: var(--text-primary);
   text-decoration: none;
   transition: transform 180ms var(--spring);
@@ -453,7 +457,7 @@ pre { overflow: auto; }
 }
 @media (min-width: 1050px) {
   .workspace-topbar { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
-  /* Real Fraunces runs wider than the Georgia fallback, so the centred nav
+  /* Mona Sans runs wider than the system-ui fallback, so the centred nav
      reaches the search control at 1440px. Narrower link padding gives the
      nav room without touching the controls. */
   .masthead-nav a { padding-inline: var(--space-2); }
@@ -489,47 +493,32 @@ pre { overflow: auto; }
 .dashboard { display: grid; gap: var(--space-8); }
 .overview-lead { display: grid; gap: var(--space-6); align-items: end; }
 .overview-intro h1, .auth-intro h1 { font-size: var(--text-5xl); font-weight: 500; line-height: 1.02; letter-spacing: -.03em; margin-block: var(--space-4); }
-/* The one italic accent word in a headline, in the forest accent. */
+/* The one italic accent word in a headline, in the marker pink. */
 .overview-intro h1 em, .auth-intro h1 em { font-style: italic; color: var(--accent-primary); }
-/* The dusk wall on the sign-in page and behind the lamp story: one
-   wide band holding a lamplit room at dusk, drawn in code. A sky band
-   with stars and a moon edge, three arched windows with mullions, a
-   desk with a lamp, papers and a pencil, and the sprig as the desk
-   plant. The windows flicker softly and then stay lit, the lamp glow
-   fades in once, and the whole band settles after one gentle rise.
-   The drama is slow staging on one curve, not speed. */
-.auth-dusk { display: block; inline-size: 100%; block-size: auto; animation: duskSettle 2800ms var(--ease-out) both; }
-.dusk-room { fill: var(--accent-wash); }
-.dusk-sky { fill: var(--sepia-wash); }
-.dusk-star { fill: var(--accent-primary); opacity: .8; }
-.dusk-moon { fill: #F4EEE3; }
-.dusk-moon-cut { fill: var(--sepia-wash); }
-.dusk-window { fill: #D9B36A; opacity: .95; animation: windowFlicker 2000ms var(--ease-out) both; }
-.dusk-window-late { animation-delay: 500ms; }
-.dusk-mullion { stroke: var(--accent-primary); stroke-width: 2.5; fill: none; }
-.dusk-frame { fill: none; stroke: var(--accent-primary); stroke-width: 2; }
-.dusk-spill { fill: var(--accent-warning); opacity: .14; }
-.dusk-lamp-glow { fill: var(--accent-warning); opacity: .2; animation: lampGlowIn 2000ms var(--ease-out) 400ms both; }
-.dusk-lamp { fill: var(--accent-primary); }
-.dusk-line { stroke: var(--accent-primary); fill: none; stroke-width: 1.5; }
-.dusk-pencil { stroke: var(--accent-primary); stroke-width: 2.5; stroke-linecap: round; fill: none; }
-.dusk-plant { fill: var(--accent-primary); }
-.dusk-paper { fill: var(--bg-surface); stroke: var(--accent-primary); stroke-width: 1; }
-@keyframes duskSettle {
-  0% { transform: translateY(10px); }
-  40% { transform: translateY(-3px); }
-  100% { transform: translateY(0); }
+/* The marked sheet on the sign-in page and the About page: a resume
+   sheet marked up in pink, drawn in code. Ruled lines for the resume,
+   a circled score, marker ticks down the margin, and one margin note.
+   The marker strokes draw themselves once on load, then stay still. */
+.auth-marked { display: block; inline-size: 100%; block-size: auto; }
+.mark-sheet { fill: var(--bg-surface); stroke: var(--border-active); stroke-width: 1; }
+.mark-rule { stroke: var(--border-subtle); stroke-width: 1; }
+.mark-rule-strong { stroke: var(--border-active); stroke-width: 1.5; }
+.mark-tick { stroke: var(--accent-mark); stroke-width: 3; stroke-linecap: round; fill: none; }
+.mark-circle { stroke: var(--accent-mark); stroke-width: 3; fill: none; }
+.mark-note { fill: var(--accent-primary); font-family: var(--font-body); font-size: 15px; font-weight: 600; }
+.mark-score { fill: var(--text-primary); font-family: var(--font-display); font-size: 44px; font-weight: 700; }
+.mark-label { fill: var(--text-secondary); font-family: var(--font-body); font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+.mark-draw { stroke-dasharray: 40; stroke-dashoffset: 40; animation: markDraw 500ms var(--ease-out) both; }
+.mark-circle { stroke-dasharray: 260; stroke-dashoffset: 260; animation: markDraw 700ms var(--ease-out) both; }
+.mark-line { stroke-dasharray: 120; stroke-dashoffset: 120; animation: markDraw 600ms var(--ease-out) both; }
+.mark-draw-late { animation-delay: 250ms; }
+@keyframes markDraw {
+  to { stroke-dashoffset: 0; }
 }
-@keyframes windowFlicker {
-  0% { opacity: .35; }
-  30% { opacity: .9; }
-  55% { opacity: .55; }
-  100% { opacity: .92; }
-}
-@keyframes lampGlowIn {
-  from { opacity: 0; }
-  to { opacity: .2; }
-}
+/* The marker stroke under the number that matters on each screen: a
+   hand-drawn pink line that draws itself once, then stays still. */
+.marker-stroke { display: block; inline-size: 100%; block-size: 10px; }
+.marker-stroke path { stroke: var(--accent-mark); stroke-width: 4; fill: none; stroke-linecap: round; stroke-dasharray: 130; stroke-dashoffset: 130; animation: markDraw 600ms var(--ease-out) both; }
 /* Headline words rise out of a mask, one at a time, on the sign-in page.
    Cinematic staging: a slow 600ms rise with a 90ms gap between words. */
 .auth-intro h1 .rise-mask { display: inline-block; overflow: hidden; vertical-align: bottom; padding-block-end: .08em; margin-block-end: -.08em; padding-inline-end: .06em; margin-inline-end: -.06em; }
@@ -541,9 +530,11 @@ pre { overflow: auto; }
   to { transform: translateY(0); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .auth-dusk, .auth-dusk .dusk-window, .auth-dusk .dusk-lamp-glow, .auth-intro h1 .rise-word { animation: none; }
-  .auth-dusk .dusk-lamp-glow { opacity: .2; }
-  .auth-intro h1 .rise-word { transform: none; }
+  .auth-intro h1 .rise-word { animation: none; transform: none; }
+  .mark-draw, .mark-draw-late, .mark-circle, .mark-line, .marker-stroke path { animation: none; stroke-dashoffset: 0; }
+}
+@media (max-width: 640px) {
+  .mark-note-group { display: none; }
 }
 .overview-intro > p:not(.meta-label), .auth-intro p:not(.meta-label) { max-inline-size: 40ch; color: var(--text-secondary); }
 .overview-intro > .button { margin-block-start: 20px; }
@@ -558,6 +549,9 @@ pre { overflow: auto; }
 }
 .sheet-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); color: var(--accent-primary); }
 .readiness-number { font-size: clamp(3rem, 2rem + 2vw, 4.25rem); letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.readiness-figure { display: inline-block; }
+.readiness-figure .marker-stroke { inline-size: 100%; }
+.review-score:first-child .marker-stroke { max-inline-size: 170px; }
 .readiness-number small { font-size: .45em; margin-inline-start: var(--space-1); }
 .readiness-track { display: flex; block-size: 4px; background: var(--bg-hover); }
 .readiness-track span { inline-size: 100%; background: var(--accent-primary); transform: scaleX(var(--progress, 0)); transform-origin: left; transition: transform 340ms var(--spring); }
@@ -653,10 +647,10 @@ pre { overflow: auto; }
 .auth-page { min-block-size: 100dvh; }
 .auth-header, .auth-footer, .auth-hero { inline-size: min(100%, 1200px); margin-inline: auto; padding-inline: var(--space-4); }
 .auth-header { min-block-size: var(--topbar-height); display: flex; align-items: center; justify-content: space-between; border-block-end: 1px solid var(--border-subtle); }
-/* The sign-in hero: a full-width dusk wall on top, then the headline
+/* The sign-in hero: a full-width marked sheet on top, then the headline
    and the sign-in sheet on the paper below it, then the four jobs as
-   a numbered ledger. One screen holds the wall, the headline and the
-   top of the sheet; the ledger follows. */
+   a numbered ledger. One screen holds the sheet, the headline and the
+   top of the sign-in form; the ledger follows. */
 .auth-hero { position: relative; display: grid; gap: var(--space-8); padding-block: 0 var(--space-12); }
 .auth-hero-body { display: grid; gap: var(--space-8); padding-block-start: var(--space-8); }
 .auth-intro { display: grid; align-content: center; gap: var(--space-4); }
@@ -684,8 +678,7 @@ pre { overflow: auto; }
 .guest-option p { margin-block-start: var(--space-2); font-size: var(--text-sm); }
 .otp-inputs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-1); margin-block-start: var(--space-2); }
 .otp-inputs input { padding-inline: 0 !important; text-align: center; }
-/* Antique sepia editorial footer: a double rule over a sepia wash, the
-   colophon of the paper desk. Landing and footer chrome only. */
+/* Pink wash footer: a double rule over a pink wash. Landing and footer chrome only. */
 .auth-footer { padding-block: var(--space-4) var(--space-8); font-size: var(--text-sm); background: var(--sepia-wash); border-block-start: 3px double var(--sepia-ink); color: var(--sepia-ink); }
 .auth-footer a { color: var(--sepia-ink); }
 @media (min-width: 768px) {
@@ -889,7 +882,7 @@ svg.lucide { stroke-width: 1.5; }
 .overview-intro h1 { margin: 0; line-height: 1.1; }
 .overview-intro > .button { margin: var(--space-2) 0 0; }
 .readiness-sheet {
-  background: var(--accent-wash);
+  background: var(--bg-surface);
   border: 0;
   border-block-start: 3px double var(--accent-primary);
   border-radius: var(--radius-xl);
@@ -932,83 +925,7 @@ svg.lucide { stroke-width: 1.5; }
    three skills land here: the art-directed hero, the generative paper
    lines, and the scroll-driven lamp story. App screens stay quiet. */
 
-/* Generative paper lines behind the hero. The canvas sits inside the
-   hero, behind the dusk wall, the words and the sheet, and never takes
-   the pointer. */
-.desk-lines { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; pointer-events: none; z-index: 0; }
-.auth-hero > :not(.desk-lines) { position: relative; z-index: 1; }
-
-/* Paper-lines controls: a small quiet panel under the ledger, closed
-   until asked for. */
-.lines-control { margin-block-start: var(--space-6); color: var(--text-secondary); font-size: var(--text-sm); }
-.lines-control summary { min-block-size: 44px; display: flex; align-items: center; cursor: pointer; color: var(--accent-primary); font-weight: 500; }
-.lines-control-body { display: grid; gap: var(--space-3); padding-block-start: var(--space-2); }
-.lines-control-body label { display: grid; gap: var(--space-1); }
-.lines-seed-row { display: flex; gap: var(--space-2); align-items: center; }
-.lines-seed-row input { max-inline-size: 120px; }
-.lines-seed-row .button { flex: none; }
-
-/* The lamp story: one scroll moment, in three beats. The camera moves
-   (the orb dollies closer as you scroll), the scene parts (the dusk
-   wall behind the orb splits: sky lifts, desk drops), and a route
-   draws itself down the chapters, a lamp dot riding its tip. The orb
-   still takes the shape of each job, and the words still come in with
-   the scroll. Desktop: the canvas stays put on the left while the four
-   chapters pass on the right. Phones: the orb sits on top, the route
-   stands drawn in full, the chapters stack below it, no choreography.
-   The section ends on a double sepia rule, the same rule the footer
-   opens with, so the handoff has no seam. */
-.lamp-story {
-  inline-size: min(100%, 1200px);
-  margin-inline: auto;
-  padding: var(--space-8) var(--space-4) var(--space-16);
-  border-block-start: 1px solid var(--border-subtle);
-  border-block-end: 3px double var(--sepia-ink);
-  display: grid;
-  gap: var(--space-8);
-}
-.lamp-story > h2 { font-size: var(--text-3xl); font-weight: 500; }
-.lamp-story-stage { display: grid; gap: var(--space-8); }
-.lamp-story-canvas-wrap { position: relative; overflow: hidden; border-radius: var(--radius-xl); }
-.lamp-story-backdrop { position: relative; display: block; inline-size: 100%; block-size: auto; }
-.lamp-story-backdrop [data-layer="sky"] { transform: translateY(calc(var(--part, 0) * -48px)); opacity: calc(1 - var(--part, 0) * 0.45); }
-.lamp-story-backdrop [data-layer="windows"] { transform: translateY(calc(var(--part, 0) * -16px)); }
-.lamp-story-backdrop [data-layer="desk"] { transform: translateY(calc(var(--part, 0) * 36px)); }
-.lamp-story-canvas { position: relative; display: block; inline-size: 100%; block-size: 320px; }
-.lamp-story-caption { position: relative; text-align: center; color: var(--text-secondary); font-size: var(--text-sm); margin-block-start: var(--space-2); }
-.lamp-story-chapters { position: relative; display: grid; gap: var(--space-8); align-content: start; padding-inline-start: var(--space-8); }
-.lamp-route { position: absolute; inset-block: 0; inset-inline-start: 5px; inline-size: 2px; background: var(--border-subtle); }
-.lamp-route-fill { position: absolute; inset: 0; background: var(--accent-primary); transform: scaleY(0); transform-origin: top; }
-.lamp-route-dot { position: absolute; inset-inline-start: 50%; top: 0; inline-size: 12px; block-size: 12px; margin-inline-start: -5px; border-radius: var(--radius-pill); background: var(--accent-warning); border: 2px solid var(--bg-base); transform: translateY(-6px); }
-.lamp-chapter { position: relative; display: grid; gap: var(--space-2); align-content: center; }
-.lamp-chapter h3 { font-size: var(--text-2xl); font-weight: 500; }
-.lamp-chapter p:last-child { color: var(--text-secondary); }
-.lamp-node { position: absolute; inset-inline-start: -32px; top: 6px; inline-size: 12px; block-size: 12px; border-radius: var(--radius-pill); border: 2px solid var(--accent-primary); background: var(--bg-base); }
-.lamp-chapter[data-active="true"] .lamp-node { background: var(--accent-primary); }
-@media (min-width: 768px) {
-  .lamp-story { padding: var(--space-16) var(--space-8) var(--space-16); }
-  .lamp-story-stage { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-12); }
-  .lamp-story-canvas-wrap { position: sticky; inset-block-start: 0; block-size: 100vh; display: grid; align-content: center; }
-  .lamp-story-canvas { block-size: min(480px, 60vh); }
-  .lamp-chapter { min-block-size: 82vh; }
-}
-@media (max-width: 767px) {
-  /* Phones: no choreography. The route stands drawn in full and every
-     node is lit; the orb breathes slowly above the stacked chapters. */
-  .lamp-story-backdrop [data-layer="sky"], .lamp-story-backdrop [data-layer="windows"], .lamp-story-backdrop [data-layer="desk"] { transform: none; opacity: 1; }
-  .lamp-route-fill { transform: scaleY(1); }
-  .lamp-route-dot { display: none; }
-  .lamp-node { background: var(--accent-primary); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .lamp-story-canvas { animation: none; }
-  .lamp-story-backdrop [data-layer="sky"], .lamp-story-backdrop [data-layer="windows"], .lamp-story-backdrop [data-layer="desk"] { transform: none; opacity: 1; }
-  .lamp-route-fill { transform: scaleY(1); }
-  .lamp-route-dot { display: none; }
-  .lamp-node { background: var(--accent-primary); }
-}
-
-/* Wave 8 rework: the app screens, rebuilt around the desk. The
+/* Wave 11 rework: the app screens, rebuilt around the marked sheet. The
    overview lead is one wide sheet: the headline and its action sit in
    a row, the readiness number stands beside its note, and the three
    ledger figures close the sheet with a double rule. Rows carry a
@@ -1035,8 +952,8 @@ svg.lucide { stroke-width: 1.5; }
 .history-list .record-link { padding-block: var(--space-4); }
 .role-setup { background: var(--accent-wash); border: 0; border-block-start: 3px double var(--accent-primary); border-radius: var(--radius-xl); padding: var(--space-6); }
 
-/* Wave 8 rework: the resume score sheet. The three scores sit on one
-   mint sheet under a double rule, the resume score standing large
+/* Wave 11 rework: the resume score sheet. The three scores sit on one
+   pink sheet under a double rule, the resume score standing large
    beside the other two, each with a thin ruled track. The overall
    review carries the same double rule, and the margin note on the
    input screen is a ruled note instead of a filled card. */
@@ -1057,7 +974,7 @@ svg.lucide { stroke-width: 1.5; }
 .matching-roles { display: grid; gap: var(--space-3); border-block-start: 3px double var(--border-active); padding-block-start: var(--space-4); }
 .resume-page .worksheet-note { background: transparent; border: 0; border-inline-start: 2px solid var(--accent-primary); border-radius: 0; padding: var(--space-2) 0 var(--space-2) var(--space-4); }
 
-/* The About page carries the same dusk wall as the sign-in hero, with
+/* The About page carries the same marked sheet as the sign-in hero, with
    the four jobs as a numbered ledger under it. */
 .about-hero { inline-size: min(100%, 1200px); margin-inline: auto; padding-inline: var(--space-4); }
 .about-hero > .container { padding-inline: 0; padding-block-start: var(--space-8); }

@@ -1,20 +1,20 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Brand } from '../components/layout/Brand';
-import { DuskArch } from '../components/landing/DuskArch';
+import { MarkedSheet } from '../components/landing/MarkedSheet';
 import { PageHeading } from '../components/ui/PageHeading';
 
 /**
- * About HireMind. Built with the HireMind brand skill: cream paper,
- * forest ink, Fraunces only, pill buttons, one slow curve, plain words,
- * the full-width dusk wall, and the four jobs as a numbered ledger.
+ * About HireMind. Built with the HireMind brand skill: off-white paper,
+ * ink, marker pink, Mona Sans only, 8px buttons, one quick curve, plain words,
+ * the full-width marked sheet, and the four jobs as a numbered ledger.
  */
 export const About: React.FC = () => {
   return (
     <div className="auth-page">
       <header className="auth-header"><Brand /><Link to="/auth">Sign in</Link></header>
       <main className="about-hero">
-        <DuskArch className="auth-dusk" />
+        <MarkedSheet className="auth-marked" />
         <div className="container tool-page privacy-page">
           <PageHeading title="About HireMind">A quiet desk for hiring and getting hired.</PageHeading>
           <section>
@@ -32,7 +32,7 @@ export const About: React.FC = () => {
           </section>
           <section>
             <h2>How it feels</h2>
-            <p>Like a hiring manager's desk in a quiet office at the end of the day: cream paper, forest ink, and lamplight through an arched window. One thing to look at per screen, and every number in plain sight.</p>
+            <p>Like a resume marked up by hand: off-white paper, ink, and one pink marker line under the number that matters. One thing to look at per screen, and every number in plain sight.</p>
           </section>
           <section>
             <h2>Your work stays yours</h2>

@@ -1,6 +1,6 @@
 # HireMind-AI look sheet
 
-Signature Studio, wave 7. This sheet is the only design authority for
+Wave 11 redesign. This sheet is the only design authority for
 this project. Everything on the page obeys it.
 
 ## Step 1. The product, in two lines
@@ -10,109 +10,95 @@ ready for the next role. Before they open it they feel rushed and unsure
 which candidate, or which resume line, to trust. After, they feel calm
 and sure of the next step.
 
-It lives in a quiet office: a desk, a stack of resumes, a ruled ledger,
-a pencil, a small plant, lamplight through an arched window.
+It lives where a resume gets marked up by hand: a sheet of paper, a
+pink marker, ticks down the margin, one line circled, a note in the
+margin that says what to fix next.
 
 ## Step 2. Signature Idea
 
-This product feels like a hiring manager's desk in a quiet office at the
-end of the day, so everything looks and moves like cream paper, forest
-ink and lamplight through an arched window.
+This product feels like a resume marked up by hand, so everything looks
+and moves like off-white paper, ink and one pink marker line under the
+number that matters.
 
 ## Step 3. Look sheet
 
 ### Color
 
-Light: paper #FAF7F2, surface #FFFFFF, elevated #F4EFE5, ink #1D1A17,
-secondary #57503F, muted #6E675E, forest #1E4D3B, forest strong
-#153627, forest soft #DCE6DD, mint wash #E2ECE6, sepia #F1E9D8, sepia
-ink #5C4A2E, danger #9E2B1E, warning #7C4A12.
+Light: paper #F7F7F5, surface #FFFFFF, elevated #EBEBE8, ink #111111,
+secondary #555550, muted #5F5F5A, marker pink #D0106F, accent pink
+#A30D57, accent strong #7E0A44, pink wash #FADCEC, danger #9E2B1E,
+warning #7C4A12, success green #1F6B3A (only where it means pass).
 
-Dark: base #211D18, surface #2B2620, elevated #35302A, ink #F4EEE3,
-secondary #CFC4B0, muted #B3A78F, sage #8FBFA9, sage strong #A9D2BC,
-sage soft #3A5548, mint wash #2F4A3E, danger #F0A297, warning #D9B36A,
-sepia wash #2E2820, sepia ink #C9B48A.
+Dark: base #171514, surface #201D1B, elevated #2B2724, ink #F7F7F5,
+secondary #CFCAC0, muted #A9A39A, marker pink #F76FAE, pink wash
+#3A1E2B, danger #F0A297, warning #D9B36A, success #7CC79A.
 
-One accent only: forest in light, sage in dark. Red and amber appear
-only where they mean something, a missed check or a warning.
+One accent only: marker pink in light, lifted pink in dark. Green
+appears only where it means a pass, red only where it means a miss.
 
 ### Type
 
-Fraunces only, embedded as woff2 in the CSS, never fetched as a file.
-Weights 400 for body, 500 for headings and display, 600 for emphasis
-and figures. One italic accent word per headline, in forest. Numbers
-that sit in a column use tabular figures. Body measure about 55ch,
-line height 1.6.
+Mona Sans for words, IBM Plex Mono for figures and code, both embedded
+as woff2 in the CSS, never fetched as a file. Mona Sans weights 400 for
+body, 500 for headings and display, 600 for emphasis and figures, 700
+for the marked score. One italic accent word per headline, in marker
+pink. Numbers that sit in a column use tabular figures. Body measure
+about 55ch, line height 1.6.
 
 ### Shape
 
-Pill. Buttons are 36px pill radius. Panels are 12px, nested radius
-holds: a pill button inside a pill container, a small radius inside a
-larger one. Hairline rules divide rows. The interview agenda and the
-readiness sheet carry a double rule. No boxes inside boxes.
+Block. Buttons are 8px radius. Panels are 14px, nested radius holds:
+an 8px button inside a 14px panel, a small radius inside a larger one.
+Hairline rules divide rows. The readiness sheet and the review scores
+carry a double rule. No boxes inside boxes.
 
 ### Space
 
-Airy and slow. The 4px scale, generous padding around the page's main
+Airy and quick. The 4px scale, generous padding around the page's main
 figures, one thing to look at per screen.
 
 ### Movement personality
 
-Dramatic and cinematic. Exactly one curve everywhere:
-cubic-bezier(0.22, 1, 0.36, 1). The drama comes from slow staging,
-not from speed: the headline rises word at a time, the arch settles
-once, the windows flicker and stay lit, the lamp glow fades in once.
-Quick feedback stays quick at 120ms. Nothing loops. Reduced motion
-shows every final state with no movement.
+Quick and sure. Exactly one curve everywhere:
+cubic-bezier(0.22, 1, 0.36, 1). The marker stroke draws itself once on
+load and then stays still. The headline rises word at a time. Quick
+feedback stays quick at 120ms. Nothing loops. Reduced motion shows
+every final state with no movement.
 
 ### Texture
 
-Paper. Cream paper in light, dark desk wood in dark. Used in the page
-background and the sepia footer only.
+Paper. Off-white paper in light, dark desk in dark. Used in the page
+background and the pink wash footer only.
 
 ### Signature Moment
 
-The coded arched window on sign in: a lamplit room with a dusk sky
-band and two small stars, two windows with mullions, a desk with a
-lamp, papers and a pencil, the sprig as the desk plant. The headline
-rises word at a time out of a mask. Supporting moment, same page only:
-the lamp glow fading in once as the windows light.
+The marked sheet on sign in: a resume sheet with ruled lines, three
+marker ticks down the margin, one circled line, and a margin note that
+reads "strong opening". The marker strokes draw once. Supporting
+moment, on the screens that carry a number: the marker stroke under
+the number that matters (career readiness on the overview, the resume
+score on the review).
 
-## Step 4. Ledger check
+## Wave 11 deal (Taste Skill)
 
-Read against ~/workspace/design-ledger.md before building. This row
-keeps the project's own identity: forest accent, Fraunces only, pill
-corners, Dramatic and cinematic movement, arched window on sign in.
-It shares Dramatic and cinematic with AuditMind only, and differs from
-AuditMind on accent (forest vs burgundy), font (Fraunces only vs
-Newsreader plus Libre Franklin), corners (pill vs 8/12/4) and hero
-(sign in arch with a desk scene vs landing arch with a case file).
-No other project uses a forest accent, Fraunces only, or pill buttons.
-The row stays distinct.
+Kind: software. Palette card-pastels, dealt first for the trade, the
+second palette printed because the first (mint green) repeats the Wave
+8 forest accent for this same project. Type Mona Sans + Geist Mono,
+dealt first; Geist Mono is covered by the project's existing Plex Mono
+for code only. Hero triptych was dealt and set aside: an app sign-in
+page stays quiet, so the hero is the marked sheet, not a cycling
+collage. Nav mega, footer columns, close type, space rhythm, arrow
+buttons, initial mark.
 
-## Step 5. Landing
+## References (Wave 11)
 
-There is no marketing landing page. The sign in page is the landing:
-film opening, hero first. The arch is the scene, the headline says
-what life is like with the product, one support line, one main action.
-The feature list names the four jobs in plain words, in order.
-
-## Step 6. Product screens
-
-One job per screen, calm. The richness sits in one signature piece
-per screen: the readiness sheet on the overview, the score sheet on
-resume results, the stage strip and agenda on hiring. Everything else
-is quiet paper and hairline rules.
-
-## Step 7. Movement
-
-One curve, staged entrances, at most two big moments per page. Page
-load: headline, then support line, then button, then scene. Buttons
-and cards give small quick feedback under 0.3 seconds. The speaking
-pulse and voice pulse stay tied to live speech.
-
-## Step 8. Words
-
-Plain, warm, specific. No technical words on the page. Buttons start
-with a verb. Headlines promise an outcome. Error messages say what
-happened and how to fix it. Empty screens point to the next step.
+- getshipframe.com: plain direct copy, one accent, numbered steps,
+  before and after shown side by side.
+- 60fps.design: motion only where a state changes, quick card moves
+  that settle, nothing looping.
+- godly.website: award-level landing references for the hero's
+  composition, borrowed as layout, never as code or copy.
+- supply.madebyoversight.com: component density and section rhythm.
+- scrolltide.co: consulted for scroll motion; the About page carries
+  no scroll film, the app screens stay quiet and the marked sheet is
+  the one moment, per the Scrolltide checks.

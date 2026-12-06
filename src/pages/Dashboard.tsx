@@ -4,6 +4,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { z } from 'zod/mini';
 import { useCountUp } from '../hooks/useCountUp';
 import { Button } from '../components/ui/Button';
+import { Marker } from '../components/ui/Marker';
 import { safeLocalGet, safeLocalSet, useAppStore } from '../store/appStore';
 import { supabaseService } from '../services/supabase';
 import { careerReadiness } from '../services/readiness';
@@ -114,12 +115,12 @@ export function Dashboard() {
         </div>
         <aside className="readiness-sheet" aria-labelledby="readiness-label">
           <div className="sheet-top"><h2 id="readiness-label">Career readiness</h2></div>
-          <p className="readiness-number numeric">{lastResume || interviewCount ? <>{shownReadiness}<small>%</small></> : 'Pending'}</p>
+          <p className="readiness-number"><span className="readiness-figure">{lastResume || interviewCount ? <span className="numeric">{shownReadiness}<small>%</small></span> : 'Pending'}<Marker /></span></p>
           {(lastResume || interviewCount > 0) && <div className="readiness-track" aria-hidden="true"><span style={{ '--progress': readiness / 100 } as CSSProperties} /></div>}
           <p>{lastResume || interviewCount ? 'Based on your latest resume score and average interview score, where available.' : 'Your score will appear after your first resume review or scored interview.'}</p>
         </aside>
         <dl className="score-ledger" aria-label="Preparation scores">
-          <div><dt>Latest resume score</dt><dd>{lastResume ? `${lastResume.atsScore}%` : 'Pending'}</dd></div>
+          <div><dt>Latest resume score</dt><dd>{lastResume ? <span className="numeric">{lastResume.atsScore}%</span> : 'Pending'}</dd></div>
           <div><dt>Interviews completed</dt><dd>{interviewCount}</dd></div>
           <div><dt>Skills in active plan</dt><dd>{store.activeRoadmap?.skillGaps.length || 0}</dd></div>
         </dl>
