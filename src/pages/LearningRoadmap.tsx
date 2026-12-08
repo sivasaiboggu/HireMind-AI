@@ -9,6 +9,7 @@ import { Button } from '../components/ui/Button';
 import { useGemini } from '../hooks/useGemini';
 import { gemini } from '../services/gemini';
 import { useAppStore, generateId } from '../store/appStore';
+import { weeklyStudyHours } from '../services/study-pace';
 import { SavedRoadmap } from '../types';
 import { Compass, Activity, Terminal, Clock, Award, AlertTriangle, ArrowLeft } from 'lucide-react';
 import '../styles/globals.css';
@@ -25,11 +26,9 @@ export const LearningRoadmap: React.FC = () => {
   const { execute: buildRoadmap, loading, error, reset } = useGemini(gemini.generateRoadmap, 10); // cost 10 credits
 
   const [currentGoal, setCurrentGoal] = useState('');
-  const [currentTimeline, setCurrentTimeline] = useState('');
 
   const handleGenerate = async (goal: string, skills: string[], level: string, timeline: string) => {
     setCurrentGoal(goal);
-    setCurrentTimeline(timeline);
 
     const result = await buildRoadmap(goal, skills, level, timeline);
     if (result) {
@@ -58,14 +57,10 @@ export const LearningRoadmap: React.FC = () => {
     ? displayRoadmap.phases.reduce((acc, curr) => acc + curr.topics.length, 0)
     : 0;
 
-  // Calculate learning velocity recommendation based on timeline
-  const getVelocityHrs = (timelineGoal: string) => {
-    if (timelineGoal.includes('3')) return 15; // 3 months -> 15 hrs/week
-    if (timelineGoal.includes('1 year') || timelineGoal.includes('12')) return 6; // 1 year -> 6 hrs/week
-    return 10; // 6 months -> 10 hrs/week
-  };
-
-  const velocity = displayRoadmap ? getVelocityHrs(currentTimeline || '6 months') : 10;
+  // The timeline the plan was built for is not saved with it; the plan's own
+  // totalWeeks is the only evidence that survives a save, so the weekly-time
+  // recommendation is derived from it (see services/study-pace.ts).
+  const velocity = displayRoadmap ? weeklyStudyHours(displayRoadmap.totalWeeks) : 10;
 
   return (
     <div className="container tool-page study-page page-enter">
