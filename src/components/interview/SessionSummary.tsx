@@ -1,6 +1,7 @@
-import { ArrowRight, RotateCcw } from 'lucide-react';
+import { ArrowRight, Download, RotateCcw } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { useCountUp } from '../../hooks/useCountUp';
+import { buildInterviewReport, interviewReportFileName } from '../../services/interview-report';
 import type { SavedInterview } from '../../types';
 
 interface SessionSummaryProps {
@@ -20,6 +21,20 @@ export function SessionSummary({ session, onRetry, onDashboard }: SessionSummary
   }
 
   const areas = [...new Set(answers.flatMap(({ feedback }) => feedback.improvements))].slice(0, 3);
+
+  // The whole session as a Markdown file, so it can be reread before the real
+  // interview or shown to a mentor. Built from the saved session only.
+  const handleDownload = () => {
+    const blob = new Blob([buildInterviewReport(session)], { type: 'text/markdown' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = interviewReportFileName(session);
+    link.click();
+    // Revoking synchronously can cancel the download in some browsers;
+    // give the navigation a moment to start first.
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
 
   return (
     <div className="interview-review">
@@ -66,6 +81,7 @@ export function SessionSummary({ session, onRetry, onDashboard }: SessionSummary
       </div>
       <div className="review-actions">
         <Button onClick={onRetry} icon={<RotateCcw size={16} aria-hidden="true" />}>New interview</Button>
+        <Button variant="ghost" onClick={handleDownload} icon={<Download size={16} aria-hidden="true" />}>Download summary</Button>
         <Button variant="ghost" onClick={onDashboard}>Back to overview <ArrowRight size={16} aria-hidden="true" /></Button>
       </div>
     </div>
