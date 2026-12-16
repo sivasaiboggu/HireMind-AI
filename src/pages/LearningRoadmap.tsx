@@ -10,8 +10,9 @@ import { useGemini } from '../hooks/useGemini';
 import { gemini } from '../services/gemini';
 import { useAppStore, generateId } from '../store/appStore';
 import { weeklyStudyHours } from '../services/study-pace';
+import { buildRoadmapReport, roadmapReportFileName } from '../services/roadmap-report';
 import { SavedRoadmap } from '../types';
-import { Compass, Activity, Terminal, Clock, Award, AlertTriangle, ArrowLeft } from 'lucide-react';
+import { Compass, Activity, Terminal, Clock, Award, AlertTriangle, ArrowLeft, Download } from 'lucide-react';
 import '../styles/globals.css';
 import '../styles/animations.css';
 
@@ -45,6 +46,20 @@ export const LearningRoadmap: React.FC = () => {
     }
   };
 
+  // The saved plan as a Markdown file, built from the plan itself, so the
+  // topic checklist and its resources can be worked through offline.
+  const handleDownloadPlan = () => {
+    if (!displayRoadmap) return;
+    const blob = new Blob([buildRoadmapReport(displayRoadmap)], { type: 'text/markdown' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = roadmapReportFileName(displayRoadmap);
+    link.click();
+    // Revoking straight away can cancel the download in some browsers.
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
   const handleReset = () => {
     reset();
     setActiveRoadmap(null);
@@ -66,7 +81,12 @@ export const LearningRoadmap: React.FC = () => {
     <div className="container tool-page study-page page-enter">
       <PageHeading
         title={displayRoadmap ? displayRoadmap.role : 'Study plan'}
-        action={displayRoadmap && !loading && <Button variant="ghost" onClick={handleReset}><ArrowLeft size={16} aria-hidden="true" /> New plan</Button>}
+        action={displayRoadmap && !loading && (
+          <>
+            <Button variant="ghost" onClick={handleDownloadPlan}><Download size={16} aria-hidden="true" /> Download plan</Button>
+            <Button variant="ghost" onClick={handleReset}><ArrowLeft size={16} aria-hidden="true" /> New plan</Button>
+          </>
+        )}
       >
         {displayRoadmap ? `${displayRoadmap.totalWeeks} weeks, ${totalTopicsCount} topics` : 'Turn a target role into a week-by-week plan you can work through.'}
       </PageHeading>

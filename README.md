@@ -12,7 +12,7 @@ It is a React 19 + TypeScript app built with Vite. AI features run on Google Gem
 - **Matching roles:** after an analysis, the app can rank a small set of sample job postings against your resume by meaning, using Gemini embeddings. The app labels these postings as samples.
 - **Mock interviews:** pick a role and question set, answer in writing, and get scored feedback with strengths and a model answer. A finished session downloads as a Markdown summary (overall score, category averages, every answer with its own scores and notes), built from the saved session only.
 - **Practice quizzes and coding:** written quizzes and coding practice with timed sessions. JavaScript and Python run in the browser; C++ and Java get AI code review only, not a compiler.
-- **Learning roadmaps:** a phased study plan for a target role, with topics, checklists, and resource links.
+- **Learning roadmaps:** a phased study plan for a target role, with topics, checklists, and resource links. A saved plan downloads as a Markdown file: the weekly time its length implies, the skills to work on, each phase with its topics and their resources, and a tick box per topic.
 - **Dashboard:** a readiness overview pulled from your saved analyses, interviews, and roadmap progress.
 
 ## Run it
