@@ -1,5 +1,4 @@
-import { PageHeading, WorkSheet } from '../components/ui/PageHeading';
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { ResumeUploader } from '../components/resume/ResumeUploader';
 import { ATSScoreCard } from '../components/resume/ATSScoreCard';
 import { ResumeAnalysis } from '../components/resume/ResumeAnalysis';
@@ -17,6 +16,7 @@ import { SavedResumeAnalysis } from '../types';
 import { Terminal, Download, Info, Search } from 'lucide-react';
 import '../styles/globals.css';
 import '../styles/animations.css';
+import '../styles/resume-proof.css';
 
 /** Render the audit as a shareable Markdown report for download. */
 function toMarkdownReport(analysis: SavedResumeAnalysis): string {
@@ -107,11 +107,20 @@ export const ResumeAnalyzer: React.FC = () => {
   // misread as "AI unavailable", saving a spurious local audit while the
   // real AI call was still running. A ref updates synchronously, so the
   // second submit is dropped before it can do anything.
+  const [focusRole, setFocusRole] = useState(false);
   const submittingRef = useRef(false);
+  const reportHeading = useRef<HTMLHeadingElement>(null);
+  const focusNextReport = useRef(false);
+  useEffect(() => {
+    if (!activeResume || loading || !focusNextReport.current) return;
+    focusNextReport.current = false;
+    reportHeading.current?.focus();
+  }, [activeResume, loading]);
 
   const handleAnalyze = async (resumeText: string, jobRole: string, experienceLevel: string, jobDescription?: string) => {
     if (loading || submittingRef.current) return;
     submittingRef.current = true;
+    focusNextReport.current = true;
     try {
       await runAnalysis(resumeText, jobRole, experienceLevel, jobDescription);
     } finally {
@@ -179,6 +188,7 @@ export const ResumeAnalyzer: React.FC = () => {
   };
 
   const handleReset = () => {
+    setFocusRole(true);
     reset();
     setAuditReason(null);
     setActiveResume(null);
@@ -189,19 +199,17 @@ export const ResumeAnalyzer: React.FC = () => {
 
   return (
     <div className="container tool-page resume-page page-enter">
-      <PageHeading
-        title={displayAnalysis ? 'Resume results' : 'Resume review'}
-        action={displayAnalysis && !loading && (
-          <>
-            <Button variant="ghost" onClick={handleDownloadReport}>
-              <Download size={16} aria-hidden="true" /> Download report
-            </Button>
-            <Button onClick={handleReset}>Review another resume</Button>
-          </>
-        )}
-      >
-        {displayAnalysis ? displayAnalysis.jobRole : 'Check how your resume lines up with the job you want.'}
-      </PageHeading>
+      <header className="proof-heading" data-view={displayAnalysis ? 'report' : 'worksheet'}>
+        <div>
+          <p className="proof-caption">{displayAnalysis ? 'Review report' : 'Career workspace'}</p>
+          <h1 ref={reportHeading} tabIndex={-1}>{displayAnalysis ? 'Resume results' : 'Resume review'}</h1>
+          <p className="proof-intro">{displayAnalysis ? displayAnalysis.jobRole : 'Read your resume against the role you want. Start with the text, then see what to revise.'}</p>
+        </div>
+        {displayAnalysis && !loading && <div className="proof-actions">
+          <Button variant="ghost" onClick={handleDownloadReport}><Download size={16} aria-hidden="true" /> Download report</Button>
+          <Button onClick={handleReset}>Review another resume</Button>
+        </div>}
+      </header>
 
       {loading && (
         <div className="review-loading" role="status">
@@ -218,32 +226,15 @@ export const ResumeAnalyzer: React.FC = () => {
       {/* Input Form / Uploader */}
       {!displayAnalysis && (
         <div hidden={loading}>
-          <WorkSheet note={
-            <>
-              <h2>What you’ll get</h2>
-              <ul>
-                <li>A resume score and missing keywords.</li>
-                <li>Checks for section structure and formatting.</li>
-                <li>Bullet rewrites when a full review is available.</li>
-              </ul>
-              <p>Add a job description for a closer keyword match.</p>
-            </>
-          }>
-            <ResumeUploader onAnalyze={handleAnalyze} loading={loading} />
-          </WorkSheet>
+          <ResumeUploader onAnalyze={handleAnalyze} loading={loading} focusRole={focusRole} />
         </div>
       )}
 
       {/* Results View */}
       {!loading && displayAnalysis && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
-          <ATSScoreCard
-            atsScore={displayAnalysis.atsScore}
-            contentScore={displayAnalysis.contentScore}
-            formatScore={displayAnalysis.formatScore}
-          />
           {displayAnalysis.isLocalAudit && (
-            <Card role="status" hoverable={false} className="local-audit-note">
+            <Card role="status" hoverable={false} className="local-audit-note proof-method">
               <Info style={{ width: '20px', height: '20px', color: 'var(--accent-warning)', flexShrink: 0, marginTop: '2px' }} />
               <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
                 <strong style={{ color: 'var(--text-primary)' }}>Local resume check.</strong>{' '}
@@ -253,6 +244,11 @@ export const ResumeAnalyzer: React.FC = () => {
               </p>
             </Card>
           )}
+          <ATSScoreCard
+            atsScore={displayAnalysis.atsScore}
+            contentScore={displayAnalysis.contentScore}
+            formatScore={displayAnalysis.formatScore}
+          />
           {/* Detailed analysis cards */}
           <ResumeAnalysis key={displayAnalysis.id}
             analysis={displayAnalysis} 

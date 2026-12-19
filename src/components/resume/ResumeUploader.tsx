@@ -1,18 +1,22 @@
-import React, { useState, useRef, useId } from 'react';
-import { FileText, AlertCircle } from 'lucide-react';
+import React, { useState, useRef, useId, useMemo } from 'react';
+import { FileText, AlertCircle, ArrowRight, Check } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { z } from 'zod/mini';
 
+const MIN_RESUME_WORDS = 20;
+const wordCount = (text: string) => text.trim().split(/\s+/u).filter(Boolean).length;
 const roleInput = z.string().check(z.trim(), z.minLength(1));
 
 interface ResumeUploaderProps {
   onAnalyze: (resumeText: string, jobRole: string, experienceLevel: string, jobDescription?: string) => Promise<void>;
   loading: boolean;
+  focusRole?: boolean;
 }
 
 export const ResumeUploader: React.FC<ResumeUploaderProps> = ({
   onAnalyze,
-  loading
+  loading,
+  focusRole = false
 }) => {
   const [jobRole, setJobRole] = useState('');
   const [experienceLevel, setExperienceLevel] = useState('2-5 YEARS');
@@ -24,9 +28,16 @@ export const ResumeUploader: React.FC<ResumeUploaderProps> = ({
   const [parseError, setParseError] = useState('');
   const [textError, setTextError] = useState('');
   const [roleError, setRoleError] = useState('');
+  const words = useMemo(() => wordCount(resumeText), [resumeText]);
+  const hasRole = Boolean(jobRole.trim());
+  const hasText = words >= MIN_RESUME_WORDS;
+  const ready = hasRole && hasText && !parsing;
   const fieldId = useId();
   const roleRef = useRef<HTMLInputElement>(null);
   const textRef = useRef<HTMLTextAreaElement>(null);
+  React.useEffect(() => {
+    if (focusRole) roleRef.current?.focus();
+  }, [focusRole]);
   // Drag-enter/leave fire per child element, so a bare boolean flickers as
   // the pointer crosses the dropzone's children. Count depth instead: the
   // highlight stays on until the drag truly leaves the whole dropzone.
@@ -36,8 +47,12 @@ export const ResumeUploader: React.FC<ResumeUploaderProps> = ({
 
   // Extract raw text from PDF blocks using pdfjs-dist in the browser
   const extractTextFromPdf = async (file: File): Promise<string> => {
-    const [pdfjs, arrayBuffer] = await Promise.all([import('pdfjs-dist'), file.arrayBuffer()]);
-    pdfjs.GlobalWorkerOptions.workerSrc = 'https://esm.sh/pdfjs-dist@4.10.38/build/pdf.worker.mjs';
+    // Local audits must not lose PDF input when the network is unavailable.
+    // Use the worker shipped with the same locked PDF.js version as the parser.
+    const [pdfjs, { default: workerUrl }, arrayBuffer] = await Promise.all([
+      import('pdfjs-dist'), import('pdfjs-dist/build/pdf.worker.min.mjs?url'), file.arrayBuffer(),
+    ]);
+    pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
     const pdf = await pdfjs.getDocument({ data: arrayBuffer }).promise;
     let fullText = '';
     
@@ -56,7 +71,7 @@ export const ResumeUploader: React.FC<ResumeUploaderProps> = ({
 
   const MAX_FILE_BYTES = 5 * 1024 * 1024; // 5 MB - large scans waste parse time
   const MAX_PDF_PAGES = 40;
-  const MIN_RESUME_WORDS = 20;
+
 
   const handleFile = async (file: File) => {
     // Some browsers and OS share dialogs report no MIME type (or a generic
@@ -78,7 +93,7 @@ export const ResumeUploader: React.FC<ResumeUploaderProps> = ({
     setParseError('');
     try {
       const text = await extractTextFromPdf(file);
-      if (text.split(/\s+/).filter(Boolean).length < MIN_RESUME_WORDS) {
+      if (wordCount(text) < MIN_RESUME_WORDS) {
         setParseError('This PDF has too little readable text. Paste the full resume below.');
         setResumeText('');
         setFileName('');
@@ -88,8 +103,7 @@ export const ResumeUploader: React.FC<ResumeUploaderProps> = ({
       // the name was shown as "loaded successfully" even when parsing failed.
       setFileName(file.name);
       setResumeText(text);
-    } catch (err) {
-      console.error(err);
+    } catch {
       setParseError('Couldn’t read this PDF. Choose it again or paste your resume text.');
       setFileName('');
     } finally {
@@ -148,7 +162,7 @@ export const ResumeUploader: React.FC<ResumeUploaderProps> = ({
       textRef.current?.focus();
       return;
     }
-    if (resumeText.split(/\s+/).filter(Boolean).length < MIN_RESUME_WORDS) {
+    if (!hasText) {
       setTextError('Paste the full resume. The review needs at least 20 words.');
       textRef.current?.focus();
       return;
@@ -157,65 +171,99 @@ export const ResumeUploader: React.FC<ResumeUploaderProps> = ({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="form-stack form-work">
-      <div className="control-pair">
-        <label className="form-field">Target role
-          <input ref={roleRef} required placeholder="Frontend engineer" value={jobRole}
-            aria-invalid={!!roleError} aria-describedby={roleError ? `${fieldId}-role` : undefined}
-            onChange={(event) => { setJobRole(event.target.value); setRoleError(''); }} />
-          {roleError && <span id={`${fieldId}-role`} className="form-error" role="alert">{roleError}</span>}
-        </label>
-        <label className="form-field">Experience level
-          <select value={experienceLevel} onChange={(event) => setExperienceLevel(event.target.value)}>
-            <option value="0-2 YEARS">Junior (0–2 years)</option>
-            <option value="2-5 YEARS">Experienced (2–5 years)</option>
-            <option value="5+ YEARS">Senior or staff (5+ years)</option>
-            <option value="10+ YEARS">Principal or executive (10+ years)</option>
-          </select>
-        </label>
-      </div>
+    <form onSubmit={handleSubmit} className="proof-layout" noValidate>
+      <div className="proof-sheet">
+        <div className="proof-section">
+          <h2 className="proof-section-heading"><span aria-hidden="true">01</span> The role</h2>
+          <div className="control-pair">
+            <label className="form-field"><span id={`${fieldId}-role-label`}>Target role</span>
+              <input ref={roleRef} aria-labelledby={`${fieldId}-role-label`} required placeholder="Frontend engineer" value={jobRole}
+                aria-invalid={!!roleError} aria-describedby={roleError ? `${fieldId}-role` : undefined}
+                onChange={(event) => { setJobRole(event.target.value); setRoleError(''); }} />
+              {roleError && <span id={`${fieldId}-role`} className="form-error" role="alert">{roleError}</span>}
+            </label>
+            <label className="form-field">Experience level
+              <select value={experienceLevel} onChange={(event) => setExperienceLevel(event.target.value)}>
+                <option value="0-2 YEARS">Junior (0–2 years)</option>
+                <option value="2-5 YEARS">Experienced (2–5 years)</option>
+                <option value="5+ YEARS">Senior or staff (5+ years)</option>
+                <option value="10+ YEARS">Principal or executive (10+ years)</option>
+              </select>
+            </label>
+          </div>
 
-      <div className="resume-upload">
-        <input type="file" ref={fileInputRef} hidden accept=".pdf" onChange={handleSelectFile} />
-        <button
-          type="button"
-          className="upload-field"
-          data-dragging={isDragging}
-          onDragEnter={onDragEnter}
-          onDragOver={onDragOver}
-          onDragLeave={onDragLeave}
-          onDrop={onDrop}
-          onClick={triggerFileSelect}
-          disabled={parsing}
-          aria-busy={parsing}
-          aria-describedby={parseError ? `${fieldId}-pdf` : undefined}
-        >
-          {parsing ? <span className="busy-mark" aria-hidden="true" /> : <FileText size={18} strokeWidth={1.5} aria-hidden="true" />}
-          <span>
-            <strong>{parsing ? 'Reading your PDF…' : fileName || 'Choose a resume PDF'}</strong>
-            <small>{parsing ? 'Extracting text' : fileName ? 'Replace PDF' : 'Or drop a PDF up to 5 MB.'}</small>
+        </div>
+        <div className="proof-section">
+          <h2 className="proof-section-heading"><span aria-hidden="true">02</span> The resume</h2>
+          <div className="resume-upload">
+            <input type="file" ref={fileInputRef} hidden accept=".pdf" onChange={handleSelectFile} />
+            <button
+              type="button"
+              className="upload-field"
+              data-dragging={isDragging}
+              onDragEnter={onDragEnter}
+              onDragOver={onDragOver}
+              onDragLeave={onDragLeave}
+              onDrop={onDrop}
+              onClick={triggerFileSelect}
+              disabled={parsing}
+              aria-busy={parsing}
+              aria-describedby={parseError ? `${fieldId}-pdf` : undefined}
+            >
+              {parsing ? <span className="busy-mark" aria-hidden="true" /> : <FileText size={18} strokeWidth={1.5} aria-hidden="true" />}
+              <span>
+                <strong>{parsing ? 'Reading your PDF…' : fileName || 'Choose a resume PDF'}</strong>
+                <small>{parsing ? 'Extracting text' : fileName ? 'Replace PDF' : 'Or drop a PDF up to 5 MB.'}</small>
+              </span>
+            </button>
+
+            {parseError && <p id={`${fieldId}-pdf`} className="form-error" role="alert"><AlertCircle size={16} aria-hidden="true" />{parseError}</p>}
+            <p className="sr-only" role="status">{parsing ? 'Reading your PDF…' : fileName ? 'Resume text is ready to review.' : ''}</p>
+          </div>
+
+          <label className="form-field"><span id={`${fieldId}-text-label`}>Resume text</span>
+            <textarea ref={textRef} aria-labelledby={`${fieldId}-text-label`} rows={4} placeholder="Paste your resume or check the text from your PDF." value={resumeText}
+              aria-invalid={!!textError} aria-describedby={[`${fieldId}-minimum`, textError && `${fieldId}-text`].filter(Boolean).join(' ')}
+              onChange={(event) => { setResumeText(event.target.value); setTextError(''); }} />
+            {textError && <span id={`${fieldId}-text`} className="form-error" role="alert">{textError}</span>}
+          </label>
+          <div className="proof-wordline">
+            <span id={`${fieldId}-minimum`}>At least {MIN_RESUME_WORDS} words.</span>
+            <span aria-hidden="true" className="numeric">{words === 1 ? '1 word' : `${words.toLocaleString()} words`}</span>
+          </div>
+        </div>
+        <details className="resume-job-description">
+          <summary>{jobDescription ? 'Job description added' : 'Add a job description (optional)'}</summary>
+          <label className="form-field">Job description
+            <textarea rows={4} placeholder="Paste the job description to check its keywords." value={jobDescription} onChange={(event) => setJobDescription(event.target.value)} />
+          </label>
+        </details>
+        <div className="proof-submit">
+          <Button type="submit" loading={loading} disabled={parsing}>Review resume <ArrowRight size={16} aria-hidden="true" /></Button>
+          <span role="status" className="proof-status" data-ready={ready}>
+            <Check size={16} strokeWidth={2} aria-hidden="true" />
+            {parsing ? 'Reading your PDF…' : ready ? 'Ready to review' : hasRole ? 'Resume needs 20 words' : hasText ? 'Add the target role' : 'Role and resume required'}
           </span>
-        </button>
-
-        {parseError && <p id={`${fieldId}-pdf`} className="form-error" role="alert"><AlertCircle size={16} aria-hidden="true" />{parseError}</p>}
-        <p className="sr-only" role="status">{parsing ? 'Reading your PDF…' : fileName ? 'Resume text is ready to review.' : ''}</p>
+        </div>
       </div>
-
-      <label className="form-field">Resume text
-        <textarea ref={textRef} rows={4} placeholder="Paste your resume or check the text from your PDF." value={resumeText}
-          aria-invalid={!!textError} aria-describedby={textError ? `${fieldId}-text` : undefined}
-          onChange={(event) => { setResumeText(event.target.value); setTextError(''); }} />
-        {textError && <span id={`${fieldId}-text`} className="form-error" role="alert">{textError}</span>}
-      </label>
-      <details className="resume-job-description">
-        <summary>{jobDescription ? 'Job description added' : 'Add a job description (optional)'}</summary>
-        <label className="form-field">Job description
-          <textarea rows={4} placeholder="Paste the job description to check its keywords." value={jobDescription} onChange={(event) => setJobDescription(event.target.value)} />
-        </label>
-      </details>
-      <Button type="submit" loading={loading} disabled={parsing}>
-        Review resume
-      </Button>
+      <aside className="proof-margin" aria-labelledby={`${fieldId}-notes`}>
+        <h2 id={`${fieldId}-notes`}>Reading notes</h2>
+        <dl>
+          <div>
+            <dt>Target</dt>
+            <dd data-filled={hasRole}>{hasRole ? jobRole.trim() : 'Add the role you want.'}</dd>
+          </div>
+          <div>
+            <dt>Source</dt>
+            <dd data-filled={hasText}>{parsing ? 'Reading the PDF…' : fileName || (words ? 'Pasted text' : 'PDF or pasted text.')}</dd>
+          </div>
+          <div>
+            <dt>Comparison</dt>
+            <dd>{jobDescription.trim() ? 'Your job description' : 'General resume checks'}</dd>
+          </div>
+        </dl>
+        <p className="proof-note">No AI connection? The check runs in your browser. With a connection, a full review sends the resume text to Gemini.</p>
+      </aside>
     </form>
   );
 };

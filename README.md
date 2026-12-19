@@ -44,6 +44,18 @@ npm test         # node:test suites in tests/
 npm run typecheck
 ```
 
+### Check the resume worksheet in a browser
+
+Open `/#/resume` with no API key. The worksheet shows the word minimum before submission. It marks the draft ready when both the role and resume are present, then opens the actual review report. PDF text extraction uses the worker packaged with the app.
+
+For the optional browser regression, start a local production preview after building. With Python Playwright and Chromium installed, run:
+
+```bash
+python scripts/check-resume-proof.py http://127.0.0.1:4173
+```
+
+Use `--browser /path/to/chrome` for an existing Chromium binary or `--shots <folder>` to save screenshots. It uses a synthetic resume on localhost; it does not run a paid review.
+
 ## How the ATS score works
 
 The score has four parts: keywords 40, sections 25, format 15, content 20. The results page shows each part and names the single fix that would help most.
