@@ -85,6 +85,33 @@ export function extractJobKeywords(jobDescription: string, limit = 30): string[]
     .map(([token]) => token);
 }
 
+/**
+ * One pattern for a number that carries a unit meaning something: a
+ * percentage, a count of people or requests, a duration, or money.
+ *
+ * Money written the way an Indian resume writes it used to count for nothing:
+ * the old pattern only knew a unit that FOLLOWS the digits, so "₹40,000 a
+ * month", "Rs 12 lakh saved" and "1.5 crore in costs" all scored zero while
+ * "40% faster" scored one. The alternatives are ordered so a money prefix
+ * consumes the amount once - "₹1.5 crore" is one result, not two - and a bare
+ * year range such as "2023-2027" is still not a result.
+ */
+const QUANTIFIED_RESULT = new RegExp(
+  [
+    '[₹$€]\\s?\\d[\\d,]*(?:\\.\\d+)?',
+    '\\b(?:rs|inr|usd|eur)\\.?\\s?\\d[\\d,]*(?:\\.\\d+)?',
+    '\\d+(?:\\.\\d+)?\\s?(?:k|lakh|lakhs|lac|lacs|lpa|crore|crores|cr|million|billion|bn)\\b',
+    '\\d+(?:\\.\\d+)?\\s*(?:%|percent|\\+|x\\b|users|customers|requests|ms|s\\b)',
+  ].join('|'),
+  'gi',
+);
+
+/** How many quantified results the text contains. */
+export function countQuantifiedResults(text: string): number {
+  if (!text) return 0;
+  return (text.match(QUANTIFIED_RESULT) ?? []).length;
+}
+
 function clampScore(value: number): number {
   return Math.max(0, Math.min(100, Math.round(value)));
 }
@@ -182,7 +209,7 @@ export function analyzeResumeLocally(resumeText: string, jobDescription?: string
   const sectionRate = sections.filter((s) => s.score === 100).length / sections.length;
 
   // --- Content signals ---------------------------------------------------
-  const quantified = (resume.match(/\d+(\.\d+)?\s*(%|percent|\+|x\b|users|customers|requests|ms|s\b)/gi) || []).length;
+  const quantified = countQuantifiedResults(resume);
   const verbHits = ACTION_VERBS.filter((v) => new RegExp(`\\b${v}\\b`, 'i').test(resume)).length;
   // PDF text extraction preserves the bullet glyphs resumes actually use:
   // en/em dashes, middle dots, guillemets and arrows, plus numbered lists.

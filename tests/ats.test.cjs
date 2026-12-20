@@ -9,7 +9,7 @@ process.on('exit', () => rmSync(output, { recursive: true, force: true }));
 execFileSync(process.execPath, [require.resolve('typescript/bin/tsc'),
   'src/services/ats.ts', '--module', 'commonjs', '--target', 'es2022',
   '--skipLibCheck', '--outDir', output]);
-const { analyzeResumeLocally, extractJobKeywords } = require(path.join(output, 'services/ats.js'));
+const { analyzeResumeLocally, extractJobKeywords, countQuantifiedResults } = require(path.join(output, 'services/ats.js'));
 
 const STRONG_RESUME = `
 Sivasai Boggu
@@ -186,4 +186,47 @@ test('checklist checks sections by name, not by position', () => {
   assert.equal(check('Skills section'), true);
   assert.equal(check('Work experience section'), false);
   assert.equal(check('Education section'), true);
+});
+
+test('money results written the Indian way count as quantified achievements', () => {
+  // Each of these is one result; none of them counted before, because the
+  // old pattern only knew a unit written after the digits.
+  assert.equal(countQuantifiedResults('Cut cloud spend by ₹40,000 a month.'), 1);
+  assert.equal(countQuantifiedResults('Saved Rs 12 lakh in vendor costs.'), 1);
+  assert.equal(countQuantifiedResults('Reduced costs by 1.5 crore over two years.'), 1);
+  assert.equal(countQuantifiedResults('Handled a ₹2,50,000 budget.'), 1);
+  assert.equal(countQuantifiedResults('Package worth 12 LPA negotiated.'), 1);
+  // A money prefix and a scale word together are still one result.
+  assert.equal(countQuantifiedResults('Saved ₹1.5 crore in fees.'), 1);
+});
+
+test('plain numbers, years and phone numbers are not achievements', () => {
+  assert.equal(countQuantifiedResults('Studied 2023-2027 at college.'), 0);
+  assert.equal(countQuantifiedResults('Call +91 9573719115.'), 0);
+  assert.equal(countQuantifiedResults('Worked on three projects.'), 0);
+  assert.equal(countQuantifiedResults(''), 0);
+});
+
+test('money results feed the content score and the quantified checklist', () => {
+  const withMoney = analyzeResumeLocally(`
+siva@example.com | +91 9573719115 | linkedin.com/in/sivasai-b
+
+Summary
+Developer focused on cost and reliability work.
+
+Work Experience
+Intern - Whispry
+- Cut cloud spend by ₹40,000 a month by rightsizing instances.
+- Saved Rs 12 lakh in vendor costs in one quarter.
+- Reduced a 1.5 crore annual bill by consolidating contracts.
+
+Education
+B.Tech, 2027
+
+Skills
+React, TypeScript
+`);
+  assert.ok(withMoney.atsChecklist.find((item) => item.label === 'Quantified achievements (3+)').checked,
+    'three money results should satisfy the quantified check');
+  assert.ok(withMoney.contentScore > 0);
 });
