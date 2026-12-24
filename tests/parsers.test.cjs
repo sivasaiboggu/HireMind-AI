@@ -96,3 +96,23 @@ test('prose-wrapped invalid JSON still throws without logging private content', 
     assert.deepEqual(logged, []);
   } finally { console.error = original; }
 });
+
+test('keywords are cleaned and never listed as both matched and missing',()=>{
+ const valid={atsScore:82,contentScore:80,formatScore:90,overallScore:84,sections:[],
+  recommendations:[],atsChecklist:[],rewrites:[],
+  matchedKeywords:['Python','  SQL  ','','python','React'],
+  missingKeywords:['PYTHON','Kubernetes','sql','  ','Docker']};
+ const out=sanitizeResumeAnalysis(valid);
+ // Case-insensitive de-duplication, blanks dropped, original casing kept.
+ assert.deepEqual(out.matchedKeywords,['Python','SQL','React']);
+ // A word the model also called matched is not repeated as missing.
+ assert.deepEqual(out.missingKeywords,['Kubernetes','Docker']);
+});
+
+test('a missing keyword list is an empty list, not a guess',()=>{
+ const valid={atsScore:82,contentScore:80,formatScore:90,overallScore:84,sections:[],
+  recommendations:[],atsChecklist:[],rewrites:[]};
+ const out=sanitizeResumeAnalysis(valid);
+ assert.deepEqual(out.matchedKeywords,[]);
+ assert.deepEqual(out.missingKeywords,[]);
+});

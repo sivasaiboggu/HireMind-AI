@@ -1,5 +1,24 @@
 import { ResumeAnalysis, Question, AnswerFeedback, Roadmap } from '../types';
 
+/**
+ * A keyword list from a model response: trimmed, non-empty, and de-duplicated
+ * without regard to case, in the order the model gave them.
+ */
+function cleanKeywordList(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const entry of value) {
+    const text = String(entry ?? '').trim();
+    if (!text) continue;
+    const key = text.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(text);
+  }
+  return out;
+}
+
 /** Reject absent/malformed ratings instead of inventing a passing score. */
 function requiredScore(value: unknown, maximum: number): number {
   if ((typeof value !== 'number' && typeof value !== 'string') ||
@@ -111,13 +130,15 @@ export function sanitizeResumeAnalysis(data: any): ResumeAnalysis {
       }))
     : [];
 
-  const matchedKeywords = Array.isArray(data.matchedKeywords ?? data.matched_keywords)
-    ? (data.matchedKeywords ?? data.matched_keywords).map(String)
-    : [];
-
-  const missingKeywords = Array.isArray(data.missingKeywords ?? data.missing_keywords)
-    ? (data.missingKeywords ?? data.missing_keywords).map(String)
-    : [];
+  // Keywords are trimmed, de-duplicated case-insensitively and never listed as
+  // both present and missing. A model that returns the same word in both lists
+  // would otherwise tell the reader to add a keyword the resume already has,
+  // and the score breakdown would count that word twice. The claim of presence
+  // wins: telling someone to add what they already wrote is the worse error.
+  const matchedKeywords = cleanKeywordList(data.matchedKeywords ?? data.matched_keywords);
+  const matchedKeys = new Set(matchedKeywords.map((keyword) => keyword.toLowerCase()));
+  const missingKeywords = cleanKeywordList(data.missingKeywords ?? data.missing_keywords)
+    .filter((keyword) => !matchedKeys.has(keyword.toLowerCase()));
 
   // Validate ATS checklist items and flags
   const atsChecklist = Array.isArray(data.atsChecklist ?? data.ats_checklist)
