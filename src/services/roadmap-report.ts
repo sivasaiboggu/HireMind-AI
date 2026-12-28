@@ -1,5 +1,6 @@
 import type { SavedRoadmap } from '../types';
 import { weeklyStudyHours } from './study-pace';
+import { localDay } from './dates';
 
 /**
  * A saved study plan as a Markdown file.
@@ -11,7 +12,6 @@ import { weeklyStudyHours } from './study-pace';
  * does not have is left out rather than filled with placeholder text.
  */
 
-const day = (timestamp: number): string => new Date(timestamp).toISOString().slice(0, 10);
 
 export function roadmapReportFileName(plan: SavedRoadmap): string {
   const slug = plan.role
@@ -19,7 +19,7 @@ export function roadmapReportFileName(plan: SavedRoadmap): string {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
     .slice(0, 60) || 'study-plan';
-  return `hiremind-study-plan-${slug}-${day(plan.timestamp)}.md`;
+  return `hiremind-study-plan-${slug}-${localDay(plan.timestamp)}.md`;
 }
 
 export function buildRoadmapReport(plan: SavedRoadmap): string {
@@ -28,7 +28,7 @@ export function buildRoadmapReport(plan: SavedRoadmap): string {
   const lines: string[] = [
     `# Study plan: ${plan.role}`,
     '',
-    `${day(plan.timestamp)} - ${plan.totalWeeks} weeks - ${topicCount} topic${topicCount === 1 ? '' : 's'}`
+    `${localDay(plan.timestamp)} - ${plan.totalWeeks} weeks - ${topicCount} topic${topicCount === 1 ? '' : 's'}`
     + ` - about ${weeklyStudyHours(plan.totalWeeks)} hours a week`,
     '',
   ];
@@ -66,6 +66,6 @@ export function buildRoadmapReport(plan: SavedRoadmap): string {
     lines.push('');
   });
 
-  lines.push('---', '', `Saved from HireMind on ${day(Date.now())}.`, '');
+  lines.push('---', '', `Saved from HireMind on ${localDay(Date.now())}.`, '');
   return lines.join('\n');
 }

@@ -38,7 +38,7 @@ const topic = (id, overrides = {}) => ({
 });
 const plan = (overrides = {}) => ({
   id: 'plan-1',
-  timestamp: Date.UTC(2026, 11, 15, 5, 0),
+  timestamp: new Date(2026, 11, 15, 10, 0).getTime(),
   role: 'Frontend Engineer',
   totalWeeks: 24,
   experienceLevel: 'Beginner',

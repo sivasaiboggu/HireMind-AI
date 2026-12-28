@@ -46,7 +46,7 @@ const answer = (id, overrides = {}) => ({
 });
 const session = (overrides = {}) => ({
   id: 'session-1',
-  timestamp: Date.UTC(2026, 11, 11, 6, 30),
+  timestamp: new Date(2026, 11, 11, 12, 0).getTime(),
   config: {
     jobRole: 'Frontend Engineer',
     techStack: ['React', 'TypeScript'],

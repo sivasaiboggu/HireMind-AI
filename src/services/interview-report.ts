@@ -1,4 +1,5 @@
 import type { SavedInterview } from '../types';
+import { localDay } from './dates';
 
 /**
  * A finished mock interview as a Markdown file.
@@ -14,7 +15,6 @@ import type { SavedInterview } from '../types';
  * nothing behind it is left out rather than filled in.
  */
 
-const day = (timestamp: number): string => new Date(timestamp).toISOString().slice(0, 10);
 
 const oneDecimal = (value: number): string => (Math.round(value * 10) / 10).toFixed(1);
 
@@ -24,7 +24,7 @@ export function interviewReportFileName(session: SavedInterview): string {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
     .slice(0, 60) || 'interview';
-  return `hiremind-interview-report-${slug}-${day(session.timestamp)}.md`;
+  return `hiremind-interview-report-${slug}-${localDay(session.timestamp)}.md`;
 }
 
 export function buildInterviewReport(session: SavedInterview): string {
@@ -33,7 +33,7 @@ export function buildInterviewReport(session: SavedInterview): string {
   const lines: string[] = [
     `# Mock interview: ${config.jobRole}`,
     '',
-    `${day(session.timestamp)} - ${config.difficulty} - ${config.interviewType.replace('-', ' ')}${stack}`,
+    `${localDay(session.timestamp)} - ${config.difficulty} - ${config.interviewType.replace('-', ' ')}${stack}`,
     '',
     `Overall: ${oneDecimal(overallScore)} / 10 across ${answers.length} answer${answers.length === 1 ? '' : 's'}`,
     '',
@@ -88,6 +88,6 @@ export function buildInterviewReport(session: SavedInterview): string {
     });
   }
 
-  lines.push('---', '', `Saved from HireMind on ${day(Date.now())}.`, '');
+  lines.push('---', '', `Saved from HireMind on ${localDay(Date.now())}.`, '');
   return lines.join('\n');
 }
