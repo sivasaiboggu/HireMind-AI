@@ -146,3 +146,43 @@ test('next fix picks the largest gain even when a heavier driver has points left
   const { nextFix } = buildScoreBreakdown(analysis);
   assert.equal(nextFix.title, 'Add missing sections: Experience');
 });
+
+test('a section scored below full marks is not called missing', () => {
+  // The AI scored Skills at 70: the section is there, it is just short. Only
+  // the section it judged absent is named as missing.
+  const analysis = {
+    atsScore: 78, contentScore: 100, formatScore: 100, overallScore: 78,
+    sections: [
+      { name: 'Contact Information', score: 100, status: 'pass', feedback: ['found'] },
+      { name: 'Skills', score: 70, status: 'warn', feedback: ['thin'] },
+      { name: 'Education', score: 0, status: 'fail', feedback: ['missing'] },
+    ],
+    recommendations: [], matchedKeywords: ['react'], missingKeywords: [],
+    atsChecklist: [], rewrites: [],
+  };
+  const { parts, nextFix } = buildScoreBreakdown(analysis);
+  const sections = parts.find((p) => p.label === 'Sections');
+  assert.match(sections.detail, /1 of 3 expected sections at full marks/);
+  assert.match(sections.detail, /Missing: Education/);
+  assert.match(sections.detail, /Needs work: Skills/);
+  assert.doesNotMatch(sections.detail, /Missing: [^.]*Skills/);
+  assert.equal(nextFix.title, 'Add missing sections: Education');
+});
+
+test('a section the analysis could not score is never called missing', () => {
+  // The sanitizer degrades an unscorable section to score 0 with status
+  // 'warn'; that is an unfinished reading, not an absent section.
+  const analysis = {
+    atsScore: 78, contentScore: 100, formatScore: 100, overallScore: 78,
+    sections: [
+      { name: 'Projects', score: 0, status: 'warn', feedback: ['This section could not be scored, the AI response was incomplete.'] },
+    ],
+    recommendations: [], matchedKeywords: [], missingKeywords: [],
+    atsChecklist: [], rewrites: [],
+  };
+  const { parts, nextFix } = buildScoreBreakdown(analysis);
+  const sections = parts.find((p) => p.label === 'Sections');
+  assert.doesNotMatch(sections.detail, /Missing:/);
+  assert.match(sections.detail, /Needs work: Projects/);
+  assert.equal(nextFix.title, 'Strengthen sections: Projects');
+});

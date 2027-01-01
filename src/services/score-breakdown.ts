@@ -39,14 +39,22 @@ export interface ScoreBreakdown {
 export function buildScoreBreakdown(analysis: ResumeAnalysis): ScoreBreakdown {
   const keywordTotal = analysis.matchedKeywords.length + analysis.missingKeywords.length;
   const keywordRate = keywordTotal ? analysis.matchedKeywords.length / keywordTotal : 1;
-  const passedSections = analysis.sections.filter((s) => s.score === 100).length;
+  // A section that scored below full marks is not the same as one that is
+  // absent. Only a section judged absent (score 0) is called missing; a
+  // section the analysis could not score carries status 'warn' and is
+  // reported as needing work, never as missing, because telling someone to
+  // add a section they already wrote is the worse error.
+  const atFullMarks = analysis.sections.filter((s) => s.score === 100);
+  const absent = (s: { score: number; status?: string }) => s.score === 0 && s.status !== 'warn';
+  const missingSections = analysis.sections.filter(absent).map((s) => s.name);
+  const shortSections = analysis.sections
+    .filter((s) => s.score !== 100 && !absent(s))
+    .map((s) => s.name);
+
+  const passedSections = atFullMarks.length;
   const sectionRate = analysis.sections.length ? passedSections / analysis.sections.length : 0;
   const formatRate = analysis.formatScore / 100;
   const contentRate = analysis.contentScore / 100;
-
-  const missingSections = analysis.sections
-    .filter((s) => s.score !== 100)
-    .map((s) => s.name);
 
   const parts: ScorePart[] = [
     {
@@ -64,8 +72,9 @@ export function buildScoreBreakdown(analysis: ResumeAnalysis): ScoreBreakdown {
       rate: sectionRate,
       points: Math.round(25 * sectionRate),
       detail: analysis.sections.length
-        ? `${passedSections} of ${analysis.sections.length} expected sections present` +
-          (missingSections.length ? `. Missing: ${missingSections.join(', ')}` : '')
+        ? `${passedSections} of ${analysis.sections.length} expected sections at full marks` +
+          (missingSections.length ? `. Missing: ${missingSections.join(', ')}` : '') +
+          (shortSections.length ? `. Needs work: ${shortSections.join(', ')}` : '')
         : 'No sections checked',
     },
     {
@@ -99,7 +108,11 @@ export function buildScoreBreakdown(analysis: ResumeAnalysis): ScoreBreakdown {
       };
     } else if (weakest.label === 'Sections') {
       nextFix = {
-        title: `Add missing sections: ${missingSections.join(', ')}`,
+        // Name what is actually wrong: a section nobody wrote needs adding,
+        // a section that scored low needs strengthening.
+        title: missingSections.length
+          ? `Add missing sections: ${missingSections.join(', ')}`
+          : `Strengthen sections: ${shortSections.join(', ')}`,
         description:
           'ATS parsers score resumes by recognised headings. A missing section can cost the whole application before a human reads it.',
       };
